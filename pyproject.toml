@@ -1,0 +1,21 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "api-surveyor"
+version = "0.1.0"
+description = "Non-intrusive API surface discovery and documentation tool: finds OpenAPI/Swagger/GraphQL specs, builds a normalized endpoint inventory, fingerprints the host, and emits a ranked JSON/Markdown report"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+dependencies = [
+    "requests>=2.28",
+    "PyYAML>=6.0",
+]
+
+[project.scripts]
+api-surveyor = "api_surveyor.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/api_surveyor"]
