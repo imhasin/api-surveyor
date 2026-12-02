@@ -86,6 +86,98 @@ def _requirement_names(requirement: Any) -> list[str]:
     return names
 
 
+MAX_REF_HOPS = 16  # a $ref chain longer than this is a loop or a hostile doc
+MAX_BODY_DEPTH = 4  # nested request-body objects expanded as a.b.c.d
+MAX_BODY_FIELDS = 100  # per operation; keeps a hostile 5k-route spec bounded
+
+
+def _resolve_ref(doc: dict, obj: Any) -> Any:
+    """Follow local JSON-pointer $refs ("#/components/...") inside the same
+    document. Remote/relative refs are never fetched (no SSRF, no extra
+    requests to the target): they resolve to None and get skipped. Loops and
+    over-long chains resolve to None too."""
+    seen: set[str] = set()
+    for _ in range(MAX_REF_HOPS):
+        if not isinstance(obj, dict):
+            return obj
+        ref = obj.get("$ref")
+        if not isinstance(ref, str):
+            return obj
+        if not ref.startswith("#/") or ref in seen:
+            return None
+        seen.add(ref)
+        current: Any = doc
+        for part in ref[2:].split("/"):
+            part = part.replace("~1", "/").replace("~0", "~")
+            if not isinstance(current, dict) or part not in current:
+                return None
+            current = current[part]
+        obj = current
+    return None
+
+
+def _schema_type(schema: Any) -> str:
+    if not isinstance(schema, dict):
+        return ""
+    t = schema.get("type")
+    if isinstance(t, str):
+        return t
+    if isinstance(t, list):  # OpenAPI 3.1 allows ["string", "null"]
+        return next((x for x in t if isinstance(x, str) and x != "null"), "")
+    if isinstance(schema.get("properties"), dict):
+        return "object"
+    return ""
+
+
+def _body_fields(doc: dict, schema: Any, prefix: str = "", depth: int = 0, out: Optional[list] = None) -> list[Parameter]:
+    """Flatten a request-body schema's properties into body Parameters
+    (nested objects as dotted names, array items as name[]). Iterative over
+    $ref and bounded in depth and field count, so self-referencing or huge
+    schemas can't blow the stack or memory."""
+    out = [] if out is None else out
+    schema = _resolve_ref(doc, schema)
+    if not isinstance(schema, dict) or depth > MAX_BODY_DEPTH:
+        return out
+    members = [schema]
+    if isinstance(schema.get("allOf"), list):
+        members += [m for m in (_resolve_ref(doc, x) for x in schema["allOf"][:MAX_REF_HOPS]) if isinstance(m, dict)]
+    for member in members:
+        props = member.get("properties")
+        if not isinstance(props, dict):
+            continue
+        # set, not list: a hostile 1M-entry "required" array must not make each lookup O(n)
+        required = {r for r in member["required"] if isinstance(r, str)} if isinstance(member.get("required"), list) else set()
+        for name, sub in props.items():
+            if len(out) >= MAX_BODY_FIELDS:
+                return out
+            if not isinstance(name, str):
+                continue
+            sub = _resolve_ref(doc, sub)
+            full = f"{prefix}{name}"
+            out.append(Parameter(name=full, location="body", required=name in required, type=_schema_type(sub)))
+            if not isinstance(sub, dict):
+                continue
+            if isinstance(sub.get("properties"), dict) or isinstance(sub.get("allOf"), list):
+                _body_fields(doc, sub, f"{full}.", depth + 1, out)
+            elif sub.get("type") == "array":
+                _body_fields(doc, sub.get("items"), f"{full}[].", depth + 1, out)
+    return out
+
+
+def _request_body_schema(doc: dict, op: dict) -> Any:
+    """OpenAPI 3 requestBody -> schema of the JSON media type (or the first
+    media type with a schema)."""
+    body = _resolve_ref(doc, op.get("requestBody"))
+    if not isinstance(body, dict) or not isinstance(body.get("content"), dict):
+        return None
+    content = body["content"]
+    ordered = sorted(content.items(), key=lambda kv: 0 if isinstance(kv[0], str) and "json" in kv[0] else 1)
+    for _, media in ordered:
+        if isinstance(media, dict) and isinstance(media.get("schema"), dict):
+            return media["schema"]
+    return None
+
+
 def _param_type(param: dict) -> str:
     schema = param.get("schema")
     if isinstance(schema, dict) and isinstance(schema.get("type"), str):
@@ -118,20 +210,29 @@ def parse_openapi(doc: dict, source_url: str = "") -> list[Endpoint]:
                 continue
             params: list[Parameter] = []
             op_params = op.get("parameters") if isinstance(op.get("parameters"), list) else []
+            body_schema = None
             for p in list(shared_params) + op_params:
+                p = _resolve_ref(doc, p)  # shared "#/components/parameters/..." refs
                 if not isinstance(p, dict):
                     continue
                 name = p.get("name")
                 if not isinstance(name, str):
                     continue
+                location = p.get("in", "query") if isinstance(p.get("in"), str) else "query"
                 params.append(
                     Parameter(
                         name=name,
-                        location=p.get("in", "query") if isinstance(p.get("in"), str) else "query",
+                        location=location,
                         required=bool(p.get("required", False)),
                         type=_param_type(p),
                     )
                 )
+                if location == "body" and body_schema is None:  # Swagger 2 body parameter
+                    body_schema = p.get("schema")
+            if body_schema is None:
+                body_schema = _request_body_schema(doc, op)
+            if body_schema is not None:
+                params.extend(_body_fields(doc, body_schema))
 
             auth = _requirement_names(op.get("security")) if "security" in op else global_auth
             auth = [a for a in auth if a in scheme_types] or auth
