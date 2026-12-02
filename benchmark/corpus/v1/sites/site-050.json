@@ -1,0 +1,16 @@
+{
+ "category": "decoy-soft404",
+ "graphql": {},
+ "graphql_schema": null,
+ "id": "site-050",
+ "live_paths": [],
+ "server_header": "gunicorn",
+ "soft404": true,
+ "static": {},
+ "truth": {
+  "concrete_paths": [],
+  "endpoints": [],
+  "graphql_urls": [],
+  "spec_urls": []
+ }
+}

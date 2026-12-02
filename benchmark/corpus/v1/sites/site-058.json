@@ -1,0 +1,16 @@
+{
+ "category": "empty-host",
+ "graphql": {},
+ "graphql_schema": null,
+ "id": "site-058",
+ "live_paths": [],
+ "server_header": "gunicorn",
+ "soft404": false,
+ "static": {},
+ "truth": {
+  "concrete_paths": [],
+  "endpoints": [],
+  "graphql_urls": [],
+  "spec_urls": []
+ }
+}

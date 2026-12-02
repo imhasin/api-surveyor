@@ -1,0 +1,98 @@
+{
+ "category": "spec-nonstandard-path",
+ "graphql": {},
+ "graphql_schema": null,
+ "id": "site-032",
+ "live_paths": [
+  "/api/payments",
+  "/api/projects",
+  "/api/users"
+ ],
+ "server_header": "envoy",
+ "soft404": false,
+ "static": {
+  "/static/api/spec.json": {
+   "body": "{\"components\": {\"securitySchemes\": {\"apiKey\": {\"in\": \"header\", \"name\": \"X-API-Key\", \"type\": \"apiKey\"}, \"bearerAuth\": {\"scheme\": \"bearer\", \"type\": \"http\"}}}, \"info\": {\"title\": \"Synthetic API\", \"version\": \"1.0.0\"}, \"openapi\": \"3.0.3\", \"paths\": {\"/api/payments\": {\"get\": {\"operationId\": \"get_payments_7\", \"parameters\": [{\"in\": \"query\", \"name\": \"limit\", \"required\": false, \"schema\": {\"type\": \"integer\"}}], \"security\": [], \"summary\": \"GET /api/payments\"}, \"put\": {\"operationId\": \"put_payments_8\", \"security\": [{\"apiKey\": []}], \"summary\": \"PUT /api/payments\"}}, \"/api/payments/{id}\": {\"patch\": {\"operationId\": \"patch_payments_9\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"schema\": {\"type\": \"string\"}}], \"security\": [{\"bearerAuth\": []}], \"summary\": \"PATCH /api/payments/{id}\"}}, \"/api/projects\": {\"delete\": {\"operationId\": \"delete_projects_10\", \"security\": [{\"bearerAuth\": []}], \"summary\": \"DELETE /api/projects\"}, \"get\": {\"operationId\": \"get_projects_11\", \"parameters\": [{\"in\": \"query\", \"name\": \"limit\", \"required\": false, \"schema\": {\"type\": \"integer\"}}], \"security\": [{\"apiKey\": []}], \"summary\": \"GET /api/projects\"}, \"patch\": {\"operationId\": \"patch_projects_12\", \"security\": [{\"apiKey\": []}], \"summary\": \"PATCH /api/projects\"}}, \"/api/projects/{id}\": {\"patch\": {\"operationId\": \"patch_projects_13\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"schema\": {\"type\": \"string\"}}], \"security\": [{\"apiKey\": []}], \"summary\": \"PATCH /api/projects/{id}\"}}, \"/api/projects/{id}/items\": {\"patch\": {\"operationId\": \"patch_projects_14\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"schema\": {\"type\": \"string\"}}], \"security\": [{\"apiKey\": []}], \"summary\": \"PATCH /api/projects/{id}/items\"}, \"put\": {\"operationId\": \"put_projects_15\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"schema\": {\"type\": \"string\"}}], \"security\": [{\"bearerAuth\": []}], \"summary\": \"PUT /api/projects/{id}/items\"}}, \"/api/users\": {\"get\": {\"operationId\": \"get_users_0\", \"parameters\": [{\"in\": \"query\", \"name\": \"limit\", \"required\": false, \"schema\": {\"type\": \"integer\"}}], \"security\": [{\"apiKey\": []}], \"summary\": \"GET /api/users\"}, \"patch\": {\"operationId\": \"patch_users_1\", \"security\": [], \"summary\": \"PATCH /api/users\"}, \"post\": {\"operationId\": \"post_users_2\", \"security\": [{\"bearerAuth\": []}], \"summary\": \"POST /api/users\"}, \"put\": {\"operationId\": \"put_users_3\", \"security\": [], \"summary\": \"PUT /api/users\"}}, \"/api/users/{id}\": {\"delete\": {\"operationId\": \"delete_users_4\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"schema\": {\"type\": \"string\"}}], \"security\": [{\"bearerAuth\": []}], \"summary\": \"DELETE /api/users/{id}\"}, \"patch\": {\"operationId\": \"patch_users_5\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"schema\": {\"type\": \"string\"}}], \"security\": [], \"summary\": \"PATCH /api/users/{id}\"}, \"put\": {\"operationId\": \"put_users_6\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"schema\": {\"type\": \"string\"}}], \"security\": [{\"apiKey\": []}], \"summary\": \"PUT /api/users/{id}\"}}}}",
+   "content_type": "application/json",
+   "status": 200
+  }
+ },
+ "truth": {
+  "concrete_paths": [
+   "/api/payments",
+   "/api/projects",
+   "/api/users",
+   "/static/api/spec.json"
+  ],
+  "endpoints": [
+   [
+    "DELETE",
+    "/api/projects"
+   ],
+   [
+    "DELETE",
+    "/api/users/{id}"
+   ],
+   [
+    "GET",
+    "/api/payments"
+   ],
+   [
+    "GET",
+    "/api/projects"
+   ],
+   [
+    "GET",
+    "/api/users"
+   ],
+   [
+    "PATCH",
+    "/api/payments/{id}"
+   ],
+   [
+    "PATCH",
+    "/api/projects"
+   ],
+   [
+    "PATCH",
+    "/api/projects/{id}"
+   ],
+   [
+    "PATCH",
+    "/api/projects/{id}/items"
+   ],
+   [
+    "PATCH",
+    "/api/users"
+   ],
+   [
+    "PATCH",
+    "/api/users/{id}"
+   ],
+   [
+    "POST",
+    "/api/users"
+   ],
+   [
+    "PUT",
+    "/api/payments"
+   ],
+   [
+    "PUT",
+    "/api/projects/{id}/items"
+   ],
+   [
+    "PUT",
+    "/api/users"
+   ],
+   [
+    "PUT",
+    "/api/users/{id}"
+   ]
+  ],
+  "graphql_urls": [],
+  "spec_urls": [
+   "/static/api/spec.json"
+  ]
+ }
+}

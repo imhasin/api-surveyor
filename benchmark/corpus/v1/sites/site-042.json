@@ -1,0 +1,159 @@
+{
+ "category": "graphql-no-introspection",
+ "graphql": {
+  "/graphql": "no-introspection"
+ },
+ "graphql_schema": {
+  "data": {
+   "__schema": {
+    "mutationType": {
+     "name": "Mutation"
+    },
+    "queryType": {
+     "name": "Query"
+    },
+    "subscriptionType": null,
+    "types": [
+     {
+      "fields": [
+       {
+        "args": [
+         {
+          "name": "id",
+          "type": {
+           "kind": "NON_NULL",
+           "name": null,
+           "ofType": {
+            "kind": "SCALAR",
+            "name": "ID"
+           }
+          }
+         }
+        ],
+        "description": "users field",
+        "name": "users"
+       },
+       {
+        "args": [
+         {
+          "name": "id",
+          "type": {
+           "kind": "NON_NULL",
+           "name": null,
+           "ofType": {
+            "kind": "SCALAR",
+            "name": "ID"
+           }
+          }
+         }
+        ],
+        "description": "invoice field",
+        "name": "invoice"
+       },
+       {
+        "args": [
+         {
+          "name": "id",
+          "type": {
+           "kind": "NON_NULL",
+           "name": null,
+           "ofType": {
+            "kind": "SCALAR",
+            "name": "ID"
+           }
+          }
+         }
+        ],
+        "description": "order field",
+        "name": "order"
+       }
+      ],
+      "kind": "OBJECT",
+      "name": "Query"
+     },
+     {
+      "fields": [
+       {
+        "args": [
+         {
+          "name": "id",
+          "type": {
+           "kind": "NON_NULL",
+           "name": null,
+           "ofType": {
+            "kind": "SCALAR",
+            "name": "ID"
+           }
+          }
+         }
+        ],
+        "description": "login field",
+        "name": "login"
+       },
+       {
+        "args": [
+         {
+          "name": "id",
+          "type": {
+           "kind": "NON_NULL",
+           "name": null,
+           "ofType": {
+            "kind": "SCALAR",
+            "name": "ID"
+           }
+          }
+         }
+        ],
+        "description": "uploadFile field",
+        "name": "uploadFile"
+       }
+      ],
+      "kind": "OBJECT",
+      "name": "Mutation"
+     },
+     {
+      "fields": null,
+      "kind": "SCALAR",
+      "name": "ID"
+     }
+    ]
+   }
+  }
+ },
+ "id": "site-042",
+ "live_paths": [],
+ "server_header": "nginx/1.25.3",
+ "soft404": false,
+ "static": {},
+ "truth": {
+  "concrete_paths": [
+   "/graphql"
+  ],
+  "endpoints": [
+   [
+    "MUTATION",
+    "/login"
+   ],
+   [
+    "MUTATION",
+    "/uploadFile"
+   ],
+   [
+    "QUERY",
+    "/invoice"
+   ],
+   [
+    "QUERY",
+    "/order"
+   ],
+   [
+    "QUERY",
+    "/users"
+   ]
+  ],
+  "graphql_urls": [
+   "/graphql"
+  ],
+  "spec_urls": []
+ }
+}

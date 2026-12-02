@@ -1,0 +1,85 @@
+[
+ {
+  "auth": [],
+  "content_type": null,
+  "method": "GET",
+  "parameters": [],
+  "path": "/legacy/export.csv",
+  "source": "openapi",
+  "status": null,
+  "summary": "CSV export",
+  "tags": [
+   "reports"
+  ]
+ },
+ {
+  "auth": [],
+  "content_type": null,
+  "method": "POST",
+  "parameters": [
+   {
+    "location": "formData",
+    "name": "username",
+    "required": true,
+    "type": "string"
+   },
+   {
+    "location": "formData",
+    "name": "password",
+    "required": true,
+    "type": "string"
+   }
+  ],
+  "path": "/legacy/login",
+  "source": "openapi",
+  "status": null,
+  "summary": "Login",
+  "tags": []
+ },
+ {
+  "auth": [
+   "token"
+  ],
+  "content_type": null,
+  "method": "GET",
+  "parameters": [
+   {
+    "location": "path",
+    "name": "uid",
+    "required": true,
+    "type": "integer"
+   }
+  ],
+  "path": "/legacy/users/{uid}",
+  "source": "openapi",
+  "status": null,
+  "summary": "User profile",
+  "tags": []
+ },
+ {
+  "auth": [
+   "basicAuth"
+  ],
+  "content_type": null,
+  "method": "PUT",
+  "parameters": [
+   {
+    "location": "path",
+    "name": "uid",
+    "required": true,
+    "type": "integer"
+   },
+   {
+    "location": "body",
+    "name": "body",
+    "required": true,
+    "type": "object"
+   }
+  ],
+  "path": "/legacy/users/{uid}",
+  "source": "openapi",
+  "status": null,
+  "summary": "updateUser",
+  "tags": []
+ }
+]

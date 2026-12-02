@@ -5,3 +5,5 @@ build/
 .pytest_cache/
 api-surveyor-*/
 *.pyc
+.coverage
+coverage.xml

@@ -102,6 +102,73 @@ Redirects are never followed automatically to a different host or port
 misconfigured target can't use a 30x response to redirect the scan
 somewhere else without `--allow-cross-host-redirects`.
 
+## Testing
+
+```bash
+make install            # editable install + pytest, pytest-cov, responses
+make test               # everything (~10 s)
+make coverage           # same, fails under 85% line+branch coverage (currently 92%)
+make test-integration   # end-to-end runs against a real loopback API host
+make test-adversarial   # hostile-input / crash-safety suite
+```
+
+| Suite | File | What it pins down |
+|---|---|---|
+| Labelled detection corpus | `tests/test_detection_corpus.py` | table-driven positives *and* negatives for spec-kind detection, GraphQL probing, header fingerprinting, plus the exact severity/confidence of every finding type |
+| Golden files | `tests/test_golden.py`, `tests/golden/` | OpenAPI 3 / Swagger 2 / introspection samples parsed to a committed inventory, and the full JSON + Markdown report. `UPDATE_GOLDEN=1` regenerates after an intended change |
+| Adversarial | `tests/test_adversarial.py` | 200k-deep JSON/YAML nesting, YAML alias bombs and `!!python/object` tags, 5k-route specs, 10 MB summaries, 5,000-deep GraphQL `ofType` chains, pathological `<title>` HTML, binary/oversized wordlists, wordlist entries pointing off-host, redirect loops, redirects to `169.254.169.254`, non-HTTP schemes, Markdown injection via spec strings |
+| Integration | `tests/test_integration_live.py` | the real CLI against `benchmark/fakeapi.py` on `127.0.0.1` (OpenAPI JSON/YAML, Swagger 2, GraphQL with and without introspection, decoys, wordlist mode, `--max-requests` cap) |
+| Existing unit tests | `tests/test_*.py` | http client, discovery, report, CLI |
+
+CI (`.github/workflows/ci.yml`) runs the lot on Python 3.9-3.13 with the coverage gate, and checks that the benchmark corpus still matches its generator.
+
+The adversarial suite caught three real bugs, fixed in the same change:
+
+- a non-list `parameters` on an operation crashed `parse_openapi` (`TypeError`)
+- a deep GraphQL `ofType` chain hit `RecursionError` (`_type_name` is now iterative and depth-capped)
+- spec paths, URLs and header values containing `|`, newlines or backticks could inject rows, headings or fake findings into the Markdown report. Target-controlled strings are now flattened and escaped
+
+The benchmark caught a fourth: any REST endpoint answering `400 {"errors": [...]}` on one of the GraphQL probe paths was reported as GraphQL. An errors-only body now counts only on HTTP 200 or with the `application/graphql-response+json` media type. A `data` key still counts at any status.
+
+## Benchmark
+
+`make benchmark` stands up 60 synthetic API hosts on loopback (versioned corpus `benchmark/corpus/v1`, generated from a fixed seed), runs api-surveyor and the baselines against each, and scores the output against planted ground truth. Full method, corpus breakdown and known biases: [`benchmark/METHODOLOGY.md`](benchmark/METHODOLOGY.md). Raw numbers: `benchmark/results/latest.json`.
+
+Corpus `v1`: 60 hosts (12 negative: soft-404, JSON-but-not-a-spec decoys, empty), 1,160 planted endpoints, 36 spec documents, 16 GraphQL endpoints. Python 3.13, 4 CPUs, throttle off for every tool, median of 3 runs.
+
+**Path-level discovery** (the only metric every tool can be scored on):
+
+| Tool | Precision | Recall | F1 | Neg-host FPR | Runtime (s) | Hosts/s |
+|---|---|---|---|---|---|---|
+| **api-surveyor** (default) | **1.000** | 0.837 | **0.911** | **0.000** | 38.9 | 1.54 |
+| api-surveyor `--wordlist` | 0.324 | **0.967** | 0.486 | 0.667 | 45.3 | 1.32 |
+| ffuf 2.1.0 (`-ac`) | 0.935 | 0.816 | 0.872 | 0.333 | 93.3 | 0.64 |
+| kiterunner 1.0.2 | 0.952 | 0.816 | 0.879 | 0.333 | 42.9 | 1.40 |
+| nuclei | not run | | | | | |
+
+**Endpoint inventory** (method + templated path, incl. GraphQL root fields) and **surface detection** (spec doc / GraphQL endpoint found *and* classified):
+
+| Tool | Endpoint P | Endpoint R | Endpoint F1 | Surface P | Surface R | Surface F1 |
+|---|---|---|---|---|---|---|
+| api-surveyor (default) | 1.000 | 0.817 | 0.899 | 1.000 | 0.885 | 0.939 |
+| api-surveyor `--wordlist` | 0.643 | 0.842 | 0.729 | 1.000 | 0.885 | 0.939 |
+| ffuf / kiterunner | n/a: path lists only, no methods or templated routes | | | | | |
+
+Reading it:
+
+- Default mode is precise because it only reports what a spec or introspection declares. Its recall ceiling is set by the 6 hosts with a spec at a non-standard path (and the 4 GraphQL hosts with introspection off, whose fields it can't see).
+- `--wordlist` gets the highest path recall but has **no soft-404 / wildcard calibration**. On the 4 hosts that answer 200 to everything it reports the whole wordlist, which accounts for nearly all of its false positives. ffuf (`-ac`) and kiterunner filter those hosts out. Wildcard calibration is the obvious next improvement.
+- ffuf and kiterunner both flag the JSON-decoy hosts (a 200 at `/openapi.json` is a 200), so their negative-host FPR is 0.333. They don't know what a spec is, so they can't tell a decoy from the real thing.
+- nuclei isn't scored. Its value in this niche is the `exposures/apis/*` and `graphql-detect` templates, which ship separately in `nuclei-templates`, and that repo wasn't reachable from the benchmark host. The harness reports it as "not run" instead of silently dropping it. With templates installed locally it's the next baseline to wire in.
+
+### Scope: what this doesn't cover
+
+- Specs at non-standard paths, unless they're in a `--wordlist` (and even then only reachability is recorded, the spec isn't parsed).
+- GraphQL schemas with introspection disabled. No field-suggestion / clairvoyance-style recovery.
+- Soft-404 hosts in `--wordlist` mode (see above).
+- Anything behind auth it hasn't been given a header for, WebSockets, gRPC, SOAP/WSDL, AsyncAPI.
+- Vulnerability testing of any kind. It's an inventory tool.
+
 ## Limitations
 
 - Spec discovery only tries a short, fixed list of conventional locations

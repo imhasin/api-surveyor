@@ -1,0 +1,180 @@
+{
+ "category": "graphql-introspection",
+ "graphql": {
+  "/query": "introspection"
+ },
+ "graphql_schema": {
+  "data": {
+   "__schema": {
+    "mutationType": {
+     "name": "Mutation"
+    },
+    "queryType": {
+     "name": "Query"
+    },
+    "subscriptionType": null,
+    "types": [
+     {
+      "fields": [
+       {
+        "args": [
+         {
+          "name": "id",
+          "type": {
+           "kind": "NON_NULL",
+           "name": null,
+           "ofType": {
+            "kind": "SCALAR",
+            "name": "ID"
+           }
+          }
+         }
+        ],
+        "description": "users field",
+        "name": "users"
+       },
+       {
+        "args": [
+         {
+          "name": "id",
+          "type": {
+           "kind": "NON_NULL",
+           "name": null,
+           "ofType": {
+            "kind": "SCALAR",
+            "name": "ID"
+           }
+          }
+         }
+        ],
+        "description": "orders field",
+        "name": "orders"
+       },
+       {
+        "args": [
+         {
+          "name": "id",
+          "type": {
+           "kind": "NON_NULL",
+           "name": null,
+           "ofType": {
+            "kind": "SCALAR",
+            "name": "ID"
+           }
+          }
+         }
+        ],
+        "description": "invoice field",
+        "name": "invoice"
+       },
+       {
+        "args": [
+         {
+          "name": "id",
+          "type": {
+           "kind": "NON_NULL",
+           "name": null,
+           "ofType": {
+            "kind": "SCALAR",
+            "name": "ID"
+           }
+          }
+         }
+        ],
+        "description": "order field",
+        "name": "order"
+       }
+      ],
+      "kind": "OBJECT",
+      "name": "Query"
+     },
+     {
+      "fields": [
+       {
+        "args": [
+         {
+          "name": "id",
+          "type": {
+           "kind": "NON_NULL",
+           "name": null,
+           "ofType": {
+            "kind": "SCALAR",
+            "name": "ID"
+           }
+          }
+         }
+        ],
+        "description": "updateOrder field",
+        "name": "updateOrder"
+       },
+       {
+        "args": [
+         {
+          "name": "id",
+          "type": {
+           "kind": "NON_NULL",
+           "name": null,
+           "ofType": {
+            "kind": "SCALAR",
+            "name": "ID"
+           }
+          }
+         }
+        ],
+        "description": "deleteUser field",
+        "name": "deleteUser"
+       }
+      ],
+      "kind": "OBJECT",
+      "name": "Mutation"
+     },
+     {
+      "fields": null,
+      "kind": "SCALAR",
+      "name": "ID"
+     }
+    ]
+   }
+  }
+ },
+ "id": "site-039",
+ "live_paths": [],
+ "server_header": "fakeapi/1.0",
+ "soft404": false,
+ "static": {},
+ "truth": {
+  "concrete_paths": [
+   "/query"
+  ],
+  "endpoints": [
+   [
+    "MUTATION",
+    "/deleteUser"
+   ],
+   [
+    "MUTATION",
+    "/updateOrder"
+   ],
+   [
+    "QUERY",
+    "/invoice"
+   ],
+   [
+    "QUERY",
+    "/order"
+   ],
+   [
+    "QUERY",
+    "/orders"
+   ],
+   [
+    "QUERY",
+    "/users"
+   ]
+  ],
+  "graphql_urls": [
+   "/query"
+  ],
+  "spec_urls": []
+ }
+}

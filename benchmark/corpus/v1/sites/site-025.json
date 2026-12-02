@@ -1,0 +1,110 @@
+{
+ "category": "swagger2-standard",
+ "graphql": {},
+ "graphql_schema": null,
+ "id": "site-025",
+ "live_paths": [
+  "/api/jobs",
+  "/api/users",
+  "/api/webhooks"
+ ],
+ "server_header": "gunicorn",
+ "soft404": false,
+ "static": {
+  "/.well-known/openapi.json": {
+   "body": "{\"basePath\": \"/\", \"info\": {\"title\": \"Synthetic API\", \"version\": \"1.0.0\"}, \"paths\": {\"/api/jobs\": {\"get\": {\"operationId\": \"get_jobs_14\", \"parameters\": [{\"in\": \"query\", \"name\": \"limit\", \"required\": false, \"type\": \"integer\"}], \"security\": [{\"bearerAuth\": []}], \"summary\": \"GET /api/jobs\"}, \"post\": {\"operationId\": \"post_jobs_15\", \"security\": [{\"bearerAuth\": []}], \"summary\": \"POST /api/jobs\"}, \"put\": {\"operationId\": \"put_jobs_16\", \"security\": [], \"summary\": \"PUT /api/jobs\"}}, \"/api/jobs/{id}\": {\"delete\": {\"operationId\": \"delete_jobs_17\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"type\": \"string\"}], \"security\": [{\"bearerAuth\": []}], \"summary\": \"DELETE /api/jobs/{id}\"}, \"put\": {\"operationId\": \"put_jobs_18\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"type\": \"string\"}], \"security\": [{\"apiKey\": []}], \"summary\": \"PUT /api/jobs/{id}\"}}, \"/api/users\": {\"get\": {\"operationId\": \"get_users_0\", \"parameters\": [{\"in\": \"query\", \"name\": \"limit\", \"required\": false, \"type\": \"integer\"}], \"security\": [], \"summary\": \"GET /api/users\"}}, \"/api/users/{id}\": {\"get\": {\"operationId\": \"get_users_1\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"type\": \"string\"}], \"security\": [{\"apiKey\": []}], \"summary\": \"GET /api/users/{id}\"}, \"patch\": {\"operationId\": \"patch_users_2\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"type\": \"string\"}], \"security\": [{\"bearerAuth\": []}], \"summary\": \"PATCH /api/users/{id}\"}, \"post\": {\"operationId\": \"post_users_3\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"type\": \"string\"}], \"security\": [{\"apiKey\": []}], \"summary\": \"POST /api/users/{id}\"}}, \"/api/webhooks\": {\"delete\": {\"operationId\": \"delete_webhooks_4\", \"security\": [{\"bearerAuth\": []}], \"summary\": \"DELETE /api/webhooks\"}, \"get\": {\"operationId\": \"get_webhooks_5\", \"parameters\": [{\"in\": \"query\", \"name\": \"limit\", \"required\": false, \"type\": \"integer\"}], \"security\": [], \"summary\": \"GET /api/webhooks\"}, \"patch\": {\"operationId\": \"patch_webhooks_6\", \"security\": [{\"bearerAuth\": []}], \"summary\": \"PATCH /api/webhooks\"}, \"put\": {\"operationId\": \"put_webhooks_7\", \"security\": [], \"summary\": \"PUT /api/webhooks\"}}, \"/api/webhooks/{id}\": {\"delete\": {\"operationId\": \"delete_webhooks_8\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"type\": \"string\"}], \"security\": [{\"bearerAuth\": []}], \"summary\": \"DELETE /api/webhooks/{id}\"}, \"patch\": {\"operationId\": \"patch_webhooks_9\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"type\": \"string\"}], \"security\": [{\"apiKey\": []}], \"summary\": \"PATCH /api/webhooks/{id}\"}, \"put\": {\"operationId\": \"put_webhooks_10\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"type\": \"string\"}], \"security\": [], \"summary\": \"PUT /api/webhooks/{id}\"}}, \"/api/webhooks/{id}/events\": {\"patch\": {\"operationId\": \"patch_webhooks_11\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"type\": \"string\"}], \"security\": [{\"apiKey\": []}], \"summary\": \"PATCH /api/webhooks/{id}/events\"}, \"post\": {\"operationId\": \"post_webhooks_12\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"type\": \"string\"}], \"security\": [], \"summary\": \"POST /api/webhooks/{id}/events\"}, \"put\": {\"operationId\": \"put_webhooks_13\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"type\": \"string\"}], \"security\": [{\"bearerAuth\": []}], \"summary\": \"PUT /api/webhooks/{id}/events\"}}}, \"securityDefinitions\": {\"apiKey\": {\"in\": \"header\", \"name\": \"X-API-Key\", \"type\": \"apiKey\"}, \"bearerAuth\": {\"in\": \"header\", \"name\": \"Authorization\", \"type\": \"apiKey\"}}, \"swagger\": \"2.0\"}",
+   "content_type": "application/json",
+   "status": 200
+  }
+ },
+ "truth": {
+  "concrete_paths": [
+   "/.well-known/openapi.json",
+   "/api/jobs",
+   "/api/users",
+   "/api/webhooks"
+  ],
+  "endpoints": [
+   [
+    "DELETE",
+    "/api/jobs/{id}"
+   ],
+   [
+    "DELETE",
+    "/api/webhooks"
+   ],
+   [
+    "DELETE",
+    "/api/webhooks/{id}"
+   ],
+   [
+    "GET",
+    "/api/jobs"
+   ],
+   [
+    "GET",
+    "/api/users"
+   ],
+   [
+    "GET",
+    "/api/users/{id}"
+   ],
+   [
+    "GET",
+    "/api/webhooks"
+   ],
+   [
+    "PATCH",
+    "/api/users/{id}"
+   ],
+   [
+    "PATCH",
+    "/api/webhooks"
+   ],
+   [
+    "PATCH",
+    "/api/webhooks/{id}"
+   ],
+   [
+    "PATCH",
+    "/api/webhooks/{id}/events"
+   ],
+   [
+    "POST",
+    "/api/jobs"
+   ],
+   [
+    "POST",
+    "/api/users/{id}"
+   ],
+   [
+    "POST",
+    "/api/webhooks/{id}/events"
+   ],
+   [
+    "PUT",
+    "/api/jobs"
+   ],
+   [
+    "PUT",
+    "/api/jobs/{id}"
+   ],
+   [
+    "PUT",
+    "/api/webhooks"
+   ],
+   [
+    "PUT",
+    "/api/webhooks/{id}"
+   ],
+   [
+    "PUT",
+    "/api/webhooks/{id}/events"
+   ]
+  ],
+  "graphql_urls": [],
+  "spec_urls": [
+   "/.well-known/openapi.json"
+  ]
+ }
+}

@@ -1,0 +1,122 @@
+[
+ {
+  "auth": [
+   "bearerAuth",
+   "apiKey"
+  ],
+  "content_type": null,
+  "method": "GET",
+  "parameters": [
+   {
+    "location": "path",
+    "name": "orderId",
+    "required": true,
+    "type": "integer"
+   },
+   {
+    "location": "header",
+    "name": "X-Tenant",
+    "required": true,
+    "type": "string"
+   }
+  ],
+  "path": "/api/v1/orders/{orderId}/items",
+  "source": "openapi",
+  "status": null,
+  "summary": "Order line items",
+  "tags": []
+ },
+ {
+  "auth": [],
+  "content_type": null,
+  "method": "GET",
+  "parameters": [
+   {
+    "location": "query",
+    "name": "limit",
+    "required": false,
+    "type": "integer"
+   },
+   {
+    "location": "query",
+    "name": "cursor",
+    "required": false,
+    "type": "string"
+   }
+  ],
+  "path": "/api/v1/products",
+  "source": "openapi",
+  "status": null,
+  "summary": "List products",
+  "tags": [
+   "catalog"
+  ]
+ },
+ {
+  "auth": [
+   "bearerAuth"
+  ],
+  "content_type": null,
+  "method": "POST",
+  "parameters": [],
+  "path": "/api/v1/products",
+  "source": "openapi",
+  "status": null,
+  "summary": "createProduct",
+  "tags": [
+   "catalog",
+   "admin"
+  ]
+ },
+ {
+  "auth": [
+   "apiKey"
+  ],
+  "content_type": null,
+  "method": "DELETE",
+  "parameters": [
+   {
+    "location": "path",
+    "name": "id",
+    "required": true,
+    "type": "string"
+   }
+  ],
+  "path": "/api/v1/products/{id}",
+  "source": "openapi",
+  "status": null,
+  "summary": "Delete product",
+  "tags": []
+ },
+ {
+  "auth": [
+   "bearerAuth"
+  ],
+  "content_type": null,
+  "method": "GET",
+  "parameters": [
+   {
+    "location": "path",
+    "name": "id",
+    "required": true,
+    "type": "string"
+   }
+  ],
+  "path": "/api/v1/products/{id}",
+  "source": "openapi",
+  "status": null,
+  "summary": "Get product",
+  "tags": []
+ },
+ {
+  "auth": [],
+  "content_type": null,
+  "method": "GET",
+  "parameters": [],
+  "path": "/health",
+  "source": "openapi",
+  "status": null,
+  "summary": "Liveness",
+  "tags": []
+ }
+]

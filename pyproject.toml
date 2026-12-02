@@ -14,8 +14,30 @@ dependencies = [
     "PyYAML>=6.0",
 ]
 
+[project.optional-dependencies]
+test = [
+    "pytest>=7",
+    "pytest-cov>=4",
+    "responses>=0.23",
+]
+
 [project.scripts]
 api-surveyor = "api_surveyor.cli:main"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/api_surveyor"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "integration: end-to-end tests against an ephemeral loopback API host",
+    "adversarial: hostile-input / crash-safety suite",
+]
+
+[tool.coverage.run]
+source = ["api_surveyor"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true

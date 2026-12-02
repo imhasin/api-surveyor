@@ -1,0 +1,120 @@
+{
+ "category": "swagger2-standard",
+ "graphql": {},
+ "graphql_schema": null,
+ "id": "site-023",
+ "live_paths": [
+  "/v1/audit",
+  "/v1/fulfilment-batches",
+  "/v1/invoices",
+  "/v1/jobs"
+ ],
+ "server_header": "nginx/1.25.3",
+ "soft404": false,
+ "static": {
+  "/api-docs": {
+   "body": "{\"basePath\": \"/\", \"info\": {\"title\": \"Synthetic API\", \"version\": \"1.0.0\"}, \"paths\": {\"/v1/audit\": {\"delete\": {\"operationId\": \"delete_audit_11\", \"security\": [], \"summary\": \"DELETE /v1/audit\"}, \"get\": {\"operationId\": \"get_audit_12\", \"parameters\": [{\"in\": \"query\", \"name\": \"limit\", \"required\": false, \"type\": \"integer\"}], \"security\": [], \"summary\": \"GET /v1/audit\"}, \"patch\": {\"operationId\": \"patch_audit_13\", \"security\": [], \"summary\": \"PATCH /v1/audit\"}}, \"/v1/audit/{id}\": {\"delete\": {\"operationId\": \"delete_audit_14\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"type\": \"string\"}], \"security\": [{\"bearerAuth\": []}], \"summary\": \"DELETE /v1/audit/{id}\"}, \"post\": {\"operationId\": \"post_audit_15\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"type\": \"string\"}], \"security\": [], \"summary\": \"POST /v1/audit/{id}\"}}, \"/v1/audit/{id}/members\": {\"post\": {\"operationId\": \"post_audit_16\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"type\": \"string\"}], \"security\": [], \"summary\": \"POST /v1/audit/{id}/members\"}, \"put\": {\"operationId\": \"put_audit_17\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"type\": \"string\"}], \"security\": [{\"apiKey\": []}], \"summary\": \"PUT /v1/audit/{id}/members\"}}, \"/v1/fulfilment-batches\": {\"get\": {\"operationId\": \"get_fulfilment-batches_18\", \"parameters\": [{\"in\": \"query\", \"name\": \"limit\", \"required\": false, \"type\": \"integer\"}], \"security\": [{\"apiKey\": []}], \"summary\": \"GET /v1/fulfilment-batches\"}, \"post\": {\"operationId\": \"post_fulfilment-batches_19\", \"security\": [{\"apiKey\": []}], \"summary\": \"POST /v1/fulfilment-batches\"}}, \"/v1/fulfilment-batches/{id}\": {\"post\": {\"operationId\": \"post_fulfilment-batches_20\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"type\": \"string\"}], \"security\": [{\"apiKey\": []}], \"summary\": \"POST /v1/fulfilment-batches/{id}\"}}, \"/v1/invoices\": {\"get\": {\"operationId\": \"get_invoices_6\", \"parameters\": [{\"in\": \"query\", \"name\": \"limit\", \"required\": false, \"type\": \"integer\"}], \"security\": [{\"apiKey\": []}], \"summary\": \"GET /v1/invoices\"}, \"put\": {\"operationId\": \"put_invoices_7\", \"security\": [], \"summary\": \"PUT /v1/invoices\"}}, \"/v1/invoices/{id}\": {\"delete\": {\"operationId\": \"delete_invoices_8\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"type\": \"string\"}], \"security\": [{\"apiKey\": []}], \"summary\": \"DELETE /v1/invoices/{id}\"}, \"put\": {\"operationId\": \"put_invoices_9\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"type\": \"string\"}], \"security\": [], \"summary\": \"PUT /v1/invoices/{id}\"}}, \"/v1/invoices/{id}/attachments\": {\"patch\": {\"operationId\": \"patch_invoices_10\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"type\": \"string\"}], \"security\": [{\"bearerAuth\": []}], \"summary\": \"PATCH /v1/invoices/{id}/attachments\"}}, \"/v1/jobs\": {\"get\": {\"operationId\": \"get_jobs_0\", \"parameters\": [{\"in\": \"query\", \"name\": \"limit\", \"required\": false, \"type\": \"integer\"}], \"security\": [{\"bearerAuth\": []}], \"summary\": \"GET /v1/jobs\"}, \"patch\": {\"operationId\": \"patch_jobs_1\", \"security\": [{\"bearerAuth\": []}], \"summary\": \"PATCH /v1/jobs\"}, \"post\": {\"operationId\": \"post_jobs_2\", \"security\": [{\"bearerAuth\": []}], \"summary\": \"POST /v1/jobs\"}}, \"/v1/jobs/{id}\": {\"delete\": {\"operationId\": \"delete_jobs_3\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"type\": \"string\"}], \"security\": [{\"bearerAuth\": []}], \"summary\": \"DELETE /v1/jobs/{id}\"}, \"post\": {\"operationId\": \"post_jobs_4\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"type\": \"string\"}], \"security\": [{\"bearerAuth\": []}], \"summary\": \"POST /v1/jobs/{id}\"}}, \"/v1/jobs/{id}/attachments\": {\"get\": {\"operationId\": \"get_jobs_5\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"type\": \"string\"}], \"security\": [{\"bearerAuth\": []}], \"summary\": \"GET /v1/jobs/{id}/attachments\"}}}, \"securityDefinitions\": {\"apiKey\": {\"in\": \"header\", \"name\": \"X-API-Key\", \"type\": \"apiKey\"}, \"bearerAuth\": {\"in\": \"header\", \"name\": \"Authorization\", \"type\": \"apiKey\"}}, \"swagger\": \"2.0\"}",
+   "content_type": "application/json",
+   "status": 200
+  }
+ },
+ "truth": {
+  "concrete_paths": [
+   "/api-docs",
+   "/v1/audit",
+   "/v1/fulfilment-batches",
+   "/v1/invoices",
+   "/v1/jobs"
+  ],
+  "endpoints": [
+   [
+    "DELETE",
+    "/v1/audit"
+   ],
+   [
+    "DELETE",
+    "/v1/audit/{id}"
+   ],
+   [
+    "DELETE",
+    "/v1/invoices/{id}"
+   ],
+   [
+    "DELETE",
+    "/v1/jobs/{id}"
+   ],
+   [
+    "GET",
+    "/v1/audit"
+   ],
+   [
+    "GET",
+    "/v1/fulfilment-batches"
+   ],
+   [
+    "GET",
+    "/v1/invoices"
+   ],
+   [
+    "GET",
+    "/v1/jobs"
+   ],
+   [
+    "GET",
+    "/v1/jobs/{id}/attachments"
+   ],
+   [
+    "PATCH",
+    "/v1/audit"
+   ],
+   [
+    "PATCH",
+    "/v1/invoices/{id}/attachments"
+   ],
+   [
+    "PATCH",
+    "/v1/jobs"
+   ],
+   [
+    "POST",
+    "/v1/audit/{id}"
+   ],
+   [
+    "POST",
+    "/v1/audit/{id}/members"
+   ],
+   [
+    "POST",
+    "/v1/fulfilment-batches"
+   ],
+   [
+    "POST",
+    "/v1/fulfilment-batches/{id}"
+   ],
+   [
+    "POST",
+    "/v1/jobs"
+   ],
+   [
+    "POST",
+    "/v1/jobs/{id}"
+   ],
+   [
+    "PUT",
+    "/v1/audit/{id}/members"
+   ],
+   [
+    "PUT",
+    "/v1/invoices"
+   ],
+   [
+    "PUT",
+    "/v1/invoices/{id}"
+   ]
+  ],
+  "graphql_urls": [],
+  "spec_urls": [
+   "/api-docs"
+  ]
+ }
+}

@@ -1,0 +1,322 @@
+{
+ "category": "openapi-plus-graphql",
+ "graphql": {
+  "/gql": "introspection"
+ },
+ "graphql_schema": {
+  "data": {
+   "__schema": {
+    "mutationType": {
+     "name": "Mutation"
+    },
+    "queryType": {
+     "name": "Query"
+    },
+    "subscriptionType": null,
+    "types": [
+     {
+      "fields": [
+       {
+        "args": [
+         {
+          "name": "id",
+          "type": {
+           "kind": "NON_NULL",
+           "name": null,
+           "ofType": {
+            "kind": "SCALAR",
+            "name": "ID"
+           }
+          }
+         }
+        ],
+        "description": "users field",
+        "name": "users"
+       },
+       {
+        "args": [
+         {
+          "name": "id",
+          "type": {
+           "kind": "NON_NULL",
+           "name": null,
+           "ofType": {
+            "kind": "SCALAR",
+            "name": "ID"
+           }
+          }
+         }
+        ],
+        "description": "search field",
+        "name": "search"
+       },
+       {
+        "args": [
+         {
+          "name": "id",
+          "type": {
+           "kind": "NON_NULL",
+           "name": null,
+           "ofType": {
+            "kind": "SCALAR",
+            "name": "ID"
+           }
+          }
+         }
+        ],
+        "description": "invoice field",
+        "name": "invoice"
+       }
+      ],
+      "kind": "OBJECT",
+      "name": "Query"
+     },
+     {
+      "fields": [
+       {
+        "args": [
+         {
+          "name": "id",
+          "type": {
+           "kind": "NON_NULL",
+           "name": null,
+           "ofType": {
+            "kind": "SCALAR",
+            "name": "ID"
+           }
+          }
+         }
+        ],
+        "description": "resetPassword field",
+        "name": "resetPassword"
+       },
+       {
+        "args": [
+         {
+          "name": "id",
+          "type": {
+           "kind": "NON_NULL",
+           "name": null,
+           "ofType": {
+            "kind": "SCALAR",
+            "name": "ID"
+           }
+          }
+         }
+        ],
+        "description": "login field",
+        "name": "login"
+       },
+       {
+        "args": [
+         {
+          "name": "id",
+          "type": {
+           "kind": "NON_NULL",
+           "name": null,
+           "ofType": {
+            "kind": "SCALAR",
+            "name": "ID"
+           }
+          }
+         }
+        ],
+        "description": "updateOrder field",
+        "name": "updateOrder"
+       }
+      ],
+      "kind": "OBJECT",
+      "name": "Mutation"
+     },
+     {
+      "fields": null,
+      "kind": "SCALAR",
+      "name": "ID"
+     }
+    ]
+   }
+  }
+ },
+ "id": "site-045",
+ "live_paths": [
+  "/api/v1/files",
+  "/api/v1/invoices",
+  "/api/v1/jobs",
+  "/api/v1/keys",
+  "/api/v1/teams",
+  "/api/v1/tokens"
+ ],
+ "server_header": "Kestrel",
+ "soft404": false,
+ "static": {
+  "/docs/openapi.json": {
+   "body": "{\"components\": {\"securitySchemes\": {\"apiKey\": {\"in\": \"header\", \"name\": \"X-API-Key\", \"type\": \"apiKey\"}, \"bearerAuth\": {\"scheme\": \"bearer\", \"type\": \"http\"}}}, \"info\": {\"title\": \"Synthetic API\", \"version\": \"1.0.0\"}, \"openapi\": \"3.0.3\", \"paths\": {\"/api/v1/files\": {\"delete\": {\"operationId\": \"delete_files_19\", \"security\": [], \"summary\": \"DELETE /api/v1/files\"}, \"get\": {\"operationId\": \"get_files_20\", \"parameters\": [{\"in\": \"query\", \"name\": \"limit\", \"required\": false, \"schema\": {\"type\": \"integer\"}}], \"security\": [{\"bearerAuth\": []}], \"summary\": \"GET /api/v1/files\"}, \"put\": {\"operationId\": \"put_files_21\", \"security\": [{\"bearerAuth\": []}], \"summary\": \"PUT /api/v1/files\"}}, \"/api/v1/files/{id}\": {\"put\": {\"operationId\": \"put_files_22\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"schema\": {\"type\": \"string\"}}], \"security\": [{\"apiKey\": []}], \"summary\": \"PUT /api/v1/files/{id}\"}}, \"/api/v1/files/{id}/members\": {\"delete\": {\"operationId\": \"delete_files_23\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"schema\": {\"type\": \"string\"}}], \"security\": [{\"apiKey\": []}], \"summary\": \"DELETE /api/v1/files/{id}/members\"}}, \"/api/v1/invoices\": {\"get\": {\"operationId\": \"get_invoices_9\", \"parameters\": [{\"in\": \"query\", \"name\": \"limit\", \"required\": false, \"schema\": {\"type\": \"integer\"}}], \"security\": [{\"apiKey\": []}], \"summary\": \"GET /api/v1/invoices\"}, \"put\": {\"operationId\": \"put_invoices_10\", \"security\": [], \"summary\": \"PUT /api/v1/invoices\"}}, \"/api/v1/invoices/{id}\": {\"get\": {\"operationId\": \"get_invoices_11\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"schema\": {\"type\": \"string\"}}], \"security\": [{\"bearerAuth\": []}], \"summary\": \"GET /api/v1/invoices/{id}\"}, \"post\": {\"operationId\": \"post_invoices_12\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"schema\": {\"type\": \"string\"}}], \"security\": [], \"summary\": \"POST /api/v1/invoices/{id}\"}}, \"/api/v1/jobs\": {\"get\": {\"operationId\": \"get_jobs_13\", \"parameters\": [{\"in\": \"query\", \"name\": \"limit\", \"required\": false, \"schema\": {\"type\": \"integer\"}}], \"security\": [{\"bearerAuth\": []}], \"summary\": \"GET /api/v1/jobs\"}, \"patch\": {\"operationId\": \"patch_jobs_14\", \"security\": [{\"bearerAuth\": []}], \"summary\": \"PATCH /api/v1/jobs\"}}, \"/api/v1/jobs/{id}\": {\"delete\": {\"operationId\": \"delete_jobs_15\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"schema\": {\"type\": \"string\"}}], \"security\": [], \"summary\": \"DELETE /api/v1/jobs/{id}\"}, \"put\": {\"operationId\": \"put_jobs_16\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"schema\": {\"type\": \"string\"}}], \"security\": [{\"bearerAuth\": []}], \"summary\": \"PUT /api/v1/jobs/{id}\"}}, \"/api/v1/jobs/{id}/members\": {\"get\": {\"operationId\": \"get_jobs_17\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"schema\": {\"type\": \"string\"}}], \"security\": [{\"bearerAuth\": []}], \"summary\": \"GET /api/v1/jobs/{id}/members\"}, \"put\": {\"operationId\": \"put_jobs_18\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"schema\": {\"type\": \"string\"}}], \"security\": [{\"bearerAuth\": []}], \"summary\": \"PUT /api/v1/jobs/{id}/members\"}}, \"/api/v1/keys\": {\"get\": {\"operationId\": \"get_keys_4\", \"parameters\": [{\"in\": \"query\", \"name\": \"limit\", \"required\": false, \"schema\": {\"type\": \"integer\"}}], \"security\": [{\"apiKey\": []}], \"summary\": \"GET /api/v1/keys\"}, \"patch\": {\"operationId\": \"patch_keys_5\", \"security\": [{\"bearerAuth\": []}], \"summary\": \"PATCH /api/v1/keys\"}, \"post\": {\"operationId\": \"post_keys_6\", \"security\": [{\"apiKey\": []}], \"summary\": \"POST /api/v1/keys\"}}, \"/api/v1/keys/{id}\": {\"patch\": {\"operationId\": \"patch_keys_7\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"schema\": {\"type\": \"string\"}}], \"security\": [{\"bearerAuth\": []}], \"summary\": \"PATCH /api/v1/keys/{id}\"}, \"post\": {\"operationId\": \"post_keys_8\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"schema\": {\"type\": \"string\"}}], \"security\": [{\"bearerAuth\": []}], \"summary\": \"POST /api/v1/keys/{id}\"}}, \"/api/v1/teams\": {\"get\": {\"operationId\": \"get_teams_24\", \"parameters\": [{\"in\": \"query\", \"name\": \"limit\", \"required\": false, \"schema\": {\"type\": \"integer\"}}], \"security\": [{\"bearerAuth\": []}], \"summary\": \"GET /api/v1/teams\"}, \"post\": {\"operationId\": \"post_teams_25\", \"security\": [{\"bearerAuth\": []}], \"summary\": \"POST /api/v1/teams\"}, \"put\": {\"operationId\": \"put_teams_26\", \"security\": [], \"summary\": \"PUT /api/v1/teams\"}}, \"/api/v1/teams/{id}\": {\"delete\": {\"operationId\": \"delete_teams_27\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"schema\": {\"type\": \"string\"}}], \"security\": [{\"apiKey\": []}], \"summary\": \"DELETE /api/v1/teams/{id}\"}, \"get\": {\"operationId\": \"get_teams_28\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"schema\": {\"type\": \"string\"}}], \"security\": [], \"summary\": \"GET /api/v1/teams/{id}\"}, \"put\": {\"operationId\": \"put_teams_29\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"schema\": {\"type\": \"string\"}}], \"security\": [{\"bearerAuth\": []}], \"summary\": \"PUT /api/v1/teams/{id}\"}}, \"/api/v1/tokens\": {\"get\": {\"operationId\": \"get_tokens_0\", \"parameters\": [{\"in\": \"query\", \"name\": \"limit\", \"required\": false, \"schema\": {\"type\": \"integer\"}}], \"security\": [{\"bearerAuth\": []}], \"summary\": \"GET /api/v1/tokens\"}, \"patch\": {\"operationId\": \"patch_tokens_1\", \"security\": [{\"apiKey\": []}], \"summary\": \"PATCH /api/v1/tokens\"}, \"post\": {\"operationId\": \"post_tokens_2\", \"security\": [{\"bearerAuth\": []}], \"summary\": \"POST /api/v1/tokens\"}}, \"/api/v1/tokens/{id}\": {\"put\": {\"operationId\": \"put_tokens_3\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"schema\": {\"type\": \"string\"}}], \"security\": [{\"bearerAuth\": []}], \"summary\": \"PUT /api/v1/tokens/{id}\"}}}}",
+   "content_type": "application/json",
+   "status": 200
+  }
+ },
+ "truth": {
+  "concrete_paths": [
+   "/api/v1/files",
+   "/api/v1/invoices",
+   "/api/v1/jobs",
+   "/api/v1/keys",
+   "/api/v1/teams",
+   "/api/v1/tokens",
+   "/docs/openapi.json",
+   "/gql"
+  ],
+  "endpoints": [
+   [
+    "DELETE",
+    "/api/v1/files"
+   ],
+   [
+    "DELETE",
+    "/api/v1/files/{id}/members"
+   ],
+   [
+    "DELETE",
+    "/api/v1/jobs/{id}"
+   ],
+   [
+    "DELETE",
+    "/api/v1/teams/{id}"
+   ],
+   [
+    "GET",
+    "/api/v1/files"
+   ],
+   [
+    "GET",
+    "/api/v1/invoices"
+   ],
+   [
+    "GET",
+    "/api/v1/invoices/{id}"
+   ],
+   [
+    "GET",
+    "/api/v1/jobs"
+   ],
+   [
+    "GET",
+    "/api/v1/jobs/{id}/members"
+   ],
+   [
+    "GET",
+    "/api/v1/keys"
+   ],
+   [
+    "GET",
+    "/api/v1/teams"
+   ],
+   [
+    "GET",
+    "/api/v1/teams/{id}"
+   ],
+   [
+    "GET",
+    "/api/v1/tokens"
+   ],
+   [
+    "MUTATION",
+    "/login"
+   ],
+   [
+    "MUTATION",
+    "/resetPassword"
+   ],
+   [
+    "MUTATION",
+    "/updateOrder"
+   ],
+   [
+    "PATCH",
+    "/api/v1/jobs"
+   ],
+   [
+    "PATCH",
+    "/api/v1/keys"
+   ],
+   [
+    "PATCH",
+    "/api/v1/keys/{id}"
+   ],
+   [
+    "PATCH",
+    "/api/v1/tokens"
+   ],
+   [
+    "POST",
+    "/api/v1/invoices/{id}"
+   ],
+   [
+    "POST",
+    "/api/v1/keys"
+   ],
+   [
+    "POST",
+    "/api/v1/keys/{id}"
+   ],
+   [
+    "POST",
+    "/api/v1/teams"
+   ],
+   [
+    "POST",
+    "/api/v1/tokens"
+   ],
+   [
+    "PUT",
+    "/api/v1/files"
+   ],
+   [
+    "PUT",
+    "/api/v1/files/{id}"
+   ],
+   [
+    "PUT",
+    "/api/v1/invoices"
+   ],
+   [
+    "PUT",
+    "/api/v1/jobs/{id}"
+   ],
+   [
+    "PUT",
+    "/api/v1/jobs/{id}/members"
+   ],
+   [
+    "PUT",
+    "/api/v1/teams"
+   ],
+   [
+    "PUT",
+    "/api/v1/teams/{id}"
+   ],
+   [
+    "PUT",
+    "/api/v1/tokens/{id}"
+   ],
+   [
+    "QUERY",
+    "/invoice"
+   ],
+   [
+    "QUERY",
+    "/search"
+   ],
+   [
+    "QUERY",
+    "/users"
+   ]
+  ],
+  "graphql_urls": [
+   "/gql"
+  ],
+  "spec_urls": [
+   "/docs/openapi.json"
+  ]
+ }
+}

@@ -1,0 +1,299 @@
+{
+ "category": "openapi-plus-graphql",
+ "graphql": {
+  "/api/graphql": "introspection"
+ },
+ "graphql_schema": {
+  "data": {
+   "__schema": {
+    "mutationType": {
+     "name": "Mutation"
+    },
+    "queryType": {
+     "name": "Query"
+    },
+    "subscriptionType": null,
+    "types": [
+     {
+      "fields": [
+       {
+        "args": [
+         {
+          "name": "id",
+          "type": {
+           "kind": "NON_NULL",
+           "name": null,
+           "ofType": {
+            "kind": "SCALAR",
+            "name": "ID"
+           }
+          }
+         }
+        ],
+        "description": "product field",
+        "name": "product"
+       },
+       {
+        "args": [
+         {
+          "name": "id",
+          "type": {
+           "kind": "NON_NULL",
+           "name": null,
+           "ofType": {
+            "kind": "SCALAR",
+            "name": "ID"
+           }
+          }
+         }
+        ],
+        "description": "invoice field",
+        "name": "invoice"
+       },
+       {
+        "args": [
+         {
+          "name": "id",
+          "type": {
+           "kind": "NON_NULL",
+           "name": null,
+           "ofType": {
+            "kind": "SCALAR",
+            "name": "ID"
+           }
+          }
+         }
+        ],
+        "description": "node field",
+        "name": "node"
+       },
+       {
+        "args": [
+         {
+          "name": "id",
+          "type": {
+           "kind": "NON_NULL",
+           "name": null,
+           "ofType": {
+            "kind": "SCALAR",
+            "name": "ID"
+           }
+          }
+         }
+        ],
+        "description": "users field",
+        "name": "users"
+       }
+      ],
+      "kind": "OBJECT",
+      "name": "Query"
+     },
+     {
+      "fields": [
+       {
+        "args": [
+         {
+          "name": "id",
+          "type": {
+           "kind": "NON_NULL",
+           "name": null,
+           "ofType": {
+            "kind": "SCALAR",
+            "name": "ID"
+           }
+          }
+         }
+        ],
+        "description": "updateOrder field",
+        "name": "updateOrder"
+       },
+       {
+        "args": [
+         {
+          "name": "id",
+          "type": {
+           "kind": "NON_NULL",
+           "name": null,
+           "ofType": {
+            "kind": "SCALAR",
+            "name": "ID"
+           }
+          }
+         }
+        ],
+        "description": "createUser field",
+        "name": "createUser"
+       },
+       {
+        "args": [
+         {
+          "name": "id",
+          "type": {
+           "kind": "NON_NULL",
+           "name": null,
+           "ofType": {
+            "kind": "SCALAR",
+            "name": "ID"
+           }
+          }
+         }
+        ],
+        "description": "uploadFile field",
+        "name": "uploadFile"
+       }
+      ],
+      "kind": "OBJECT",
+      "name": "Mutation"
+     },
+     {
+      "fields": null,
+      "kind": "SCALAR",
+      "name": "ID"
+     }
+    ]
+   }
+  }
+ },
+ "id": "site-046",
+ "live_paths": [
+  "/v1/jobs",
+  "/v1/kyc-checks",
+  "/v1/tariff-tables",
+  "/v1/users"
+ ],
+ "server_header": "nginx/1.25.3",
+ "soft404": false,
+ "static": {
+  "/swagger/v1/swagger.json": {
+   "body": "{\"components\": {\"securitySchemes\": {\"apiKey\": {\"in\": \"header\", \"name\": \"X-API-Key\", \"type\": \"apiKey\"}, \"bearerAuth\": {\"scheme\": \"bearer\", \"type\": \"http\"}}}, \"info\": {\"title\": \"Synthetic API\", \"version\": \"1.0.0\"}, \"openapi\": \"3.0.3\", \"paths\": {\"/v1/jobs\": {\"get\": {\"operationId\": \"get_jobs_8\", \"parameters\": [{\"in\": \"query\", \"name\": \"limit\", \"required\": false, \"schema\": {\"type\": \"integer\"}}], \"security\": [{\"bearerAuth\": []}], \"summary\": \"GET /v1/jobs\"}, \"post\": {\"operationId\": \"post_jobs_9\", \"security\": [{\"apiKey\": []}], \"summary\": \"POST /v1/jobs\"}}, \"/v1/jobs/{id}\": {\"delete\": {\"operationId\": \"delete_jobs_10\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"schema\": {\"type\": \"string\"}}], \"security\": [{\"apiKey\": []}], \"summary\": \"DELETE /v1/jobs/{id}\"}, \"get\": {\"operationId\": \"get_jobs_11\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"schema\": {\"type\": \"string\"}}], \"security\": [], \"summary\": \"GET /v1/jobs/{id}\"}}, \"/v1/kyc-checks\": {\"get\": {\"operationId\": \"get_kyc-checks_12\", \"parameters\": [{\"in\": \"query\", \"name\": \"limit\", \"required\": false, \"schema\": {\"type\": \"integer\"}}], \"security\": [{\"apiKey\": []}], \"summary\": \"GET /v1/kyc-checks\"}, \"post\": {\"operationId\": \"post_kyc-checks_13\", \"security\": [{\"bearerAuth\": []}], \"summary\": \"POST /v1/kyc-checks\"}}, \"/v1/kyc-checks/{id}\": {\"put\": {\"operationId\": \"put_kyc-checks_14\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"schema\": {\"type\": \"string\"}}], \"security\": [], \"summary\": \"PUT /v1/kyc-checks/{id}\"}}, \"/v1/tariff-tables\": {\"get\": {\"operationId\": \"get_tariff-tables_15\", \"parameters\": [{\"in\": \"query\", \"name\": \"limit\", \"required\": false, \"schema\": {\"type\": \"integer\"}}], \"security\": [], \"summary\": \"GET /v1/tariff-tables\"}, \"post\": {\"operationId\": \"post_tariff-tables_16\", \"security\": [], \"summary\": \"POST /v1/tariff-tables\"}}, \"/v1/tariff-tables/{id}\": {\"delete\": {\"operationId\": \"delete_tariff-tables_17\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"schema\": {\"type\": \"string\"}}], \"security\": [{\"apiKey\": []}], \"summary\": \"DELETE /v1/tariff-tables/{id}\"}, \"patch\": {\"operationId\": \"patch_tariff-tables_18\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"schema\": {\"type\": \"string\"}}], \"security\": [{\"apiKey\": []}], \"summary\": \"PATCH /v1/tariff-tables/{id}\"}, \"put\": {\"operationId\": \"put_tariff-tables_19\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"schema\": {\"type\": \"string\"}}], \"security\": [], \"summary\": \"PUT /v1/tariff-tables/{id}\"}}, \"/v1/users\": {\"delete\": {\"operationId\": \"delete_users_0\", \"security\": [{\"apiKey\": []}], \"summary\": \"DELETE /v1/users\"}, \"get\": {\"operationId\": \"get_users_1\", \"parameters\": [{\"in\": \"query\", \"name\": \"limit\", \"required\": false, \"schema\": {\"type\": \"integer\"}}], \"security\": [{\"apiKey\": []}], \"summary\": \"GET /v1/users\"}, \"post\": {\"operationId\": \"post_users_2\", \"security\": [{\"bearerAuth\": []}], \"summary\": \"POST /v1/users\"}}, \"/v1/users/{id}\": {\"delete\": {\"operationId\": \"delete_users_3\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"schema\": {\"type\": \"string\"}}], \"security\": [{\"bearerAuth\": []}], \"summary\": \"DELETE /v1/users/{id}\"}, \"patch\": {\"operationId\": \"patch_users_4\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"schema\": {\"type\": \"string\"}}], \"security\": [], \"summary\": \"PATCH /v1/users/{id}\"}}, \"/v1/users/{id}/items\": {\"patch\": {\"operationId\": \"patch_users_5\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"schema\": {\"type\": \"string\"}}], \"security\": [], \"summary\": \"PATCH /v1/users/{id}/items\"}, \"post\": {\"operationId\": \"post_users_6\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"schema\": {\"type\": \"string\"}}], \"security\": [], \"summary\": \"POST /v1/users/{id}/items\"}, \"put\": {\"operationId\": \"put_users_7\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"schema\": {\"type\": \"string\"}}], \"security\": [{\"apiKey\": []}], \"summary\": \"PUT /v1/users/{id}/items\"}}}}",
+   "content_type": "application/json",
+   "status": 200
+  }
+ },
+ "truth": {
+  "concrete_paths": [
+   "/api/graphql",
+   "/swagger/v1/swagger.json",
+   "/v1/jobs",
+   "/v1/kyc-checks",
+   "/v1/tariff-tables",
+   "/v1/users"
+  ],
+  "endpoints": [
+   [
+    "DELETE",
+    "/v1/jobs/{id}"
+   ],
+   [
+    "DELETE",
+    "/v1/tariff-tables/{id}"
+   ],
+   [
+    "DELETE",
+    "/v1/users"
+   ],
+   [
+    "DELETE",
+    "/v1/users/{id}"
+   ],
+   [
+    "GET",
+    "/v1/jobs"
+   ],
+   [
+    "GET",
+    "/v1/jobs/{id}"
+   ],
+   [
+    "GET",
+    "/v1/kyc-checks"
+   ],
+   [
+    "GET",
+    "/v1/tariff-tables"
+   ],
+   [
+    "GET",
+    "/v1/users"
+   ],
+   [
+    "MUTATION",
+    "/createUser"
+   ],
+   [
+    "MUTATION",
+    "/updateOrder"
+   ],
+   [
+    "MUTATION",
+    "/uploadFile"
+   ],
+   [
+    "PATCH",
+    "/v1/tariff-tables/{id}"
+   ],
+   [
+    "PATCH",
+    "/v1/users/{id}"
+   ],
+   [
+    "PATCH",
+    "/v1/users/{id}/items"
+   ],
+   [
+    "POST",
+    "/v1/jobs"
+   ],
+   [
+    "POST",
+    "/v1/kyc-checks"
+   ],
+   [
+    "POST",
+    "/v1/tariff-tables"
+   ],
+   [
+    "POST",
+    "/v1/users"
+   ],
+   [
+    "POST",
+    "/v1/users/{id}/items"
+   ],
+   [
+    "PUT",
+    "/v1/kyc-checks/{id}"
+   ],
+   [
+    "PUT",
+    "/v1/tariff-tables/{id}"
+   ],
+   [
+    "PUT",
+    "/v1/users/{id}/items"
+   ],
+   [
+    "QUERY",
+    "/invoice"
+   ],
+   [
+    "QUERY",
+    "/node"
+   ],
+   [
+    "QUERY",
+    "/product"
+   ],
+   [
+    "QUERY",
+    "/users"
+   ]
+  ],
+  "graphql_urls": [
+   "/api/graphql"
+  ],
+  "spec_urls": [
+   "/swagger/v1/swagger.json"
+  ]
+ }
+}

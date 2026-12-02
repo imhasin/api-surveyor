@@ -1,0 +1,94 @@
+[
+ {
+  "auth": [],
+  "content_type": null,
+  "method": "QUERY",
+  "parameters": [],
+  "path": "/me",
+  "source": "graphql",
+  "status": null,
+  "summary": "Current user",
+  "tags": [
+   "graphql"
+  ]
+ },
+ {
+  "auth": [],
+  "content_type": null,
+  "method": "SUBSCRIPTION",
+  "parameters": [],
+  "path": "/orderUpdated",
+  "source": "graphql",
+  "status": null,
+  "summary": "",
+  "tags": [
+   "graphql"
+  ]
+ },
+ {
+  "auth": [],
+  "content_type": null,
+  "method": "MUTATION",
+  "parameters": [
+   {
+    "location": "body",
+    "name": "email",
+    "required": false,
+    "type": "String"
+   }
+  ],
+  "path": "/resetPassword",
+  "source": "graphql",
+  "status": null,
+  "summary": "Starts a reset",
+  "tags": [
+   "graphql"
+  ]
+ },
+ {
+  "auth": [],
+  "content_type": null,
+  "method": "QUERY",
+  "parameters": [
+   {
+    "location": "body",
+    "name": "term",
+    "required": false,
+    "type": "String"
+   },
+   {
+    "location": "body",
+    "name": "first",
+    "required": false,
+    "type": "Int"
+   }
+  ],
+  "path": "/search",
+  "source": "graphql",
+  "status": null,
+  "summary": "",
+  "tags": [
+   "graphql"
+  ]
+ },
+ {
+  "auth": [],
+  "content_type": null,
+  "method": "QUERY",
+  "parameters": [
+   {
+    "location": "body",
+    "name": "id",
+    "required": false,
+    "type": "ID"
+   }
+  ],
+  "path": "/user",
+  "source": "graphql",
+  "status": null,
+  "summary": "User by id",
+  "tags": [
+   "graphql"
+  ]
+ }
+]

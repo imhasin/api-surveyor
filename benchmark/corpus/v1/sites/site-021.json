@@ -1,0 +1,114 @@
+{
+ "category": "swagger2-standard",
+ "graphql": {},
+ "graphql_schema": null,
+ "id": "site-021",
+ "live_paths": [
+  "/api/v1/keys",
+  "/api/v1/projects",
+  "/api/v1/tokens"
+ ],
+ "server_header": "envoy",
+ "soft404": false,
+ "static": {
+  "/openapi.json": {
+   "body": "{\"basePath\": \"/\", \"info\": {\"title\": \"Synthetic API\", \"version\": \"1.0.0\"}, \"paths\": {\"/api/v1/keys\": {\"delete\": {\"operationId\": \"delete_keys_5\", \"security\": [{\"bearerAuth\": []}], \"summary\": \"DELETE /api/v1/keys\"}, \"get\": {\"operationId\": \"get_keys_6\", \"parameters\": [{\"in\": \"query\", \"name\": \"limit\", \"required\": false, \"type\": \"integer\"}], \"security\": [{\"bearerAuth\": []}], \"summary\": \"GET /api/v1/keys\"}, \"post\": {\"operationId\": \"post_keys_7\", \"security\": [], \"summary\": \"POST /api/v1/keys\"}}, \"/api/v1/keys/{id}\": {\"patch\": {\"operationId\": \"patch_keys_8\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"type\": \"string\"}], \"security\": [{\"apiKey\": []}], \"summary\": \"PATCH /api/v1/keys/{id}\"}}, \"/api/v1/keys/{id}/members\": {\"delete\": {\"operationId\": \"delete_keys_9\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"type\": \"string\"}], \"security\": [{\"apiKey\": []}], \"summary\": \"DELETE /api/v1/keys/{id}/members\"}}, \"/api/v1/projects\": {\"delete\": {\"operationId\": \"delete_projects_10\", \"security\": [{\"bearerAuth\": []}], \"summary\": \"DELETE /api/v1/projects\"}, \"get\": {\"operationId\": \"get_projects_11\", \"parameters\": [{\"in\": \"query\", \"name\": \"limit\", \"required\": false, \"type\": \"integer\"}], \"security\": [{\"bearerAuth\": []}], \"summary\": \"GET /api/v1/projects\"}, \"post\": {\"operationId\": \"post_projects_12\", \"security\": [], \"summary\": \"POST /api/v1/projects\"}, \"put\": {\"operationId\": \"put_projects_13\", \"security\": [{\"apiKey\": []}], \"summary\": \"PUT /api/v1/projects\"}}, \"/api/v1/projects/{id}\": {\"delete\": {\"operationId\": \"delete_projects_14\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"type\": \"string\"}], \"security\": [{\"bearerAuth\": []}], \"summary\": \"DELETE /api/v1/projects/{id}\"}, \"get\": {\"operationId\": \"get_projects_15\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"type\": \"string\"}], \"security\": [{\"bearerAuth\": []}], \"summary\": \"GET /api/v1/projects/{id}\"}, \"post\": {\"operationId\": \"post_projects_16\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"type\": \"string\"}], \"security\": [{\"apiKey\": []}], \"summary\": \"POST /api/v1/projects/{id}\"}}, \"/api/v1/projects/{id}/history\": {\"delete\": {\"operationId\": \"delete_projects_17\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"type\": \"string\"}], \"security\": [{\"bearerAuth\": []}], \"summary\": \"DELETE /api/v1/projects/{id}/history\"}, \"get\": {\"operationId\": \"get_projects_18\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"type\": \"string\"}], \"security\": [], \"summary\": \"GET /api/v1/projects/{id}/history\"}, \"post\": {\"operationId\": \"post_projects_19\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"type\": \"string\"}], \"security\": [], \"summary\": \"POST /api/v1/projects/{id}/history\"}}, \"/api/v1/tokens\": {\"get\": {\"operationId\": \"get_tokens_0\", \"parameters\": [{\"in\": \"query\", \"name\": \"limit\", \"required\": false, \"type\": \"integer\"}], \"security\": [], \"summary\": \"GET /api/v1/tokens\"}, \"post\": {\"operationId\": \"post_tokens_1\", \"security\": [{\"bearerAuth\": []}], \"summary\": \"POST /api/v1/tokens\"}, \"put\": {\"operationId\": \"put_tokens_2\", \"security\": [{\"bearerAuth\": []}], \"summary\": \"PUT /api/v1/tokens\"}}, \"/api/v1/tokens/{id}\": {\"delete\": {\"operationId\": \"delete_tokens_3\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"type\": \"string\"}], \"security\": [{\"apiKey\": []}], \"summary\": \"DELETE /api/v1/tokens/{id}\"}, \"patch\": {\"operationId\": \"patch_tokens_4\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"type\": \"string\"}], \"security\": [], \"summary\": \"PATCH /api/v1/tokens/{id}\"}}}, \"securityDefinitions\": {\"apiKey\": {\"in\": \"header\", \"name\": \"X-API-Key\", \"type\": \"apiKey\"}, \"bearerAuth\": {\"in\": \"header\", \"name\": \"Authorization\", \"type\": \"apiKey\"}}, \"swagger\": \"2.0\"}",
+   "content_type": "application/json",
+   "status": 200
+  }
+ },
+ "truth": {
+  "concrete_paths": [
+   "/api/v1/keys",
+   "/api/v1/projects",
+   "/api/v1/tokens",
+   "/openapi.json"
+  ],
+  "endpoints": [
+   [
+    "DELETE",
+    "/api/v1/keys"
+   ],
+   [
+    "DELETE",
+    "/api/v1/keys/{id}/members"
+   ],
+   [
+    "DELETE",
+    "/api/v1/projects"
+   ],
+   [
+    "DELETE",
+    "/api/v1/projects/{id}"
+   ],
+   [
+    "DELETE",
+    "/api/v1/projects/{id}/history"
+   ],
+   [
+    "DELETE",
+    "/api/v1/tokens/{id}"
+   ],
+   [
+    "GET",
+    "/api/v1/keys"
+   ],
+   [
+    "GET",
+    "/api/v1/projects"
+   ],
+   [
+    "GET",
+    "/api/v1/projects/{id}"
+   ],
+   [
+    "GET",
+    "/api/v1/projects/{id}/history"
+   ],
+   [
+    "GET",
+    "/api/v1/tokens"
+   ],
+   [
+    "PATCH",
+    "/api/v1/keys/{id}"
+   ],
+   [
+    "PATCH",
+    "/api/v1/tokens/{id}"
+   ],
+   [
+    "POST",
+    "/api/v1/keys"
+   ],
+   [
+    "POST",
+    "/api/v1/projects"
+   ],
+   [
+    "POST",
+    "/api/v1/projects/{id}"
+   ],
+   [
+    "POST",
+    "/api/v1/projects/{id}/history"
+   ],
+   [
+    "POST",
+    "/api/v1/tokens"
+   ],
+   [
+    "PUT",
+    "/api/v1/projects"
+   ],
+   [
+    "PUT",
+    "/api/v1/tokens"
+   ]
+  ],
+  "graphql_urls": [],
+  "spec_urls": [
+   "/openapi.json"
+  ]
+ }
+}

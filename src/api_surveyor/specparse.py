@@ -117,7 +117,8 @@ def parse_openapi(doc: dict, source_url: str = "") -> list[Endpoint]:
             if not isinstance(op, dict):
                 continue
             params: list[Parameter] = []
-            for p in list(shared_params) + (op.get("parameters") or []):
+            op_params = op.get("parameters") if isinstance(op.get("parameters"), list) else []
+            for p in list(shared_params) + op_params:
                 if not isinstance(p, dict):
                     continue
                 name = p.get("name")
