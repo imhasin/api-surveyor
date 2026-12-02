@@ -7,3 +7,4 @@ api-surveyor-*/
 *.pyc
 .coverage
 coverage.xml
+site/
