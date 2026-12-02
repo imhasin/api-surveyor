@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "api-surveyor"
-version = "0.1.0"
+version = "0.2.0"
 description = "Non-intrusive API surface discovery and documentation tool: finds OpenAPI/Swagger/GraphQL specs, builds a normalized endpoint inventory, fingerprints the host, and emits a ranked JSON/Markdown report"
 readme = "README.md"
 requires-python = ">=3.9"
