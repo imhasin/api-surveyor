@@ -84,7 +84,16 @@ class SafeResponse:
 
 
 class ThrottledClient:
-    """Session wrapper enforcing the controls documented in the module docstring."""
+    """Session wrapper enforcing the controls documented in the module docstring.
+
+    Beyond the throttle and request cap it also fails fast: after a few
+    consecutive transport failures (refused / timed out) or once the
+    ``max_runtime`` deadline passes, the client latches into an "aborted"
+    state and every later request returns None immediately, so a dead or
+    tarpitting target costs seconds rather than minutes."""
+
+    ABORT_AFTER_FAILURES_COLD = 3  # consecutive failures with no success yet
+    ABORT_AFTER_FAILURES_WARM = 8  # consecutive failures after at least one success
 
     def __init__(
         self,
@@ -95,6 +104,7 @@ class ThrottledClient:
         verify_tls: bool = True,
         headers: Optional[dict] = None,
         allow_cross_host_redirects: bool = False,
+        max_runtime: Optional[float] = None,
     ) -> None:
         self.throttle = max(0.0, float(throttle))
         self.timeout = timeout
@@ -102,6 +112,10 @@ class ThrottledClient:
         self.max_requests = max_requests
         self.allow_cross_host_redirects = allow_cross_host_redirects
         self.request_count = 0
+        self.responses_received = 0
+        self.consecutive_failures = 0
+        self.aborted_reason: Optional[str] = None
+        self._deadline = time.monotonic() + max_runtime if max_runtime and max_runtime > 0 else None
         self._last_request_at = 0.0
         self.session = requests.Session()
         self.session.verify = verify_tls
@@ -117,6 +131,49 @@ class ThrottledClient:
         if remaining > 0:
             time.sleep(remaining)
 
+    @property
+    def budget_left(self) -> int:
+        return max(0, self.max_requests - self.request_count)
+
+    def _may_send(self) -> bool:
+        if self.aborted_reason:
+            return False
+        if self.request_count >= self.max_requests:
+            return False
+        if self._deadline is not None and time.monotonic() > self._deadline:
+            self.aborted_reason = "max runtime reached"
+            return False
+        return True
+
+    def _note_failure(self) -> None:
+        self.consecutive_failures += 1
+        limit = self.ABORT_AFTER_FAILURES_WARM if self.responses_received else self.ABORT_AFTER_FAILURES_COLD
+        if self.consecutive_failures >= limit and not self.aborted_reason:
+            self.aborted_reason = (
+                "target not responding (connection refused / timed out)"
+                if not self.responses_received
+                else "target stopped responding"
+            )
+
+    def _send(self, method: str, url: str, **kwargs):
+        """One bounded, throttled request, never following redirects.
+        Returns the (still-open, streamed) response or None."""
+        if not self._may_send():
+            return None
+        self._throttle()
+        self.request_count += 1
+        self._last_request_at = time.monotonic()
+        try:
+            resp = self.session.request(
+                method, url, timeout=self.timeout, allow_redirects=False, stream=True, **kwargs
+            )
+        except requests.RequestException:
+            self._note_failure()
+            return None
+        self.consecutive_failures = 0
+        self.responses_received += 1
+        return resp
+
     def post_json(self, url: str, payload: dict) -> Optional[SafeResponse]:
         """POST a JSON body (used by the GraphQL prober). No redirects are
         followed - a POST that gets redirected to a different host is not
@@ -125,24 +182,24 @@ class ThrottledClient:
             safe_url = validate_url(url)
         except UnsafeUrlError:
             return None
-        if self.request_count >= self.max_requests:
-            return None
-        self._throttle()
-        self.request_count += 1
-        self._last_request_at = time.monotonic()
-        try:
-            resp = self.session.post(
-                safe_url,
-                json=payload,
-                timeout=self.timeout,
-                allow_redirects=False,
-                stream=True,
-            )
-        except requests.RequestException:
+        resp = self._send("POST", safe_url, json=payload)
+        if resp is None:
             return None
         with resp:
             if resp.is_redirect or resp.is_permanent_redirect:
                 return None
+            return _materialize(resp, safe_url, self.max_bytes)
+
+    def options(self, url: str) -> Optional[SafeResponse]:
+        """OPTIONS probe (never follows redirects); used to learn the Allow set."""
+        try:
+            safe_url = validate_url(url)
+        except UnsafeUrlError:
+            return None
+        resp = self._send("OPTIONS", safe_url)
+        if resp is None:
+            return None
+        with resp:
             return _materialize(resp, safe_url, self.max_bytes)
 
     def get(self, url: str, max_redirects: int = 5) -> Optional[SafeResponse]:
@@ -156,19 +213,8 @@ class ThrottledClient:
 
         original = current
         for _ in range(max_redirects + 1):
-            if self.request_count >= self.max_requests:
-                return None
-            self._throttle()
-            self.request_count += 1
-            self._last_request_at = time.monotonic()
-            try:
-                resp = self.session.get(
-                    current,
-                    timeout=self.timeout,
-                    allow_redirects=False,
-                    stream=True,
-                )
-            except requests.RequestException:
+            resp = self._send("GET", current)
+            if resp is None:
                 return None
 
             with resp:

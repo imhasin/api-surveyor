@@ -11,6 +11,7 @@ query string, so there is no GraphQL/NoSQL injection surface here.
 from __future__ import annotations
 
 import json
+import re
 from typing import Optional
 
 from .httpclient import ThrottledClient
@@ -205,6 +206,77 @@ def endpoints_from_introspection(schema_body: dict, url: str = "") -> list[Endpo
                     summary=str(field.get("description") or "")[:300],
                     parameters=params,
                     tags=tags,
+                )
+            )
+    return endpoints
+
+
+# --- field-suggestion harvesting (introspection disabled) -------------------
+#
+# graphql-js style servers answer an unknown field with
+#   Cannot query field "usersx" on type "Query". Did you mean "users"?
+# even when introspection is off. We send ONE query (and ONE mutation) made
+# only of misspelled common field names. Such a document fails *validation*,
+# so no resolver runs and nothing is executed on the server: it is purely a
+# name oracle. The seed list is fixed; nothing from the target is interpolated.
+
+_SUGGEST_QUERY_SEEDS = (
+    "user", "users", "me", "viewer", "node", "nodes", "login", "profile", "account", "accounts",
+    "admin", "post", "posts", "paste", "pastes", "product", "products", "order", "orders", "item",
+    "items", "book", "books", "search", "config", "settings", "system", "debug", "health", "status",
+    "file", "files", "token", "session", "customer", "customers", "message", "messages", "comment",
+    "comments", "category", "categories", "audit", "audits", "log", "logs", "secret", "secrets",
+    "flag", "flags", "ticket", "tickets", "project", "projects", "team", "teams", "role", "roles",
+)
+_SUGGEST_MUTATION_SEEDS = (
+    "login", "logout", "register", "createUser", "updateUser", "deleteUser", "createPost", "updatePost",
+    "deletePost", "createPaste", "editPaste", "deletePaste", "uploadFile", "importData", "resetPassword",
+    "changePassword", "updateProfile", "createOrder", "addItem", "removeItem", "setRole", "createToken",
+)
+_SUGGEST_RE = re.compile(r'Cannot query field "[^"\n]{1,80}" on type "([^"\n]{1,80})"\.? ?Did you mean ([^?\n]{1,400})\?')
+_NAME_RE = re.compile(r'"([A-Za-z_][A-Za-z0-9_]{0,60})"')
+MAX_SUGGESTED = 200
+
+
+def _error_messages(body_text: str) -> list[str]:
+    body = _safe_json(body_text)
+    errors = body.get("errors") if isinstance(body, dict) else None
+    if not isinstance(errors, list):
+        return []
+    return [str(e.get("message", "")) for e in errors[:500] if isinstance(e, dict)]
+
+
+def _suggestions_from(body_text: str) -> list[str]:
+    names: list[str] = []
+    for message in _error_messages(body_text):
+        for m in _SUGGEST_RE.finditer(message[:2000]):
+            for n in _NAME_RE.findall(m.group(2)):
+                if n not in names:
+                    names.append(n)
+                if len(names) >= MAX_SUGGESTED:
+                    return names
+    return names
+
+
+def harvest_suggestions(client: ThrottledClient, url: str) -> list[Endpoint]:
+    """Recover root field names from "Did you mean" validation errors."""
+    endpoints: list[Endpoint] = []
+    for op_kind, prefix, seeds in (
+        ("QUERY", "query", _SUGGEST_QUERY_SEEDS),
+        ("MUTATION", "mutation", _SUGGEST_MUTATION_SEEDS),
+    ):
+        doc = prefix + " ApiSurveyorSuggest { " + " ".join(s + "x" for s in seeds) + " }"
+        resp = _post_graphql(client, url, doc)
+        if resp is None:
+            continue
+        for name in _suggestions_from(resp.text):
+            endpoints.append(
+                Endpoint(
+                    method=op_kind,
+                    path=f"/{name}",
+                    source="graphql",
+                    summary="inferred from a 'Did you mean' validation error (introspection disabled); args unknown",
+                    tags=["graphql", "from-suggestion"],
                 )
             )
     return endpoints

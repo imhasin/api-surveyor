@@ -47,9 +47,9 @@
         "spec-nonstandard-path": 0.0,
         "swagger2-standard": 1.0
       },
-      "requests_total": 1396,
-      "runtime_seconds": 38.94,
-      "sites_per_second": 1.54,
+      "requests_total": 7044,
+      "runtime_seconds": 43.18,
+      "sites_per_second": 1.39,
       "status": "ok",
       "surface": {
         "f1": 0.9388,
@@ -59,26 +59,26 @@
         "recall": 0.8846,
         "tp": 46
       },
-      "version": "api-surveyor 0.1.0"
+      "version": "api-surveyor 0.2.0"
     },
     "api-surveyor+wordlist": {
       "endpoints": {
-        "f1": 0.7291,
+        "f1": 0.8882,
         "fn": 183,
-        "fp": 543,
-        "precision": 0.6428,
+        "fp": 63,
+        "precision": 0.9394,
         "recall": 0.8422,
         "tp": 977
       },
       "errors": 0,
-      "negative_site_fpr": 0.6667,
+      "negative_site_fpr": 0.3333,
       "negative_sites": 12,
-      "negative_sites_flagged": 8,
+      "negative_sites_flagged": 4,
       "paths": {
-        "f1": 0.4857,
+        "f1": 0.9556,
         "fn": 8,
-        "fp": 494,
-        "precision": 0.3242,
+        "fp": 14,
+        "precision": 0.9442,
         "recall": 0.9673,
         "tp": 237
       },
@@ -94,9 +94,9 @@
         "spec-nonstandard-path": 0.2748,
         "swagger2-standard": 1.0
       },
-      "requests_total": 8596,
-      "runtime_seconds": 45.29,
-      "sites_per_second": 1.32,
+      "requests_total": 14544,
+      "runtime_seconds": 50.14,
+      "sites_per_second": 1.2,
       "status": "ok",
       "surface": {
         "f1": 0.9388,
@@ -106,101 +106,15 @@
         "recall": 0.8846,
         "tp": 46
       },
-      "version": "api-surveyor 0.1.0 --wordlist"
+      "version": "api-surveyor 0.2.0 --wordlist"
     },
     "ffuf": {
-      "endpoints": {
-        "f1": 0.0,
-        "fn": 1160,
-        "fp": 0,
-        "precision": 0.0,
-        "recall": 0.0,
-        "tp": 0
-      },
-      "errors": 0,
-      "negative_site_fpr": 0.3333,
-      "negative_sites": 12,
-      "negative_sites_flagged": 4,
-      "paths": {
-        "f1": 0.8715,
-        "fn": 45,
-        "fp": 14,
-        "precision": 0.9346,
-        "recall": 0.8163,
-        "tp": 200
-      },
-      "per_category_recall": {
-        "decoy-json-nonspec": null,
-        "decoy-soft404": null,
-        "empty-host": null,
-        "graphql-introspection": 0.1194,
-        "graphql-no-introspection": 0.1176,
-        "openapi-plus-graphql": 0.1497,
-        "openapi3-json-standard": 0.1429,
-        "openapi3-yaml-standard": 0.1378,
-        "spec-nonstandard-path": 0.1441,
-        "swagger2-standard": 0.1475
-      },
-      "requests_total": null,
-      "runtime_seconds": 93.27,
-      "sites_per_second": 0.64,
-      "status": "ok",
-      "surface": {
-        "f1": 0.0,
-        "fn": 52,
-        "fp": 0,
-        "precision": 0.0,
-        "recall": 0.0,
-        "tp": 0
-      },
-      "version": "ffuf version: 2.1.0-dev"
+      "reason": "ffuf not on PATH",
+      "status": "not run"
     },
     "kiterunner": {
-      "endpoints": {
-        "f1": 0.0,
-        "fn": 1160,
-        "fp": 0,
-        "precision": 0.0,
-        "recall": 0.0,
-        "tp": 0
-      },
-      "errors": 0,
-      "negative_site_fpr": 0.3333,
-      "negative_sites": 12,
-      "negative_sites_flagged": 4,
-      "paths": {
-        "f1": 0.8791,
-        "fn": 45,
-        "fp": 10,
-        "precision": 0.9524,
-        "recall": 0.8163,
-        "tp": 200
-      },
-      "per_category_recall": {
-        "decoy-json-nonspec": null,
-        "decoy-soft404": null,
-        "empty-host": null,
-        "graphql-introspection": 0.1194,
-        "graphql-no-introspection": 0.1176,
-        "openapi-plus-graphql": 0.1497,
-        "openapi3-json-standard": 0.1429,
-        "openapi3-yaml-standard": 0.1378,
-        "spec-nonstandard-path": 0.1441,
-        "swagger2-standard": 0.1475
-      },
-      "requests_total": null,
-      "runtime_seconds": 42.89,
-      "sites_per_second": 1.4,
-      "status": "ok",
-      "surface": {
-        "f1": 0.0,
-        "fn": 52,
-        "fp": 0,
-        "precision": 0.0,
-        "recall": 0.0,
-        "tp": 0
-      },
-      "version": "kiterunner v1.0.2 (plain -w wordlist)"
+      "reason": "kiterunner not on PATH",
+      "status": "not run"
     },
     "nuclei": {
       "reason": "nuclei-templates not installed (template repo not reachable from the benchmark host); see README",

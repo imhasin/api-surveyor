@@ -17,6 +17,7 @@ import yaml
 
 from .models import Endpoint, Parameter
 
+MAX_YAML_BYTES = 2 * 1024 * 1024  # PyYAML is ~4s/MB; a bigger YAML "spec" is dropped, not parsed
 MAX_YAML_ANCHORS = 50  # a legitimate OpenAPI doc rarely needs more than a handful
 
 
@@ -41,6 +42,8 @@ def parse_spec_text(text: str) -> Optional[dict]:
     except (json.JSONDecodeError, ValueError, RecursionError):
         pass
 
+    if len(text) > MAX_YAML_BYTES:
+        return None
     try:
         _guard_yaml_bomb(text)
         data = yaml.safe_load(text)
@@ -74,6 +77,60 @@ def _security_scheme_names(doc: dict) -> dict:
     if isinstance(defs, dict):
         return {k: (v or {}).get("type", "unknown") for k, v in defs.items() if isinstance(v, dict)}
     return {}
+
+
+def _security_scheme_details(doc: dict) -> dict:
+    """auth scheme name -> concrete detail (type, where it goes, header/param
+    name, http scheme, bearer format). The *name* of an apiKey is what an
+    operator actually needs (e.g. X-CRAFT-API-TOKEN)."""
+    comps = doc.get("components")
+    raw = None
+    if isinstance(comps, dict) and isinstance(comps.get("securitySchemes"), dict):
+        raw = comps["securitySchemes"]
+    elif isinstance(doc.get("securityDefinitions"), dict):
+        raw = doc["securityDefinitions"]
+    out: dict = {}
+    for key, v in (raw or {}).items():
+        if not isinstance(v, dict) or not isinstance(key, str):
+            continue
+        detail = {"scheme": key[:80], "type": str(v.get("type", "unknown"))[:40]}
+        for src, dst in (("in", "in"), ("name", "name"), ("scheme", "http_scheme"), ("bearerFormat", "bearer_format"),
+                         ("flow", "flow"), ("tokenUrl", "token_url"), ("authorizationUrl", "authorization_url")):
+            if isinstance(v.get(src), str):
+                detail[dst] = v[src][:200]
+        if "flows" in v and isinstance(v["flows"], dict):
+            detail["flow"] = ",".join(str(k) for k in list(v["flows"])[:4])
+        out[key] = detail
+    return out
+
+
+def spec_base_prefix(doc: dict) -> str:
+    """The path prefix the spec declares for every route: Swagger 2
+    ``basePath`` or the path part of OpenAPI 3 ``servers[0].url`` (server
+    variables resolved to their defaults). Returns "" or a clean '/prefix'."""
+    from urllib.parse import urlsplit
+
+    raw = ""
+    if isinstance(doc.get("basePath"), str):
+        raw = doc["basePath"]
+    else:
+        servers = doc.get("servers")
+        if isinstance(servers, list) and servers and isinstance(servers[0], dict) and isinstance(servers[0].get("url"), str):
+            raw = servers[0]["url"]
+            variables = servers[0].get("variables")
+            if isinstance(variables, dict):
+                for vname, vdef in list(variables.items())[:10]:
+                    if isinstance(vdef, dict) and isinstance(vdef.get("default"), (str, int)):
+                        raw = raw.replace("{%s}" % vname, str(vdef["default"]))
+            if "://" in raw:
+                raw = urlsplit(raw).path
+            elif raw.startswith("//"):
+                raw = urlsplit("http:" + raw).path
+    raw = raw.split("?")[0].split("#")[0].strip()
+    if not raw.startswith("/") or len(raw) > 200 or "{" in raw or ".." in raw or "\\" in raw:
+        return ""
+    raw = "/" + raw.strip("/")
+    return "" if raw == "/" else raw
 
 
 def _requirement_names(requirement: Any) -> list[str]:
@@ -198,7 +255,9 @@ def parse_openapi(doc: dict, source_url: str = "") -> list[Endpoint]:
         return endpoints
 
     scheme_types = _security_scheme_names(doc)
+    scheme_details = _security_scheme_details(doc)
     global_auth = _requirement_names(doc.get("security"))
+    prefix = spec_base_prefix(doc)
 
     for path, item in paths.items():
         if not isinstance(path, str) or not isinstance(item, dict):
@@ -236,6 +295,8 @@ def parse_openapi(doc: dict, source_url: str = "") -> list[Endpoint]:
 
             auth = _requirement_names(op.get("security")) if "security" in op else global_auth
             auth = [a for a in auth if a in scheme_types] or auth
+            auth = list(dict.fromkeys(auth))
+            details = [scheme_details[a] for a in auth if a in scheme_details]
 
             summary = op.get("summary") or op.get("operationId") or ""
             tags = [t for t in op.get("tags", []) if isinstance(t, str)] if isinstance(op.get("tags"), list) else []
@@ -243,11 +304,13 @@ def parse_openapi(doc: dict, source_url: str = "") -> list[Endpoint]:
             endpoints.append(
                 Endpoint(
                     method=method.upper(),
-                    path=path,
+                    path=(prefix + path) if prefix and not path.startswith(prefix + "/") and path != prefix else path,
+                    declared_path=path if prefix and not path.startswith(prefix + "/") and path != prefix else "",
                     source="openapi",
                     summary=str(summary)[:300],
                     parameters=params,
-                    auth=list(dict.fromkeys(auth)),
+                    auth=auth,
+                    auth_details=details,
                     tags=tags,
                 )
             )

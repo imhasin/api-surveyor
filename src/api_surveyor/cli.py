@@ -66,6 +66,10 @@ def build_parser() -> argparse.ArgumentParser:
     w.add_argument("--max-wordlist-paths", type=int, default=2000, metavar="N",
                     help="cap on wordlist entries actually requested [2000]")
 
+    w.add_argument("--probe-methods", action="store_true",
+                    help="with --wordlist: when GET says 404, also ask OPTIONS (and, if that names no methods, send one "
+                    "empty-JSON POST) to find POST-only routes; recorded only when the answer is Allow / 400 / 415 / 422")
+
     fp = p.add_argument_group("fingerprint")
     fp.add_argument("--no-fingerprint", action="store_true", help="skip host fingerprinting entirely")
     fp.add_argument("--no-httpx", action="store_true",
@@ -79,6 +83,10 @@ def build_parser() -> argparse.ArgumentParser:
                        help="hard cap on total requests made to the target this run [500]")
     perf.add_argument("--allow-cross-host-redirects", action="store_true",
                        help="follow a redirect to a different host/port (default: refuse, to avoid SSRF-via-redirect)")
+
+    perf.add_argument("--max-runtime", type=float, default=300.0, metavar="SEC",
+                       help="hard wall-clock limit for the whole run; 0 disables [300]. The run also stops early "
+                       "after a few consecutive connection failures/timeouts")
 
     o = p.add_argument_group("output")
     o.add_argument("--json", nargs="?", const="-", default=None, metavar="FILE",
@@ -111,6 +119,8 @@ def main(argv: list[str] | None = None) -> int:
         throttle=args.throttle,
         timeout=args.timeout,
         max_requests=args.max_requests,
+        max_runtime=args.max_runtime if args.max_runtime and args.max_runtime > 0 else None,
+        probe_methods=args.probe_methods,
         verify_tls=not args.insecure,
         headers=headers,
         allow_cross_host_redirects=args.allow_cross_host_redirects,
@@ -151,6 +161,10 @@ def main(argv: list[str] | None = None) -> int:
     if not wrote_something:
         _write(render_markdown(result), "-")
 
+    if result.meta.get("responses_received") == 0:
+        print(f"error: no response from {args.target} ({result.meta.get('aborted') or 'no reply'}); "
+              "nothing was surveyed", file=sys.stderr)
+        return 3
     return 0
 
 

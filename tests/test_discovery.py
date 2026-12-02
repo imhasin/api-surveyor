@@ -72,7 +72,7 @@ def test_discover_graphql_endpoints_with_introspection(client):
 
     found = discover_graphql_endpoints(client, BASE, do_introspect=True)
     assert len(found) == 1
-    spec_source, schema = found[0]
+    spec_source, schema, _suggested = found[0]
     assert spec_source.kind == "graphql-introspection"
     assert schema is not None
 
@@ -92,6 +92,6 @@ def test_discover_graphql_endpoints_without_introspection(client):
 
     found = discover_graphql_endpoints(client, BASE, do_introspect=False)
     assert len(found) == 1
-    spec_source, schema = found[0]
+    spec_source, schema, _suggested = found[0]
     assert spec_source.kind == "graphql-detected"
     assert schema is None

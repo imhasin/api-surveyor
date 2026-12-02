@@ -12,6 +12,17 @@ OPENAPI_BODY = {
 }
 
 
+def _register_unknown_404():
+    """Anything not registered explicitly (calibration probes, docs-UI paths,
+    actuator...) answers a plain 404 instead of a transport error, which the
+    client would otherwise read as 'target unreachable'. Registered last so
+    explicit routes win."""
+    import re
+
+    for method in (responses.GET, responses.POST, responses.OPTIONS):
+        responses.add(method, re.compile(r"https://target\.example/.*"), status=404, body="nope")
+
+
 def _register_specs(real_openapi_path="/openapi.json", include_graphql=False):
     for path in OPENAPI_CANDIDATE_PATHS:
         if path == real_openapi_path:
@@ -39,6 +50,7 @@ def test_normalize_target_rejects_unsafe_scheme():
 def test_run_survey_end_to_end_finds_spec_and_fingerprints(client_unused=None):
     _register_specs()
     responses.add(responses.GET, BASE, status=200, body="", headers={"Server": "nginx"})
+    _register_unknown_404()
 
     result = run_survey(
         "target.example",
@@ -76,6 +88,7 @@ def test_run_survey_wordlist_is_opt_in(tmp_path):
     wl = tmp_path / "words.txt"
     wl.write_text("/secret\n")
     responses.add(responses.GET, BASE.rstrip("/") + "/secret", status=200, body="found")
+    _register_unknown_404()
 
     result = run_survey(
         "target.example",

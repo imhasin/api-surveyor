@@ -9,16 +9,111 @@
       "url": "https://api.golden.test/openapi.json",
       "kind": "openapi",
       "status": 200,
-      "confidence": 1.0
+      "confidence": 1.0,
+      "scope": "target"
     },
     {
       "url": "https://api.golden.test/graphql",
       "kind": "graphql-introspection",
       "status": 200,
-      "confidence": 1.0
+      "confidence": 1.0,
+      "scope": "target"
     }
   ],
   "endpoints": [
+    {
+      "method": "MUTATION",
+      "path": "/resetPassword",
+      "source": "graphql",
+      "summary": "Starts a reset",
+      "parameters": [
+        {
+          "name": "email",
+          "location": "body",
+          "required": true,
+          "type": "String"
+        }
+      ],
+      "auth": [],
+      "status": null,
+      "content_type": null,
+      "tags": [
+        "graphql"
+      ],
+      "auth_details": [],
+      "declared_path": "",
+      "scope": "target",
+      "interest": 35,
+      "interest_reasons": [
+        "credential/token handling",
+        "state-changing with no declared auth"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/debug",
+      "source": "wordlist",
+      "summary": "",
+      "parameters": [],
+      "auth": [],
+      "status": 500,
+      "content_type": null,
+      "tags": [],
+      "auth_details": [],
+      "declared_path": "",
+      "scope": "target",
+      "interest": 30,
+      "interest_reasons": [
+        "debug/diagnostic surface"
+      ]
+    },
+    {
+      "method": "QUERY",
+      "path": "/me",
+      "source": "graphql",
+      "summary": "Current user",
+      "parameters": [],
+      "auth": [],
+      "status": null,
+      "content_type": null,
+      "tags": [
+        "graphql"
+      ],
+      "auth_details": [],
+      "declared_path": "",
+      "scope": "target",
+      "interest": 12,
+      "interest_reasons": [
+        "user/account object"
+      ]
+    },
+    {
+      "method": "QUERY",
+      "path": "/user",
+      "source": "graphql",
+      "summary": "User by id",
+      "parameters": [
+        {
+          "name": "id",
+          "location": "body",
+          "required": true,
+          "type": "ID"
+        }
+      ],
+      "auth": [],
+      "status": null,
+      "content_type": null,
+      "tags": [
+        "graphql"
+      ],
+      "auth_details": [],
+      "declared_path": "",
+      "scope": "target",
+      "interest": 12,
+      "interest_reasons": [
+        "user/account object"
+      ]
+    },
     {
       "method": "GET",
       "path": "/api/v1/orders/{orderId}/items",
@@ -44,7 +139,24 @@
       ],
       "status": null,
       "content_type": null,
-      "tags": []
+      "tags": [],
+      "auth_details": [
+        {
+          "scheme": "bearerAuth",
+          "type": "http",
+          "http_scheme": "bearer"
+        },
+        {
+          "scheme": "apiKey",
+          "type": "apiKey",
+          "in": "header",
+          "name": "X-API-Key"
+        }
+      ],
+      "declared_path": "",
+      "scope": "target",
+      "interest": 0,
+      "interest_reasons": []
     },
     {
       "method": "GET",
@@ -71,7 +183,12 @@
       "tags": [
         "catalog",
         "also:wordlist"
-      ]
+      ],
+      "auth_details": [],
+      "declared_path": "",
+      "scope": "target",
+      "interest": 0,
+      "interest_reasons": []
     },
     {
       "method": "POST",
@@ -87,7 +204,18 @@
       "tags": [
         "catalog",
         "admin"
-      ]
+      ],
+      "auth_details": [
+        {
+          "scheme": "bearerAuth",
+          "type": "http",
+          "http_scheme": "bearer"
+        }
+      ],
+      "declared_path": "",
+      "scope": "target",
+      "interest": 0,
+      "interest_reasons": []
     },
     {
       "method": "DELETE",
@@ -107,7 +235,19 @@
       ],
       "status": null,
       "content_type": null,
-      "tags": []
+      "tags": [],
+      "auth_details": [
+        {
+          "scheme": "apiKey",
+          "type": "apiKey",
+          "in": "header",
+          "name": "X-API-Key"
+        }
+      ],
+      "declared_path": "",
+      "scope": "target",
+      "interest": 0,
+      "interest_reasons": []
     },
     {
       "method": "GET",
@@ -127,18 +267,18 @@
       ],
       "status": null,
       "content_type": null,
-      "tags": []
-    },
-    {
-      "method": "GET",
-      "path": "/debug",
-      "source": "wordlist",
-      "summary": "",
-      "parameters": [],
-      "auth": [],
-      "status": 500,
-      "content_type": null,
-      "tags": []
+      "tags": [],
+      "auth_details": [
+        {
+          "scheme": "bearerAuth",
+          "type": "http",
+          "http_scheme": "bearer"
+        }
+      ],
+      "declared_path": "",
+      "scope": "target",
+      "interest": 0,
+      "interest_reasons": []
     },
     {
       "method": "GET",
@@ -149,20 +289,12 @@
       "auth": [],
       "status": null,
       "content_type": null,
-      "tags": []
-    },
-    {
-      "method": "QUERY",
-      "path": "/me",
-      "source": "graphql",
-      "summary": "Current user",
-      "parameters": [],
-      "auth": [],
-      "status": null,
-      "content_type": null,
-      "tags": [
-        "graphql"
-      ]
+      "tags": [],
+      "auth_details": [],
+      "declared_path": "",
+      "scope": "target",
+      "interest": 0,
+      "interest_reasons": []
     },
     {
       "method": "SUBSCRIPTION",
@@ -175,27 +307,12 @@
       "content_type": null,
       "tags": [
         "graphql"
-      ]
-    },
-    {
-      "method": "MUTATION",
-      "path": "/resetPassword",
-      "source": "graphql",
-      "summary": "Starts a reset",
-      "parameters": [
-        {
-          "name": "email",
-          "location": "body",
-          "required": true,
-          "type": "String"
-        }
       ],
-      "auth": [],
-      "status": null,
-      "content_type": null,
-      "tags": [
-        "graphql"
-      ]
+      "auth_details": [],
+      "declared_path": "",
+      "scope": "target",
+      "interest": 0,
+      "interest_reasons": []
     },
     {
       "method": "QUERY",
@@ -221,27 +338,12 @@
       "content_type": null,
       "tags": [
         "graphql"
-      ]
-    },
-    {
-      "method": "QUERY",
-      "path": "/user",
-      "source": "graphql",
-      "summary": "User by id",
-      "parameters": [
-        {
-          "name": "id",
-          "location": "body",
-          "required": true,
-          "type": "ID"
-        }
       ],
-      "auth": [],
-      "status": null,
-      "content_type": null,
-      "tags": [
-        "graphql"
-      ]
+      "auth_details": [],
+      "declared_path": "",
+      "scope": "target",
+      "interest": 0,
+      "interest_reasons": []
     }
   ],
   "findings": [
@@ -257,17 +359,6 @@
       "recommendation": "Disable introspection in production, or confirm it's intentionally left on for this environment."
     },
     {
-      "id": "unauthenticated-endpoints",
-      "title": "7 of 11 declared endpoints have no auth requirement",
-      "detail": "These operations don't list a security requirement in the spec (either globally or per-operation). That can be intentional (public endpoints) or a gap worth confirming manually.",
-      "severity": "medium",
-      "noise": "passive",
-      "confidence": 0.6,
-      "category": "endpoint-inventory",
-      "evidence": "GET /api/v1/products, GET /health, QUERY /me, SUBSCRIPTION /orderUpdated, MUTATION /resetPassword, QUERY /search, QUERY /user",
-      "recommendation": ""
-    },
-    {
       "id": "spec-exposed:https://api.golden.test/openapi.json",
       "title": "API spec publicly reachable",
       "detail": "A openapi document is served at https://api.golden.test/openapi.json with no authentication required to read it.",
@@ -277,6 +368,17 @@
       "category": "spec-discovery",
       "evidence": "HTTP 200 GET https://api.golden.test/openapi.json",
       "recommendation": "Expected for a public API; for an internal/partner API, confirm this exposure is intended."
+    },
+    {
+      "id": "unauthenticated-endpoints",
+      "title": "2 of 6 declared endpoints have no auth requirement",
+      "detail": "These operations don't list a security requirement in the spec (either globally or per-operation). That can be intentional (public endpoints) or a gap worth confirming manually.",
+      "severity": "low",
+      "noise": "passive",
+      "confidence": 0.6,
+      "category": "endpoint-inventory",
+      "evidence": "GET /api/v1/products, GET /health",
+      "recommendation": ""
     },
     {
       "id": "wordlist-500:/debug",
