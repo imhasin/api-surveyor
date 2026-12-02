@@ -1,0 +1,475 @@
+{
+ "categories": {
+  "decoy-json-nonspec": {
+   "count": 4,
+   "negative": true
+  },
+  "decoy-soft404": {
+   "count": 4,
+   "negative": true
+  },
+  "empty-host": {
+   "count": 4,
+   "negative": true
+  },
+  "graphql-introspection": {
+   "count": 8,
+   "negative": false
+  },
+  "graphql-no-introspection": {
+   "count": 4,
+   "negative": false
+  },
+  "openapi-plus-graphql": {
+   "count": 4,
+   "negative": false
+  },
+  "openapi3-json-standard": {
+   "count": 12,
+   "negative": false
+  },
+  "openapi3-yaml-standard": {
+   "count": 6,
+   "negative": false
+  },
+  "spec-nonstandard-path": {
+   "count": 6,
+   "negative": false
+  },
+  "swagger2-standard": {
+   "count": 8,
+   "negative": false
+  }
+ },
+ "corpus_version": "v1",
+ "seed": 20261202,
+ "sites": [
+  {
+   "category": "openapi3-json-standard",
+   "endpoints": 40,
+   "graphql_urls": 0,
+   "id": "site-001",
+   "spec_urls": 1
+  },
+  {
+   "category": "openapi3-json-standard",
+   "endpoints": 38,
+   "graphql_urls": 0,
+   "id": "site-002",
+   "spec_urls": 1
+  },
+  {
+   "category": "openapi3-json-standard",
+   "endpoints": 45,
+   "graphql_urls": 0,
+   "id": "site-003",
+   "spec_urls": 1
+  },
+  {
+   "category": "openapi3-json-standard",
+   "endpoints": 44,
+   "graphql_urls": 0,
+   "id": "site-004",
+   "spec_urls": 1
+  },
+  {
+   "category": "openapi3-json-standard",
+   "endpoints": 23,
+   "graphql_urls": 0,
+   "id": "site-005",
+   "spec_urls": 1
+  },
+  {
+   "category": "openapi3-json-standard",
+   "endpoints": 16,
+   "graphql_urls": 0,
+   "id": "site-006",
+   "spec_urls": 1
+  },
+  {
+   "category": "openapi3-json-standard",
+   "endpoints": 18,
+   "graphql_urls": 0,
+   "id": "site-007",
+   "spec_urls": 1
+  },
+  {
+   "category": "openapi3-json-standard",
+   "endpoints": 32,
+   "graphql_urls": 0,
+   "id": "site-008",
+   "spec_urls": 1
+  },
+  {
+   "category": "openapi3-json-standard",
+   "endpoints": 24,
+   "graphql_urls": 0,
+   "id": "site-009",
+   "spec_urls": 1
+  },
+  {
+   "category": "openapi3-json-standard",
+   "endpoints": 36,
+   "graphql_urls": 0,
+   "id": "site-010",
+   "spec_urls": 1
+  },
+  {
+   "category": "openapi3-json-standard",
+   "endpoints": 27,
+   "graphql_urls": 0,
+   "id": "site-011",
+   "spec_urls": 1
+  },
+  {
+   "category": "openapi3-json-standard",
+   "endpoints": 20,
+   "graphql_urls": 0,
+   "id": "site-012",
+   "spec_urls": 1
+  },
+  {
+   "category": "openapi3-yaml-standard",
+   "endpoints": 35,
+   "graphql_urls": 0,
+   "id": "site-013",
+   "spec_urls": 1
+  },
+  {
+   "category": "openapi3-yaml-standard",
+   "endpoints": 17,
+   "graphql_urls": 0,
+   "id": "site-014",
+   "spec_urls": 1
+  },
+  {
+   "category": "openapi3-yaml-standard",
+   "endpoints": 15,
+   "graphql_urls": 0,
+   "id": "site-015",
+   "spec_urls": 1
+  },
+  {
+   "category": "openapi3-yaml-standard",
+   "endpoints": 20,
+   "graphql_urls": 0,
+   "id": "site-016",
+   "spec_urls": 1
+  },
+  {
+   "category": "openapi3-yaml-standard",
+   "endpoints": 31,
+   "graphql_urls": 0,
+   "id": "site-017",
+   "spec_urls": 1
+  },
+  {
+   "category": "openapi3-yaml-standard",
+   "endpoints": 41,
+   "graphql_urls": 0,
+   "id": "site-018",
+   "spec_urls": 1
+  },
+  {
+   "category": "swagger2-standard",
+   "endpoints": 12,
+   "graphql_urls": 0,
+   "id": "site-019",
+   "spec_urls": 1
+  },
+  {
+   "category": "swagger2-standard",
+   "endpoints": 38,
+   "graphql_urls": 0,
+   "id": "site-020",
+   "spec_urls": 1
+  },
+  {
+   "category": "swagger2-standard",
+   "endpoints": 20,
+   "graphql_urls": 0,
+   "id": "site-021",
+   "spec_urls": 1
+  },
+  {
+   "category": "swagger2-standard",
+   "endpoints": 31,
+   "graphql_urls": 0,
+   "id": "site-022",
+   "spec_urls": 1
+  },
+  {
+   "category": "swagger2-standard",
+   "endpoints": 21,
+   "graphql_urls": 0,
+   "id": "site-023",
+   "spec_urls": 1
+  },
+  {
+   "category": "swagger2-standard",
+   "endpoints": 45,
+   "graphql_urls": 0,
+   "id": "site-024",
+   "spec_urls": 1
+  },
+  {
+   "category": "swagger2-standard",
+   "endpoints": 19,
+   "graphql_urls": 0,
+   "id": "site-025",
+   "spec_urls": 1
+  },
+  {
+   "category": "swagger2-standard",
+   "endpoints": 43,
+   "graphql_urls": 0,
+   "id": "site-026",
+   "spec_urls": 1
+  },
+  {
+   "category": "spec-nonstandard-path",
+   "endpoints": 33,
+   "graphql_urls": 0,
+   "id": "site-027",
+   "spec_urls": 1
+  },
+  {
+   "category": "spec-nonstandard-path",
+   "endpoints": 33,
+   "graphql_urls": 0,
+   "id": "site-028",
+   "spec_urls": 1
+  },
+  {
+   "category": "spec-nonstandard-path",
+   "endpoints": 17,
+   "graphql_urls": 0,
+   "id": "site-029",
+   "spec_urls": 1
+  },
+  {
+   "category": "spec-nonstandard-path",
+   "endpoints": 43,
+   "graphql_urls": 0,
+   "id": "site-030",
+   "spec_urls": 1
+  },
+  {
+   "category": "spec-nonstandard-path",
+   "endpoints": 40,
+   "graphql_urls": 0,
+   "id": "site-031",
+   "spec_urls": 1
+  },
+  {
+   "category": "spec-nonstandard-path",
+   "endpoints": 16,
+   "graphql_urls": 0,
+   "id": "site-032",
+   "spec_urls": 1
+  },
+  {
+   "category": "graphql-introspection",
+   "endpoints": 6,
+   "graphql_urls": 1,
+   "id": "site-033",
+   "spec_urls": 0
+  },
+  {
+   "category": "graphql-introspection",
+   "endpoints": 9,
+   "graphql_urls": 1,
+   "id": "site-034",
+   "spec_urls": 0
+  },
+  {
+   "category": "graphql-introspection",
+   "endpoints": 8,
+   "graphql_urls": 1,
+   "id": "site-035",
+   "spec_urls": 0
+  },
+  {
+   "category": "graphql-introspection",
+   "endpoints": 8,
+   "graphql_urls": 1,
+   "id": "site-036",
+   "spec_urls": 0
+  },
+  {
+   "category": "graphql-introspection",
+   "endpoints": 9,
+   "graphql_urls": 1,
+   "id": "site-037",
+   "spec_urls": 0
+  },
+  {
+   "category": "graphql-introspection",
+   "endpoints": 8,
+   "graphql_urls": 1,
+   "id": "site-038",
+   "spec_urls": 0
+  },
+  {
+   "category": "graphql-introspection",
+   "endpoints": 6,
+   "graphql_urls": 1,
+   "id": "site-039",
+   "spec_urls": 0
+  },
+  {
+   "category": "graphql-introspection",
+   "endpoints": 5,
+   "graphql_urls": 1,
+   "id": "site-040",
+   "spec_urls": 0
+  },
+  {
+   "category": "graphql-no-introspection",
+   "endpoints": 7,
+   "graphql_urls": 1,
+   "id": "site-041",
+   "spec_urls": 0
+  },
+  {
+   "category": "graphql-no-introspection",
+   "endpoints": 5,
+   "graphql_urls": 1,
+   "id": "site-042",
+   "spec_urls": 0
+  },
+  {
+   "category": "graphql-no-introspection",
+   "endpoints": 10,
+   "graphql_urls": 1,
+   "id": "site-043",
+   "spec_urls": 0
+  },
+  {
+   "category": "graphql-no-introspection",
+   "endpoints": 8,
+   "graphql_urls": 1,
+   "id": "site-044",
+   "spec_urls": 0
+  },
+  {
+   "category": "openapi-plus-graphql",
+   "endpoints": 36,
+   "graphql_urls": 1,
+   "id": "site-045",
+   "spec_urls": 1
+  },
+  {
+   "category": "openapi-plus-graphql",
+   "endpoints": 27,
+   "graphql_urls": 1,
+   "id": "site-046",
+   "spec_urls": 1
+  },
+  {
+   "category": "openapi-plus-graphql",
+   "endpoints": 25,
+   "graphql_urls": 1,
+   "id": "site-047",
+   "spec_urls": 1
+  },
+  {
+   "category": "openapi-plus-graphql",
+   "endpoints": 50,
+   "graphql_urls": 1,
+   "id": "site-048",
+   "spec_urls": 1
+  },
+  {
+   "category": "decoy-soft404",
+   "endpoints": 0,
+   "graphql_urls": 0,
+   "id": "site-049",
+   "spec_urls": 0
+  },
+  {
+   "category": "decoy-soft404",
+   "endpoints": 0,
+   "graphql_urls": 0,
+   "id": "site-050",
+   "spec_urls": 0
+  },
+  {
+   "category": "decoy-soft404",
+   "endpoints": 0,
+   "graphql_urls": 0,
+   "id": "site-051",
+   "spec_urls": 0
+  },
+  {
+   "category": "decoy-soft404",
+   "endpoints": 0,
+   "graphql_urls": 0,
+   "id": "site-052",
+   "spec_urls": 0
+  },
+  {
+   "category": "decoy-json-nonspec",
+   "endpoints": 0,
+   "graphql_urls": 0,
+   "id": "site-053",
+   "spec_urls": 0
+  },
+  {
+   "category": "decoy-json-nonspec",
+   "endpoints": 0,
+   "graphql_urls": 0,
+   "id": "site-054",
+   "spec_urls": 0
+  },
+  {
+   "category": "decoy-json-nonspec",
+   "endpoints": 0,
+   "graphql_urls": 0,
+   "id": "site-055",
+   "spec_urls": 0
+  },
+  {
+   "category": "decoy-json-nonspec",
+   "endpoints": 0,
+   "graphql_urls": 0,
+   "id": "site-056",
+   "spec_urls": 0
+  },
+  {
+   "category": "empty-host",
+   "endpoints": 0,
+   "graphql_urls": 0,
+   "id": "site-057",
+   "spec_urls": 0
+  },
+  {
+   "category": "empty-host",
+   "endpoints": 0,
+   "graphql_urls": 0,
+   "id": "site-058",
+   "spec_urls": 0
+  },
+  {
+   "category": "empty-host",
+   "endpoints": 0,
+   "graphql_urls": 0,
+   "id": "site-059",
+   "spec_urls": 0
+  },
+  {
+   "category": "empty-host",
+   "endpoints": 0,
+   "graphql_urls": 0,
+   "id": "site-060",
+   "spec_urls": 0
+  }
+ ],
+ "totals": {
+  "endpoints": 1160,
+  "graphql_urls": 16,
+  "negative_sites": 12,
+  "sites": 60,
+  "spec_urls": 36
+ }
+}

@@ -1,0 +1,333 @@
+{
+  "target": "https://api.golden.test/",
+  "started_at": "2026-01-01T00:00:00+00:00",
+  "finished_at": "2026-01-01T00:00:05+00:00",
+  "throttle_seconds": 0.5,
+  "tool_version": "golden",
+  "spec_sources": [
+    {
+      "url": "https://api.golden.test/openapi.json",
+      "kind": "openapi",
+      "status": 200,
+      "confidence": 1.0
+    },
+    {
+      "url": "https://api.golden.test/graphql",
+      "kind": "graphql-introspection",
+      "status": 200,
+      "confidence": 1.0
+    }
+  ],
+  "endpoints": [
+    {
+      "method": "GET",
+      "path": "/api/v1/orders/{orderId}/items",
+      "source": "openapi",
+      "summary": "Order line items",
+      "parameters": [
+        {
+          "name": "orderId",
+          "location": "path",
+          "required": true,
+          "type": "integer"
+        },
+        {
+          "name": "X-Tenant",
+          "location": "header",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "auth": [
+        "bearerAuth",
+        "apiKey"
+      ],
+      "status": null,
+      "content_type": null,
+      "tags": []
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/products",
+      "source": "openapi",
+      "summary": "List products",
+      "parameters": [
+        {
+          "name": "limit",
+          "location": "query",
+          "required": false,
+          "type": "integer"
+        },
+        {
+          "name": "cursor",
+          "location": "query",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "auth": [],
+      "status": 200,
+      "content_type": null,
+      "tags": [
+        "catalog",
+        "also:wordlist"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/products",
+      "source": "openapi",
+      "summary": "createProduct",
+      "parameters": [],
+      "auth": [
+        "bearerAuth"
+      ],
+      "status": null,
+      "content_type": null,
+      "tags": [
+        "catalog",
+        "admin"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/products/{id}",
+      "source": "openapi",
+      "summary": "Delete product",
+      "parameters": [
+        {
+          "name": "id",
+          "location": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "auth": [
+        "apiKey"
+      ],
+      "status": null,
+      "content_type": null,
+      "tags": []
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/products/{id}",
+      "source": "openapi",
+      "summary": "Get product",
+      "parameters": [
+        {
+          "name": "id",
+          "location": "path",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "auth": [
+        "bearerAuth"
+      ],
+      "status": null,
+      "content_type": null,
+      "tags": []
+    },
+    {
+      "method": "GET",
+      "path": "/debug",
+      "source": "wordlist",
+      "summary": "",
+      "parameters": [],
+      "auth": [],
+      "status": 500,
+      "content_type": null,
+      "tags": []
+    },
+    {
+      "method": "GET",
+      "path": "/health",
+      "source": "openapi",
+      "summary": "Liveness",
+      "parameters": [],
+      "auth": [],
+      "status": null,
+      "content_type": null,
+      "tags": []
+    },
+    {
+      "method": "QUERY",
+      "path": "/me",
+      "source": "graphql",
+      "summary": "Current user",
+      "parameters": [],
+      "auth": [],
+      "status": null,
+      "content_type": null,
+      "tags": [
+        "graphql"
+      ]
+    },
+    {
+      "method": "SUBSCRIPTION",
+      "path": "/orderUpdated",
+      "source": "graphql",
+      "summary": "",
+      "parameters": [],
+      "auth": [],
+      "status": null,
+      "content_type": null,
+      "tags": [
+        "graphql"
+      ]
+    },
+    {
+      "method": "MUTATION",
+      "path": "/resetPassword",
+      "source": "graphql",
+      "summary": "Starts a reset",
+      "parameters": [
+        {
+          "name": "email",
+          "location": "body",
+          "required": false,
+          "type": "String"
+        }
+      ],
+      "auth": [],
+      "status": null,
+      "content_type": null,
+      "tags": [
+        "graphql"
+      ]
+    },
+    {
+      "method": "QUERY",
+      "path": "/search",
+      "source": "graphql",
+      "summary": "",
+      "parameters": [
+        {
+          "name": "term",
+          "location": "body",
+          "required": false,
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "location": "body",
+          "required": false,
+          "type": "Int"
+        }
+      ],
+      "auth": [],
+      "status": null,
+      "content_type": null,
+      "tags": [
+        "graphql"
+      ]
+    },
+    {
+      "method": "QUERY",
+      "path": "/user",
+      "source": "graphql",
+      "summary": "User by id",
+      "parameters": [
+        {
+          "name": "id",
+          "location": "body",
+          "required": false,
+          "type": "ID"
+        }
+      ],
+      "auth": [],
+      "status": null,
+      "content_type": null,
+      "tags": [
+        "graphql"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "graphql-introspection:https://api.golden.test/graphql",
+      "title": "GraphQL introspection is enabled",
+      "detail": "https://api.golden.test/graphql answers the standard __schema introspection query, revealing the full query/mutation/subscription surface including fields not otherwise documented.",
+      "severity": "medium",
+      "noise": "low",
+      "confidence": 1.0,
+      "category": "spec-discovery",
+      "evidence": "GET/POST https://api.golden.test/graphql",
+      "recommendation": "Disable introspection in production, or confirm it's intentionally left on for this environment."
+    },
+    {
+      "id": "unauthenticated-endpoints",
+      "title": "7 of 11 declared endpoints have no auth requirement",
+      "detail": "These operations don't list a security requirement in the spec (either globally or per-operation). That can be intentional (public endpoints) or a gap worth confirming manually.",
+      "severity": "medium",
+      "noise": "passive",
+      "confidence": 0.6,
+      "category": "endpoint-inventory",
+      "evidence": "GET /api/v1/products, GET /health, QUERY /me, SUBSCRIPTION /orderUpdated, MUTATION /resetPassword, QUERY /search, QUERY /user",
+      "recommendation": ""
+    },
+    {
+      "id": "spec-exposed:https://api.golden.test/openapi.json",
+      "title": "API spec publicly reachable",
+      "detail": "A openapi document is served at https://api.golden.test/openapi.json with no authentication required to read it.",
+      "severity": "low",
+      "noise": "passive",
+      "confidence": 1.0,
+      "category": "spec-discovery",
+      "evidence": "HTTP 200 GET https://api.golden.test/openapi.json",
+      "recommendation": "Expected for a public API; for an internal/partner API, confirm this exposure is intended."
+    },
+    {
+      "id": "wordlist-500:/debug",
+      "title": "/debug returned HTTP 500",
+      "detail": "An unhandled server error on a bare reachability check can indicate unvalidated input or a path worth exploring manually (with caution, and in-scope).",
+      "severity": "low",
+      "noise": "low",
+      "confidence": 0.5,
+      "category": "endpoint-inventory",
+      "evidence": "GET /debug -> HTTP 500",
+      "recommendation": ""
+    },
+    {
+      "id": "powered-by-disclosure",
+      "title": "X-Powered-By discloses: Express",
+      "detail": "The X-Powered-By response header reveals backend framework/version information.",
+      "severity": "info",
+      "noise": "passive",
+      "confidence": 1.0,
+      "category": "fingerprint",
+      "evidence": "X-Powered-By: Express",
+      "recommendation": ""
+    },
+    {
+      "id": "server-header-disclosure",
+      "title": "Server header discloses: nginx/1.25.3",
+      "detail": "The Server response header reveals the web server/version in use.",
+      "severity": "info",
+      "noise": "passive",
+      "confidence": 1.0,
+      "category": "fingerprint",
+      "evidence": "Server: nginx/1.25.3",
+      "recommendation": ""
+    }
+  ],
+  "fingerprint": {
+    "via": "headers",
+    "server": "nginx/1.25.3",
+    "powered_by": "Express",
+    "technologies": [
+      "Express (Node.js)",
+      "nginx"
+    ],
+    "headers": {},
+    "title": "Shop API",
+    "status": 200
+  },
+  "meta": {
+    "wordlist_used": true,
+    "wordlist_count": 2,
+    "requests_made": 27,
+    "max_requests": 500
+  }
+}

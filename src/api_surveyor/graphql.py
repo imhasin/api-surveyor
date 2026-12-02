@@ -49,8 +49,20 @@ def probe_graphql_endpoint(client: ThrottledClient, url: str) -> Optional[dict]:
     if resp is None:
         return None
     body = _safe_json(resp.text)
-    if isinstance(body, dict) and ("data" in body or "errors" in body):
+    if not isinstance(body, dict):
+        return None
+    # a GraphQL server answering our probe returns data (even data: null on
+    # a partial failure) - that's an unambiguous signal at any status
+    if "data" in body:
         return body
+    # an errors-only envelope is weaker evidence: plenty of REST APIs return
+    # {"errors": [...]} on a 400. Accept it only on HTTP 200 (the classic
+    # GraphQL-over-HTTP behaviour) or when the server labels the body with the
+    # GraphQL-over-HTTP media type.
+    if isinstance(body.get("errors"), list):
+        ctype = next((str(v) for k, v in resp.headers.items() if k.lower() == "content-type"), "").lower()
+        if resp.status_code == 200 or "application/graphql-response+json" in ctype:
+            return body
     return None
 
 
@@ -75,16 +87,24 @@ def _safe_json(text: str):
         return None
 
 
+MAX_TYPE_REF_DEPTH = 32  # real schemas nest NON_NULL/LIST a handful of levels deep
+
+
 def _type_name(type_ref) -> str:
-    if not isinstance(type_ref, dict):
-        return ""
-    name = type_ref.get("name")
-    if name:
-        return str(name)
-    of_type = type_ref.get("ofType")
-    if isinstance(of_type, dict):
-        return _type_name(of_type)
-    return str(type_ref.get("kind", ""))
+    """Unwrap NON_NULL/LIST wrappers to the named type. Iterative and
+    depth-capped: a hostile server can send an arbitrarily deep ofType chain."""
+    current = type_ref
+    for _ in range(MAX_TYPE_REF_DEPTH):
+        if not isinstance(current, dict):
+            return ""
+        name = current.get("name")
+        if name:
+            return str(name)
+        of_type = current.get("ofType")
+        if not isinstance(of_type, dict):
+            return str(current.get("kind", ""))
+        current = of_type
+    return ""
 
 
 def endpoints_from_introspection(schema_body: dict, url: str = "") -> list[Endpoint]:

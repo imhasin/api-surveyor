@@ -1,0 +1,104 @@
+{
+ "category": "openapi3-yaml-standard",
+ "graphql": {},
+ "graphql_schema": null,
+ "id": "site-014",
+ "live_paths": [
+  "/v2/files",
+  "/v2/geo-fences",
+  "/v2/sessions",
+  "/v2/webhooks"
+ ],
+ "server_header": "fakeapi/1.0",
+ "soft404": false,
+ "static": {
+  "/openapi.yaml": {
+   "body": "components:\n  securitySchemes:\n    apiKey:\n      in: header\n      name: X-API-Key\n      type: apiKey\n    bearerAuth:\n      scheme: bearer\n      type: http\ninfo:\n  title: Synthetic API\n  version: 1.0.0\nopenapi: 3.0.3\npaths:\n  /v2/files:\n    get:\n      operationId: get_files_10\n      parameters:\n      - in: query\n        name: limit\n        required: false\n        schema:\n          type: integer\n      security:\n      - apiKey: []\n      summary: GET /v2/files\n  /v2/files/{id}:\n    delete:\n      operationId: delete_files_11\n      parameters:\n      - in: path\n        name: id\n        required: true\n        schema:\n          type: string\n      security:\n      - bearerAuth: []\n      summary: DELETE /v2/files/{id}\n    put:\n      operationId: put_files_12\n      parameters:\n      - in: path\n        name: id\n        required: true\n        schema:\n          type: string\n      security:\n      - bearerAuth: []\n      summary: PUT /v2/files/{id}\n  /v2/geo-fences:\n    get:\n      operationId: get_geo-fences_0\n      parameters:\n      - in: query\n        name: limit\n        required: false\n        schema:\n          type: integer\n      security:\n      - bearerAuth: []\n      summary: GET /v2/geo-fences\n    patch:\n      operationId: patch_geo-fences_1\n      security:\n      - apiKey: []\n      summary: PATCH /v2/geo-fences\n    post:\n      operationId: post_geo-fences_2\n      security:\n      - apiKey: []\n      summary: POST /v2/geo-fences\n    put:\n      operationId: put_geo-fences_3\n      security:\n      - apiKey: []\n      summary: PUT /v2/geo-fences\n  /v2/geo-fences/{id}:\n    delete:\n      operationId: delete_geo-fences_4\n      parameters:\n      - in: path\n        name: id\n        required: true\n        schema:\n          type: string\n      security:\n      - apiKey: []\n      summary: DELETE /v2/geo-fences/{id}\n  /v2/sessions:\n    delete:\n      operationId: delete_sessions_5\n      security: []\n      summary: DELETE /v2/sessions\n    get:\n      operationId: get_sessions_6\n      parameters:\n      - in: query\n        name: limit\n        required: false\n        schema:\n          type: integer\n      security: []\n      summary: GET /v2/sessions\n    put:\n      operationId: put_sessions_7\n      security:\n      - apiKey: []\n      summary: PUT /v2/sessions\n  /v2/sessions/{id}:\n    delete:\n      operationId: delete_sessions_8\n      parameters:\n      - in: path\n        name: id\n        required: true\n        schema:\n          type: string\n      security: []\n      summary: DELETE /v2/sessions/{id}\n    get:\n      operationId: get_sessions_9\n      parameters:\n      - in: path\n        name: id\n        required: true\n        schema:\n          type: string\n      security:\n      - apiKey: []\n      summary: GET /v2/sessions/{id}\n  /v2/webhooks:\n    delete:\n      operationId: delete_webhooks_13\n      security: []\n      summary: DELETE /v2/webhooks\n    get:\n      operationId: get_webhooks_14\n      parameters:\n      - in: query\n        name: limit\n        required: false\n        schema:\n          type: integer\n      security:\n      - bearerAuth: []\n      summary: GET /v2/webhooks\n  /v2/webhooks/{id}:\n    delete:\n      operationId: delete_webhooks_15\n      parameters:\n      - in: path\n        name: id\n        required: true\n        schema:\n          type: string\n      security:\n      - apiKey: []\n      summary: DELETE /v2/webhooks/{id}\n    post:\n      operationId: post_webhooks_16\n      parameters:\n      - in: path\n        name: id\n        required: true\n        schema:\n          type: string\n      security:\n      - apiKey: []\n      summary: POST /v2/webhooks/{id}\n",
+   "content_type": "application/yaml",
+   "status": 200
+  }
+ },
+ "truth": {
+  "concrete_paths": [
+   "/openapi.yaml",
+   "/v2/files",
+   "/v2/geo-fences",
+   "/v2/sessions",
+   "/v2/webhooks"
+  ],
+  "endpoints": [
+   [
+    "DELETE",
+    "/v2/files/{id}"
+   ],
+   [
+    "DELETE",
+    "/v2/geo-fences/{id}"
+   ],
+   [
+    "DELETE",
+    "/v2/sessions"
+   ],
+   [
+    "DELETE",
+    "/v2/sessions/{id}"
+   ],
+   [
+    "DELETE",
+    "/v2/webhooks"
+   ],
+   [
+    "DELETE",
+    "/v2/webhooks/{id}"
+   ],
+   [
+    "GET",
+    "/v2/files"
+   ],
+   [
+    "GET",
+    "/v2/geo-fences"
+   ],
+   [
+    "GET",
+    "/v2/sessions"
+   ],
+   [
+    "GET",
+    "/v2/sessions/{id}"
+   ],
+   [
+    "GET",
+    "/v2/webhooks"
+   ],
+   [
+    "PATCH",
+    "/v2/geo-fences"
+   ],
+   [
+    "POST",
+    "/v2/geo-fences"
+   ],
+   [
+    "POST",
+    "/v2/webhooks/{id}"
+   ],
+   [
+    "PUT",
+    "/v2/files/{id}"
+   ],
+   [
+    "PUT",
+    "/v2/geo-fences"
+   ],
+   [
+    "PUT",
+    "/v2/sessions"
+   ]
+  ],
+  "graphql_urls": [],
+  "spec_urls": [
+   "/openapi.yaml"
+  ]
+ }
+}

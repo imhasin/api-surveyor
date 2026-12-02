@@ -1,6 +1,12 @@
+import sys
+from pathlib import Path
+
 import pytest
 
 from api_surveyor.httpclient import ThrottledClient
+
+# benchmark/fakeapi.py doubles as the ephemeral API host for integration tests
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "benchmark"))
 
 
 @pytest.fixture

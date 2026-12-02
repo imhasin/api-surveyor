@@ -1,0 +1,31 @@
+{
+  "openapi": "3.0.3",
+  "info": {"title": "Synthetic shop API (golden sample)", "version": "2.1.0"},
+  "security": [{"bearerAuth": []}],
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {"type": "http", "scheme": "bearer"},
+      "apiKey": {"type": "apiKey", "in": "header", "name": "X-API-Key"}
+    }
+  },
+  "paths": {
+    "/api/v1/products": {
+      "get": {"summary": "List products", "tags": ["catalog"], "security": [],
+              "parameters": [{"name": "limit", "in": "query", "schema": {"type": "integer"}},
+                             {"name": "cursor", "in": "query", "schema": {"type": "string"}}]},
+      "post": {"operationId": "createProduct", "tags": ["catalog", "admin"]}
+    },
+    "/api/v1/products/{id}": {
+      "parameters": [{"name": "id", "in": "path", "required": true, "schema": {"type": "string"}}],
+      "get": {"summary": "Get product"},
+      "delete": {"summary": "Delete product", "security": [{"apiKey": []}]}
+    },
+    "/api/v1/orders/{orderId}/items": {
+      "get": {"summary": "Order line items",
+              "parameters": [{"name": "orderId", "in": "path", "required": true, "schema": {"type": "integer"}},
+                             {"name": "X-Tenant", "in": "header", "required": true, "schema": {"type": "string"}}],
+              "security": [{"bearerAuth": []}, {"apiKey": []}]}
+    },
+    "/health": {"get": {"summary": "Liveness", "security": []}, "x-internal": true}
+  }
+}

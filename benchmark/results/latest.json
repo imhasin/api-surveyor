@@ -1,0 +1,210 @@
+{
+  "corpus_totals": {
+    "endpoints": 1160,
+    "graphql_urls": 16,
+    "negative_sites": 12,
+    "sites": 60,
+    "spec_urls": 36
+  },
+  "corpus_version": "v1",
+  "host": {
+    "cpus": 4,
+    "platform": "Linux-6.18.44-fc-v1098-x86_64-with-glibc2.39",
+    "python": "3.13.18"
+  },
+  "notes": "throttle disabled (--throttle 0) for every tool; all hosts are loopback",
+  "tools": {
+    "api-surveyor": {
+      "endpoints": {
+        "f1": 0.8994,
+        "fn": 212,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 0.8172,
+        "tp": 948
+      },
+      "errors": 0,
+      "negative_site_fpr": 0.0,
+      "negative_sites": 12,
+      "negative_sites_flagged": 0,
+      "paths": {
+        "f1": 0.9111,
+        "fn": 40,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 0.8367,
+        "tp": 205
+      },
+      "per_category_recall": {
+        "decoy-json-nonspec": null,
+        "decoy-soft404": null,
+        "empty-host": null,
+        "graphql-introspection": 1.0,
+        "graphql-no-introspection": 0.1176,
+        "openapi-plus-graphql": 1.0,
+        "openapi3-json-standard": 1.0,
+        "openapi3-yaml-standard": 1.0,
+        "spec-nonstandard-path": 0.0,
+        "swagger2-standard": 1.0
+      },
+      "requests_total": 1396,
+      "runtime_seconds": 38.94,
+      "sites_per_second": 1.54,
+      "status": "ok",
+      "surface": {
+        "f1": 0.9388,
+        "fn": 6,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 0.8846,
+        "tp": 46
+      },
+      "version": "api-surveyor 0.1.0"
+    },
+    "api-surveyor+wordlist": {
+      "endpoints": {
+        "f1": 0.7291,
+        "fn": 183,
+        "fp": 543,
+        "precision": 0.6428,
+        "recall": 0.8422,
+        "tp": 977
+      },
+      "errors": 0,
+      "negative_site_fpr": 0.6667,
+      "negative_sites": 12,
+      "negative_sites_flagged": 8,
+      "paths": {
+        "f1": 0.4857,
+        "fn": 8,
+        "fp": 494,
+        "precision": 0.3242,
+        "recall": 0.9673,
+        "tp": 237
+      },
+      "per_category_recall": {
+        "decoy-json-nonspec": null,
+        "decoy-soft404": null,
+        "empty-host": null,
+        "graphql-introspection": 1.0,
+        "graphql-no-introspection": 0.1176,
+        "openapi-plus-graphql": 1.0,
+        "openapi3-json-standard": 1.0,
+        "openapi3-yaml-standard": 1.0,
+        "spec-nonstandard-path": 0.2748,
+        "swagger2-standard": 1.0
+      },
+      "requests_total": 8596,
+      "runtime_seconds": 45.29,
+      "sites_per_second": 1.32,
+      "status": "ok",
+      "surface": {
+        "f1": 0.9388,
+        "fn": 6,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 0.8846,
+        "tp": 46
+      },
+      "version": "api-surveyor 0.1.0 --wordlist"
+    },
+    "ffuf": {
+      "endpoints": {
+        "f1": 0.0,
+        "fn": 1160,
+        "fp": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "tp": 0
+      },
+      "errors": 0,
+      "negative_site_fpr": 0.3333,
+      "negative_sites": 12,
+      "negative_sites_flagged": 4,
+      "paths": {
+        "f1": 0.8715,
+        "fn": 45,
+        "fp": 14,
+        "precision": 0.9346,
+        "recall": 0.8163,
+        "tp": 200
+      },
+      "per_category_recall": {
+        "decoy-json-nonspec": null,
+        "decoy-soft404": null,
+        "empty-host": null,
+        "graphql-introspection": 0.1194,
+        "graphql-no-introspection": 0.1176,
+        "openapi-plus-graphql": 0.1497,
+        "openapi3-json-standard": 0.1429,
+        "openapi3-yaml-standard": 0.1378,
+        "spec-nonstandard-path": 0.1441,
+        "swagger2-standard": 0.1475
+      },
+      "requests_total": null,
+      "runtime_seconds": 93.27,
+      "sites_per_second": 0.64,
+      "status": "ok",
+      "surface": {
+        "f1": 0.0,
+        "fn": 52,
+        "fp": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "tp": 0
+      },
+      "version": "ffuf version: 2.1.0-dev"
+    },
+    "kiterunner": {
+      "endpoints": {
+        "f1": 0.0,
+        "fn": 1160,
+        "fp": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "tp": 0
+      },
+      "errors": 0,
+      "negative_site_fpr": 0.3333,
+      "negative_sites": 12,
+      "negative_sites_flagged": 4,
+      "paths": {
+        "f1": 0.8791,
+        "fn": 45,
+        "fp": 10,
+        "precision": 0.9524,
+        "recall": 0.8163,
+        "tp": 200
+      },
+      "per_category_recall": {
+        "decoy-json-nonspec": null,
+        "decoy-soft404": null,
+        "empty-host": null,
+        "graphql-introspection": 0.1194,
+        "graphql-no-introspection": 0.1176,
+        "openapi-plus-graphql": 0.1497,
+        "openapi3-json-standard": 0.1429,
+        "openapi3-yaml-standard": 0.1378,
+        "spec-nonstandard-path": 0.1441,
+        "swagger2-standard": 0.1475
+      },
+      "requests_total": null,
+      "runtime_seconds": 42.89,
+      "sites_per_second": 1.4,
+      "status": "ok",
+      "surface": {
+        "f1": 0.0,
+        "fn": 52,
+        "fp": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "tp": 0
+      },
+      "version": "kiterunner v1.0.2 (plain -w wordlist)"
+    },
+    "nuclei": {
+      "reason": "nuclei-templates not installed (template repo not reachable from the benchmark host); see README",
+      "status": "not run"
+    }
+  }
+}

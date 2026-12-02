@@ -19,6 +19,22 @@ _SEV_MD_LABEL = {
 }
 
 
+def _md_line(value) -> str:
+    """Flatten a target-controlled string onto one line so it can't start a
+    new Markdown block (heading, list item, fake finding)."""
+    return " ".join(str(value).replace("\r", "\n").split("\n"))
+
+
+def _md_cell(value) -> str:
+    """Single-line value that also can't add or close table columns."""
+    return _md_line(value).replace("|", "\\|")
+
+
+def _md_code(value) -> str:
+    """Single-line value for inside `inline code` - backticks can't close it."""
+    return _md_line(value).replace("`", "'")
+
+
 def dedupe_endpoints(endpoints: Iterable[Endpoint]) -> list[Endpoint]:
     """Merge endpoints that share (method, path) across sources - a route
     seen in both the OpenAPI spec and the wordlist sweep should appear once,
@@ -179,7 +195,7 @@ def to_json(result: SurveyResult) -> str:
 
 def render_markdown(result: SurveyResult) -> str:
     lines: list[str] = []
-    lines.append(f"# API surface report: {result.target}")
+    lines.append(f"# API surface report: {_md_line(result.target)}")
     lines.append("")
     lines.append(f"- Scanned: {result.started_at} -> {result.finished_at}")
     lines.append(f"- Throttle: {result.throttle}s between requests")
@@ -205,7 +221,7 @@ def render_markdown(result: SurveyResult) -> str:
         lines.append("| URL | Kind | Status |")
         lines.append("|---|---|---|")
         for s in result.spec_sources:
-            lines.append(f"| {s.url} | {s.kind} | {s.status} |")
+            lines.append(f"| {_md_cell(s.url)} | {_md_cell(s.kind)} | {s.status} |")
     else:
         lines.append("_No OpenAPI/Swagger/GraphQL spec found at the probed locations._")
     lines.append("")
@@ -218,9 +234,9 @@ def render_markdown(result: SurveyResult) -> str:
         lines.append("| Method | Path | Source | Auth | Status |")
         lines.append("|---|---|---|---|---|")
         for e in result.endpoints:
-            auth = ", ".join(e.auth) if e.auth else "-"
+            auth = _md_cell(", ".join(e.auth)) if e.auth else "-"
             status = e.status if e.status is not None else "-"
-            lines.append(f"| {e.method} | {e.path} | {e.source} | {auth} | {status} |")
+            lines.append(f"| {_md_cell(e.method)} | {_md_cell(e.path)} | {_md_cell(e.source)} | {auth} | {status} |")
     else:
         lines.append("_No endpoints enumerated._")
     lines.append("")
@@ -230,10 +246,10 @@ def render_markdown(result: SurveyResult) -> str:
     fp = result.fingerprint
     if fp:
         lines.append(f"- Method: {fp.via}")
-        lines.append(f"- Server: {fp.server or '(not disclosed)'}")
-        lines.append(f"- X-Powered-By: {fp.powered_by or '(not disclosed)'}")
-        lines.append(f"- Title: {fp.title or '(none)'}")
-        lines.append(f"- Technologies: {', '.join(fp.technologies) if fp.technologies else '(none identified)'}")
+        lines.append(f"- Server: {_md_line(fp.server or '(not disclosed)')}")
+        lines.append(f"- X-Powered-By: {_md_line(fp.powered_by or '(not disclosed)')}")
+        lines.append(f"- Title: {_md_line(fp.title or '(none)')}")
+        lines.append(f"- Technologies: {_md_line(', '.join(fp.technologies)) if fp.technologies else '(none identified)'}")
     else:
         lines.append("_Fingerprint skipped or failed._")
     lines.append("")
@@ -242,16 +258,16 @@ def render_markdown(result: SurveyResult) -> str:
     lines.append("")
     if result.findings:
         for f in result.findings:
-            lines.append(f"### [{_SEV_MD_LABEL.get(f.severity, f.severity.upper())}] {f.title}")
+            lines.append(f"### [{_SEV_MD_LABEL.get(f.severity, f.severity.upper())}] {_md_line(f.title)}")
             lines.append("")
-            lines.append(f.detail)
+            lines.append(_md_line(f.detail))
             lines.append("")
             lines.append(f"- Category: {f.category}")
             lines.append(f"- Noise: {f.noise}  |  Confidence: {f.confidence:.1f}")
             if f.evidence:
-                lines.append(f"- Evidence: `{f.evidence}`")
+                lines.append(f"- Evidence: `{_md_code(f.evidence)}`")
             if f.recommendation:
-                lines.append(f"- Next step: {f.recommendation}")
+                lines.append(f"- Next step: {_md_line(f.recommendation)}")
             lines.append("")
     else:
         lines.append("_No findings._")

@@ -1,0 +1,22 @@
+{"data": {"__schema": {
+  "queryType": {"name": "Query"},
+  "mutationType": {"name": "Mutation"},
+  "subscriptionType": {"name": "Subscription"},
+  "types": [
+    {"name": "Query", "kind": "OBJECT", "fields": [
+      {"name": "me", "description": "Current user", "args": []},
+      {"name": "user", "description": "User by id", "args": [
+        {"name": "id", "type": {"name": null, "kind": "NON_NULL", "ofType": {"name": "ID", "kind": "SCALAR"}}}]},
+      {"name": "search", "description": null, "args": [
+        {"name": "term", "type": {"name": "String", "kind": "SCALAR", "ofType": null}},
+        {"name": "first", "type": {"name": "Int", "kind": "SCALAR", "ofType": null}}]}
+    ]},
+    {"name": "Mutation", "kind": "OBJECT", "fields": [
+      {"name": "resetPassword", "description": "Starts a reset", "args": [
+        {"name": "email", "type": {"name": null, "kind": "NON_NULL", "ofType": {"name": "String", "kind": "SCALAR"}}}]}
+    ]},
+    {"name": "Subscription", "kind": "OBJECT", "fields": [
+      {"name": "orderUpdated", "description": "", "args": []}
+    ]},
+    {"name": "Orphan", "kind": "OBJECT", "fields": [{"name": "ignored", "args": []}]}
+  ]}}}

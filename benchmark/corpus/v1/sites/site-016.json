@@ -1,0 +1,118 @@
+{
+ "category": "openapi3-yaml-standard",
+ "graphql": {},
+ "graphql_schema": null,
+ "id": "site-016",
+ "live_paths": [
+  "/api/audit",
+  "/api/files",
+  "/api/fulfilment-batches",
+  "/api/geo-fences",
+  "/api/settings"
+ ],
+ "server_header": "Kestrel",
+ "soft404": false,
+ "static": {
+  "/openapi.yaml": {
+   "body": "components:\n  securitySchemes:\n    apiKey:\n      in: header\n      name: X-API-Key\n      type: apiKey\n    bearerAuth:\n      scheme: bearer\n      type: http\ninfo:\n  title: Synthetic API\n  version: 1.0.0\nopenapi: 3.0.3\npaths:\n  /api/audit:\n    get:\n      operationId: get_audit_17\n      parameters:\n      - in: query\n        name: limit\n        required: false\n        schema:\n          type: integer\n      security:\n      - bearerAuth: []\n      summary: GET /api/audit\n    post:\n      operationId: post_audit_18\n      security:\n      - apiKey: []\n      summary: POST /api/audit\n  /api/audit/{id}:\n    get:\n      operationId: get_audit_19\n      parameters:\n      - in: path\n        name: id\n        required: true\n        schema:\n          type: string\n      security: []\n      summary: GET /api/audit/{id}\n  /api/files:\n    get:\n      operationId: get_files_0\n      parameters:\n      - in: query\n        name: limit\n        required: false\n        schema:\n          type: integer\n      security: []\n      summary: GET /api/files\n  /api/files/{id}:\n    get:\n      operationId: get_files_1\n      parameters:\n      - in: path\n        name: id\n        required: true\n        schema:\n          type: string\n      security: []\n      summary: GET /api/files/{id}\n  /api/fulfilment-batches:\n    get:\n      operationId: get_fulfilment-batches_2\n      parameters:\n      - in: query\n        name: limit\n        required: false\n        schema:\n          type: integer\n      security:\n      - bearerAuth: []\n      summary: GET /api/fulfilment-batches\n    post:\n      operationId: post_fulfilment-batches_3\n      security:\n      - apiKey: []\n      summary: POST /api/fulfilment-batches\n  /api/fulfilment-batches/{id}:\n    get:\n      operationId: get_fulfilment-batches_4\n      parameters:\n      - in: path\n        name: id\n        required: true\n        schema:\n          type: string\n      security: []\n      summary: GET /api/fulfilment-batches/{id}\n    post:\n      operationId: post_fulfilment-batches_5\n      parameters:\n      - in: path\n        name: id\n        required: true\n        schema:\n          type: string\n      security:\n      - bearerAuth: []\n      summary: POST /api/fulfilment-batches/{id}\n  /api/fulfilment-batches/{id}/attachments:\n    delete:\n      operationId: delete_fulfilment-batches_6\n      parameters:\n      - in: path\n        name: id\n        required: true\n        schema:\n          type: string\n      security: []\n      summary: DELETE /api/fulfilment-batches/{id}/attachments\n    patch:\n      operationId: patch_fulfilment-batches_7\n      parameters:\n      - in: path\n        name: id\n        required: true\n        schema:\n          type: string\n      security:\n      - bearerAuth: []\n      summary: PATCH /api/fulfilment-batches/{id}/attachments\n  /api/geo-fences:\n    get:\n      operationId: get_geo-fences_8\n      parameters:\n      - in: query\n        name: limit\n        required: false\n        schema:\n          type: integer\n      security:\n      - bearerAuth: []\n      summary: GET /api/geo-fences\n    put:\n      operationId: put_geo-fences_9\n      security: []\n      summary: PUT /api/geo-fences\n  /api/geo-fences/{id}:\n    patch:\n      operationId: patch_geo-fences_10\n      parameters:\n      - in: path\n        name: id\n        required: true\n        schema:\n          type: string\n      security: []\n      summary: PATCH /api/geo-fences/{id}\n    post:\n      operationId: post_geo-fences_11\n      parameters:\n      - in: path\n        name: id\n        required: true\n        schema:\n          type: string\n      security:\n      - bearerAuth: []\n      summary: POST /api/geo-fences/{id}\n    put:\n      operationId: put_geo-fences_12\n      parameters:\n      - in: path\n        name: id\n        required: true\n        schema:\n          type: string\n      security:\n      - bearerAuth: []\n      summary: PUT /api/geo-fences/{id}\n  /api/settings:\n    delete:\n      operationId: delete_settings_13\n      security:\n      - apiKey: []\n      summary: DELETE /api/settings\n    get:\n      operationId: get_settings_14\n      parameters:\n      - in: query\n        name: limit\n        required: false\n        schema:\n          type: integer\n      security: []\n      summary: GET /api/settings\n    patch:\n      operationId: patch_settings_15\n      security: []\n      summary: PATCH /api/settings\n  /api/settings/{id}:\n    delete:\n      operationId: delete_settings_16\n      parameters:\n      - in: path\n        name: id\n        required: true\n        schema:\n          type: string\n      security:\n      - apiKey: []\n      summary: DELETE /api/settings/{id}\n",
+   "content_type": "application/yaml",
+   "status": 200
+  }
+ },
+ "truth": {
+  "concrete_paths": [
+   "/api/audit",
+   "/api/files",
+   "/api/fulfilment-batches",
+   "/api/geo-fences",
+   "/api/settings",
+   "/openapi.yaml"
+  ],
+  "endpoints": [
+   [
+    "DELETE",
+    "/api/fulfilment-batches/{id}/attachments"
+   ],
+   [
+    "DELETE",
+    "/api/settings"
+   ],
+   [
+    "DELETE",
+    "/api/settings/{id}"
+   ],
+   [
+    "GET",
+    "/api/audit"
+   ],
+   [
+    "GET",
+    "/api/audit/{id}"
+   ],
+   [
+    "GET",
+    "/api/files"
+   ],
+   [
+    "GET",
+    "/api/files/{id}"
+   ],
+   [
+    "GET",
+    "/api/fulfilment-batches"
+   ],
+   [
+    "GET",
+    "/api/fulfilment-batches/{id}"
+   ],
+   [
+    "GET",
+    "/api/geo-fences"
+   ],
+   [
+    "GET",
+    "/api/settings"
+   ],
+   [
+    "PATCH",
+    "/api/fulfilment-batches/{id}/attachments"
+   ],
+   [
+    "PATCH",
+    "/api/geo-fences/{id}"
+   ],
+   [
+    "PATCH",
+    "/api/settings"
+   ],
+   [
+    "POST",
+    "/api/audit"
+   ],
+   [
+    "POST",
+    "/api/fulfilment-batches"
+   ],
+   [
+    "POST",
+    "/api/fulfilment-batches/{id}"
+   ],
+   [
+    "POST",
+    "/api/geo-fences/{id}"
+   ],
+   [
+    "PUT",
+    "/api/geo-fences"
+   ],
+   [
+    "PUT",
+    "/api/geo-fences/{id}"
+   ]
+  ],
+  "graphql_urls": [],
+  "spec_urls": [
+   "/openapi.yaml"
+  ]
+ }
+}
