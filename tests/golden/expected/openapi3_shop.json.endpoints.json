@@ -4,7 +4,23 @@
    "bearerAuth",
    "apiKey"
   ],
+  "auth_details": [
+   {
+    "http_scheme": "bearer",
+    "scheme": "bearerAuth",
+    "type": "http"
+   },
+   {
+    "in": "header",
+    "name": "X-API-Key",
+    "scheme": "apiKey",
+    "type": "apiKey"
+   }
+  ],
   "content_type": null,
+  "declared_path": "",
+  "interest": 0,
+  "interest_reasons": [],
   "method": "GET",
   "parameters": [
    {
@@ -21,6 +37,7 @@
    }
   ],
   "path": "/api/v1/orders/{orderId}/items",
+  "scope": "target",
   "source": "openapi",
   "status": null,
   "summary": "Order line items",
@@ -28,7 +45,11 @@
  },
  {
   "auth": [],
+  "auth_details": [],
   "content_type": null,
+  "declared_path": "",
+  "interest": 0,
+  "interest_reasons": [],
   "method": "GET",
   "parameters": [
    {
@@ -45,6 +66,7 @@
    }
   ],
   "path": "/api/v1/products",
+  "scope": "target",
   "source": "openapi",
   "status": null,
   "summary": "List products",
@@ -56,10 +78,21 @@
   "auth": [
    "bearerAuth"
   ],
+  "auth_details": [
+   {
+    "http_scheme": "bearer",
+    "scheme": "bearerAuth",
+    "type": "http"
+   }
+  ],
   "content_type": null,
+  "declared_path": "",
+  "interest": 0,
+  "interest_reasons": [],
   "method": "POST",
   "parameters": [],
   "path": "/api/v1/products",
+  "scope": "target",
   "source": "openapi",
   "status": null,
   "summary": "createProduct",
@@ -72,7 +105,18 @@
   "auth": [
    "apiKey"
   ],
+  "auth_details": [
+   {
+    "in": "header",
+    "name": "X-API-Key",
+    "scheme": "apiKey",
+    "type": "apiKey"
+   }
+  ],
   "content_type": null,
+  "declared_path": "",
+  "interest": 0,
+  "interest_reasons": [],
   "method": "DELETE",
   "parameters": [
    {
@@ -83,6 +127,7 @@
    }
   ],
   "path": "/api/v1/products/{id}",
+  "scope": "target",
   "source": "openapi",
   "status": null,
   "summary": "Delete product",
@@ -92,7 +137,17 @@
   "auth": [
    "bearerAuth"
   ],
+  "auth_details": [
+   {
+    "http_scheme": "bearer",
+    "scheme": "bearerAuth",
+    "type": "http"
+   }
+  ],
   "content_type": null,
+  "declared_path": "",
+  "interest": 0,
+  "interest_reasons": [],
   "method": "GET",
   "parameters": [
    {
@@ -103,6 +158,7 @@
    }
   ],
   "path": "/api/v1/products/{id}",
+  "scope": "target",
   "source": "openapi",
   "status": null,
   "summary": "Get product",
@@ -110,10 +166,15 @@
  },
  {
   "auth": [],
+  "auth_details": [],
   "content_type": null,
+  "declared_path": "",
+  "interest": 0,
+  "interest_reasons": [],
   "method": "GET",
   "parameters": [],
   "path": "/health",
+  "scope": "target",
   "source": "openapi",
   "status": null,
   "summary": "Liveness",

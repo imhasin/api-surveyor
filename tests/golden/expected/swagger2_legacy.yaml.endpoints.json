@@ -1,10 +1,15 @@
 [
  {
   "auth": [],
+  "auth_details": [],
   "content_type": null,
+  "declared_path": "",
+  "interest": 0,
+  "interest_reasons": [],
   "method": "GET",
   "parameters": [],
   "path": "/legacy/export.csv",
+  "scope": "target",
   "source": "openapi",
   "status": null,
   "summary": "CSV export",
@@ -14,7 +19,11 @@
  },
  {
   "auth": [],
+  "auth_details": [],
   "content_type": null,
+  "declared_path": "",
+  "interest": 0,
+  "interest_reasons": [],
   "method": "POST",
   "parameters": [
    {
@@ -31,6 +40,7 @@
    }
   ],
   "path": "/legacy/login",
+  "scope": "target",
   "source": "openapi",
   "status": null,
   "summary": "Login",
@@ -40,7 +50,18 @@
   "auth": [
    "token"
   ],
+  "auth_details": [
+   {
+    "in": "header",
+    "name": "X-Token",
+    "scheme": "token",
+    "type": "apiKey"
+   }
+  ],
   "content_type": null,
+  "declared_path": "",
+  "interest": 0,
+  "interest_reasons": [],
   "method": "GET",
   "parameters": [
    {
@@ -51,6 +72,7 @@
    }
   ],
   "path": "/legacy/users/{uid}",
+  "scope": "target",
   "source": "openapi",
   "status": null,
   "summary": "User profile",
@@ -60,7 +82,16 @@
   "auth": [
    "basicAuth"
   ],
+  "auth_details": [
+   {
+    "scheme": "basicAuth",
+    "type": "basic"
+   }
+  ],
   "content_type": null,
+  "declared_path": "",
+  "interest": 0,
+  "interest_reasons": [],
   "method": "PUT",
   "parameters": [
    {
@@ -77,6 +108,7 @@
    }
   ],
   "path": "/legacy/users/{uid}",
+  "scope": "target",
   "source": "openapi",
   "status": null,
   "summary": "updateUser",

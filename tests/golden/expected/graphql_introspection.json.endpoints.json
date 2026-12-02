@@ -1,10 +1,15 @@
 [
  {
   "auth": [],
+  "auth_details": [],
   "content_type": null,
+  "declared_path": "",
+  "interest": 0,
+  "interest_reasons": [],
   "method": "QUERY",
   "parameters": [],
   "path": "/me",
+  "scope": "target",
   "source": "graphql",
   "status": null,
   "summary": "Current user",
@@ -14,10 +19,15 @@
  },
  {
   "auth": [],
+  "auth_details": [],
   "content_type": null,
+  "declared_path": "",
+  "interest": 0,
+  "interest_reasons": [],
   "method": "SUBSCRIPTION",
   "parameters": [],
   "path": "/orderUpdated",
+  "scope": "target",
   "source": "graphql",
   "status": null,
   "summary": "",
@@ -27,7 +37,11 @@
  },
  {
   "auth": [],
+  "auth_details": [],
   "content_type": null,
+  "declared_path": "",
+  "interest": 0,
+  "interest_reasons": [],
   "method": "MUTATION",
   "parameters": [
    {
@@ -38,6 +52,7 @@
    }
   ],
   "path": "/resetPassword",
+  "scope": "target",
   "source": "graphql",
   "status": null,
   "summary": "Starts a reset",
@@ -47,7 +62,11 @@
  },
  {
   "auth": [],
+  "auth_details": [],
   "content_type": null,
+  "declared_path": "",
+  "interest": 0,
+  "interest_reasons": [],
   "method": "QUERY",
   "parameters": [
    {
@@ -64,6 +83,7 @@
    }
   ],
   "path": "/search",
+  "scope": "target",
   "source": "graphql",
   "status": null,
   "summary": "",
@@ -73,7 +93,11 @@
  },
  {
   "auth": [],
+  "auth_details": [],
   "content_type": null,
+  "declared_path": "",
+  "interest": 0,
+  "interest_reasons": [],
   "method": "QUERY",
   "parameters": [
    {
@@ -84,6 +108,7 @@
    }
   ],
   "path": "/user",
+  "scope": "target",
   "source": "graphql",
   "status": null,
   "summary": "User by id",

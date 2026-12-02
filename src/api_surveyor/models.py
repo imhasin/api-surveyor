@@ -46,13 +46,20 @@ class Parameter:
 class Endpoint:
     method: str
     path: str
-    source: str  # "openapi" | "graphql" | "wordlist"
+    source: str  # "openapi" | "graphql" | "wordlist" | "route-index" | "actuator"
     summary: str = ""
     parameters: list[Parameter] = field(default_factory=list)
     auth: list[str] = field(default_factory=list)
     status: Optional[int] = None
     content_type: Optional[str] = None
     tags: list[str] = field(default_factory=list)
+    # concrete auth detail behind the scheme names in ``auth``, e.g.
+    # {"scheme": "apikey", "type": "apiKey", "in": "header", "name": "X-CRAFT-API-TOKEN"}
+    auth_details: list[dict] = field(default_factory=list)
+    declared_path: str = ""  # path as written in the spec, when a base path was prefixed
+    scope: str = "target"  # "target" or "host-root" (found above the target's own path)
+    interest: int = 0  # 0..100 triage score, see ranking.py
+    interest_reasons: list[str] = field(default_factory=list)
 
     def key(self) -> tuple[str, str]:
         return (self.method.upper(), self.path)
@@ -106,9 +113,10 @@ class FingerprintResult:
 @dataclass
 class SpecSource:
     url: str
-    kind: str  # "openapi" | "swagger" | "graphql-introspection" | "graphql-sdl"
+    kind: str  # "openapi" | "swagger" | "graphql-introspection" | "graphql-detected" | "graphql-suggestions" | "swagger-ui" | "redoc" | "graphiql" | "route-index" | "actuator"
     status: int
     confidence: float = 1.0
+    scope: str = "target"  # "target" or "host-root"
 
     def to_dict(self) -> dict:
         return asdict(self)

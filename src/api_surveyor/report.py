@@ -9,6 +9,7 @@ import json
 from typing import Iterable
 
 from .models import Endpoint, Finding, SurveyResult, sev_rank
+from .ranking import rank
 
 _SEV_MD_LABEL = {
     "critical": "CRITICAL",
@@ -35,6 +36,23 @@ def _md_code(value) -> str:
     return _md_line(value).replace("`", "'")
 
 
+def _auth_text(e: Endpoint) -> str:
+    detail = {d.get("scheme"): d for d in e.auth_details if isinstance(d, dict)}
+    out = []
+    for name in e.auth:
+        d = detail.get(name)
+        if not d:
+            out.append(name)
+            continue
+        bits = [d.get("type", "")]
+        if d.get("in") or d.get("name"):
+            bits.append(f"{d.get('in', '')} {d.get('name', '')}".strip())
+        if d.get("http_scheme"):
+            bits.append(d["http_scheme"])
+        out.append(f"{name} ({', '.join(b for b in bits if b)})")
+    return ", ".join(out)
+
+
 def dedupe_endpoints(endpoints: Iterable[Endpoint]) -> list[Endpoint]:
     """Merge endpoints that share (method, path) across sources - a route
     seen in both the OpenAPI spec and the wordlist sweep should appear once,
@@ -50,6 +68,7 @@ def dedupe_endpoints(endpoints: Iterable[Endpoint]) -> list[Endpoint]:
             existing.parameters = ep.parameters
         if ep.auth and not existing.auth:
             existing.auth = ep.auth
+            existing.auth_details = ep.auth_details
         if ep.summary and not existing.summary:
             existing.summary = ep.summary
         if ep.status is not None and existing.status is None:
@@ -59,7 +78,7 @@ def dedupe_endpoints(endpoints: Iterable[Endpoint]) -> list[Endpoint]:
                 existing.tags.append(tag)
         if ep.source != existing.source and f"also:{ep.source}" not in existing.tags:
             existing.tags.append(f"also:{ep.source}")
-    return sorted(merged.values(), key=lambda e: (e.path, e.method))
+    return rank(list(merged.values()))
 
 
 def derive_findings(result: SurveyResult) -> list[Finding]:
@@ -68,13 +87,17 @@ def derive_findings(result: SurveyResult) -> list[Finding]:
     severity reflects how worth a human look each one is."""
     findings: list[Finding] = list(result.findings)
 
+    authed = bool(result.meta.get("auth_supplied"))
     for src in result.spec_sources:
         if src.kind in ("openapi", "swagger"):
             findings.append(
                 Finding(
                     id=f"spec-exposed:{src.url}",
-                    title="API spec publicly reachable",
-                    detail=f"A {src.kind} document is served at {src.url} with no authentication required to read it.",
+                    title="API spec reachable" if authed else "API spec publicly reachable",
+                    detail=(f"A {src.kind} document is served at {src.url} (read with the credentials you supplied; it may "
+                            "not be public)." if authed else
+                            f"A {src.kind} document is served at {src.url} with no authentication required to read it.")
+                    + (" It sits above the target's path (host root)." if src.scope == "host-root" else ""),
                     severity="low",
                     noise="passive",
                     confidence=1.0,
@@ -98,6 +121,66 @@ def derive_findings(result: SurveyResult) -> list[Finding]:
                     recommendation="Disable introspection in production, or confirm it's intentionally left on for this environment.",
                 )
             )
+        elif src.kind in ("swagger-ui", "redoc", "rapidoc", "graphiql"):
+            label = {"swagger-ui": "Swagger UI", "redoc": "ReDoc", "rapidoc": "RapiDoc", "graphiql": "GraphQL IDE (GraphiQL/Altair/Playground)"}[src.kind]
+            findings.append(
+                Finding(
+                    id=f"docs-ui:{src.url}",
+                    title=f"{label} exposed",
+                    detail=f"An interactive API documentation page is served at {src.url}; it lets a visitor browse (and for "
+                    "Swagger UI/GraphiQL, call) every operation the backend declares.",
+                    severity="low",
+                    noise="low",
+                    confidence=0.9,
+                    category="spec-discovery",
+                    evidence=f"HTTP {src.status} GET {src.url}",
+                    recommendation="Read the page's spec URL / schema; expected in dev, worth confirming in production.",
+                )
+            )
+        elif src.kind == "actuator":
+            findings.append(
+                Finding(
+                    id=f"actuator:{src.url}",
+                    title="Spring Boot Actuator index exposed",
+                    detail=f"{src.url} lists management endpoints; env, mappings, heapdump or jolokia, if present, can disclose "
+                    "configuration, the full route table or memory contents.",
+                    severity="medium",
+                    noise="low",
+                    confidence=0.9,
+                    category="spec-discovery",
+                    evidence=f"HTTP {src.status} GET {src.url}",
+                    recommendation="Review the exposed links manually; restrict management endpoints in production.",
+                )
+            )
+        elif src.kind == "route-index":
+            findings.append(
+                Finding(
+                    id=f"route-index:{src.url}",
+                    title="JSON route index exposed",
+                    detail=f"{src.url} returns a JSON document listing API routes (not an OpenAPI spec); the paths it names were "
+                    "added to the inventory (source=route-index, methods as the document groups them).",
+                    severity="low",
+                    noise="low",
+                    confidence=0.6,
+                    category="spec-discovery",
+                    evidence=f"HTTP {src.status} GET {src.url}",
+                )
+            )
+        elif src.kind == "graphql-suggestions":
+            findings.append(
+                Finding(
+                    id=f"graphql-suggestions:{src.url}",
+                    title="GraphQL introspection disabled but field names leak via suggestions",
+                    detail=f"{src.url} refuses introspection yet answers misspelled fields with 'Did you mean ...', which "
+                    "reveals real root field names. They were added to the inventory (arguments unknown).",
+                    severity="medium",
+                    noise="low",
+                    confidence=0.8,
+                    category="spec-discovery",
+                    evidence=f"POST {src.url}",
+                    recommendation="Disable field suggestions in production (e.g. a no-suggestions validation rule).",
+                )
+            )
         elif src.kind == "graphql-detected":
             findings.append(
                 Finding(
@@ -112,8 +195,10 @@ def derive_findings(result: SurveyResult) -> list[Finding]:
                 )
             )
 
-    unauthenticated = [e for e in result.endpoints if e.source in ("openapi", "graphql") and not e.auth]
-    total_spec_eps = [e for e in result.endpoints if e.source in ("openapi", "graphql")]
+    # only OpenAPI/Swagger carries auth metadata; GraphQL introspection and
+    # suggestions say nothing about auth, so counting them would be noise
+    unauthenticated = [e for e in result.endpoints if e.source == "openapi" and not e.auth]
+    total_spec_eps = [e for e in result.endpoints if e.source == "openapi"]
     if unauthenticated and total_spec_eps:
         findings.append(
             Finding(
@@ -176,6 +261,49 @@ def derive_findings(result: SurveyResult) -> list[Finding]:
                 )
             )
 
+    wl = result.meta.get("wordlist")
+    if isinstance(wl, dict):
+        if wl.get("catch_all_detected") or wl.get("suppressed_as_not_found"):
+            findings.append(
+                Finding(
+                    id="wordlist-catch-all",
+                    title=f"Target answers unknown paths with a catch-all; {wl.get('suppressed_as_not_found', 0)} wordlist hits suppressed",
+                    detail="Random non-existent paths did not return a plain 404 (SPA index, framework error page or gateway). "
+                    "Wordlist hits identical to that answer were dropped as not-found; what remains differs from the catch-all.",
+                    severity="info", noise="low", confidence=0.9, category="wordlist",
+                    evidence=f"{wl.get('baseline_probes', 0)} baseline probe(s)",
+                )
+            )
+        if wl.get("capped_by"):
+            findings.append(
+                Finding(
+                    id="wordlist-capped",
+                    title=f"Wordlist sweep incomplete: {wl.get('requested', 0)} of {wl.get('available', 0)} entries requested",
+                    detail=f"The sweep stopped early ({wl.get('capped_by')}). Raise --max-requests / --max-wordlist-paths, or "
+                    "split the wordlist, if the remainder matters.",
+                    severity="low", noise="low", confidence=1.0, category="wordlist",
+                    evidence=f"capped_by={wl.get('capped_by')}",
+                )
+            )
+
+    top = [e for e in result.endpoints if e.interest >= 40][:10]
+    if top:
+        findings.append(
+            Finding(
+                id="high-interest-endpoints",
+                title=f"{len(top)} endpoint(s) worth a first look",
+                detail="Ranked by name/parameter heuristics (admin, debug, command, file, credential, privilege fields...). "
+                "A triage aid, not a vulnerability claim. Top reasons: "
+                + "; ".join(f"{e.method} {e.path} ({', '.join(e.interest_reasons[:2])})" for e in top[:5]),
+                severity="low", noise="passive", confidence=0.5, category="endpoint-inventory",
+                evidence=", ".join(f"{e.method} {e.path}" for e in top),
+            )
+        )
+
+    unique: dict[str, Finding] = {}
+    for f in findings:
+        unique.setdefault(f.id, f)
+    findings = list(unique.values())
     findings.sort(key=lambda f: (-sev_rank(f.severity), f.id))
     return findings
 
@@ -209,6 +337,8 @@ def render_markdown(result: SurveyResult) -> str:
     lines.append("|---|---|")
     lines.append("| Common OpenAPI/Swagger path probing | low (fixed candidate list, one request each) |")
     lines.append("| Common GraphQL path probing + optional introspection | low |")
+    lines.append("| Wildcard calibration (2 random absent paths per base) | low |")
+    lines.append("| Docs UI pages (Swagger UI / ReDoc / GraphiQL) and the spec URLs they name | low |")
     lines.append("| Host fingerprint (headers / optional httpx) | passive |")
     if result.meta.get("wordlist_used"):
         lines.append(f"| Wordlist reachability sweep ({result.meta.get('wordlist_count', 0)} paths) | user-controlled (opt-in) |")
@@ -230,12 +360,16 @@ def render_markdown(result: SurveyResult) -> str:
     if result.endpoints:
         lines.append(f"{len(result.endpoints)} unique method+path combinations.")
         lines.append("")
-        lines.append("| Method | Path | Source | Auth | Status |")
-        lines.append("|---|---|---|---|---|")
+        lines.append("Most interesting first (score = triage heuristic, see Findings).")
+        lines.append("")
+        lines.append("| Score | Method | Path | Source | Auth | Status | Why |")
+        lines.append("|---|---|---|---|---|---|---|")
         for e in result.endpoints:
-            auth = _md_cell(", ".join(e.auth)) if e.auth else "-"
+            auth = _md_cell(_auth_text(e)) if e.auth else "-"
             status = e.status if e.status is not None else "-"
-            lines.append(f"| {_md_cell(e.method)} | {_md_cell(e.path)} | {_md_cell(e.source)} | {auth} | {status} |")
+            why = _md_cell("; ".join(e.interest_reasons[:3])) if e.interest_reasons else ""
+            scope = " (host root)" if e.scope == "host-root" else ""
+            lines.append(f"| {e.interest} | {_md_cell(e.method)} | {_md_cell(e.path)}{scope} | {_md_cell(e.source)} | {auth} | {status} | {why} |")
     else:
         lines.append("_No endpoints enumerated._")
     lines.append("")

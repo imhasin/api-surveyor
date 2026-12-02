@@ -6,6 +6,21 @@ All notable changes to api-surveyor are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+- **Wildcard / soft-404 calibration** (ffuf `-ac` equivalent): `--wordlist` mode now fingerprints each
+  prefix's catch-all behaviour and discards paths that match it, so SPA 200-fallbacks and gateway 401/500
+  no longer flood the output. Benchmark wordlist-mode precision 0.32 → 0.94; default mode unchanged.
+- **IDE / documentation page detection**: Swagger UI, ReDoc and GraphiQL pages are followed to the spec
+  they render, and `<script src>` / URL attributes in HTML are harvested for spec URLs (JS/CSP-discovered APIs).
+- **Route-index JSON** (e.g. `GET /api/v1` returning a route list) is parsed into endpoints; Spring
+  `/actuator*` is probed; `basePath`/`servers[].url` prefixes are applied so a spec mounted under a path
+  (`/backend/openapi.json`) resolves to the real routes instead of the root.
+- **`Allow:` header capture** on 405 responses (verb-tampering signal) and endpoint **triage ranking**
+  (SSRF/path/command/privilege/credential-shaped params surfaced first).
+- **`--max-runtime` hard deadline** (default 300 s) so tarpits and oversized specs abort instead of hanging;
+  `--probe-methods` for explicit method probing.
+- Recon-lab regression suite: loopback-only mock servers reproducing real HTB/OSCP API recon surfaces.
+
 ## [0.2.0] - 2026-12-02
 
 Minor release. Output gains detail (nested body and input-object parameters, every
