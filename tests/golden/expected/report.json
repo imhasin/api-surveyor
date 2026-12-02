@@ -186,7 +186,7 @@
         {
           "name": "email",
           "location": "body",
-          "required": false,
+          "required": true,
           "type": "String"
         }
       ],
@@ -232,7 +232,7 @@
         {
           "name": "id",
           "location": "body",
-          "required": false,
+          "required": true,
           "type": "ID"
         }
       ],

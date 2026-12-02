@@ -6,8 +6,10 @@ an API host you're authorized to test and it:
 - probes a short list of common OpenAPI/Swagger and GraphQL locations and
   parses whatever spec it finds into a normalized endpoint inventory
   (method, path, parameters, declared auth scheme)
-- optionally runs GraphQL introspection when a GraphQL endpoint is found
-  and introspection is enabled
+- runs one full-depth GraphQL introspection when a GraphQL endpoint is found
+  (every field incl. deprecated ones, required args, input objects expanded)
+- resolves local `$ref`s and expands request bodies (OpenAPI 3 `requestBody`,
+  Swagger 2 `in: body`) into nested `body` parameters such as `address.city`
 - optionally checks a user-supplied wordlist of candidate paths for bare
   reachability (off by default - this is a documentation tool, not a
   brute forcer)
@@ -88,9 +90,19 @@ What the tool actually does to the target, by default:
 |---|---|---|
 | OpenAPI/Swagger path probing | ~17, fixed list | on |
 | GraphQL path probing | ~6, fixed list | on |
-| GraphQL introspection | 1 per endpoint found | on (`--no-introspect` to disable) |
+| GraphQL introspection (full schema: deprecated fields, input objects, 7-level type refs) | 1 per endpoint found | on (`--no-introspect` to disable) |
 | Host fingerprint | 0-1 (headers) or 1 subprocess call (httpx) | on |
 | Wordlist reachability | 1 per line in your file, capped at `--max-wordlist-paths` | **off** - requires `--wordlist` |
+
+**Full depth by default.** With no flags, every analysis step runs at full
+depth: all spec/GraphQL probes, full introspection, `$ref` resolution,
+request-body and input-object expansion, the fingerprint, and the complete
+evidence list on every finding. Flags only switch things *off*
+(`--no-probe-specs`, `--no-graphql`, `--no-introspect`, `--no-fingerprint`,
+`--no-httpx`). The deeper analysis costs no extra requests: it reads more
+out of the same responses. The one step that would raise load on the
+target, the wordlist reachability sweep, stays opt-in, and the throttle and
+request cap stay at their safe defaults.
 
 `--throttle SEC` (default 0.5s) sleeps between every request to the
 target. `--max-requests N` (default 500) is a hard stop for the whole run
@@ -174,8 +186,10 @@ Reading it:
 - Spec discovery only tries a short, fixed list of conventional locations
   - it's a documentation tool, not a content-discovery brute forcer. Point
     `--wordlist` at a real path list if you need broader coverage.
-- GraphQL field-level arguments are inventoried from introspection type
-  references; deeply nested input object shapes aren't fully expanded.
+- GraphQL input objects and OpenAPI request bodies are expanded 3-4 levels
+  deep (capped at 100 fields per operation; recursive types stop at the depth cap);
+  anything deeper is listed by its type name only. Remote `$ref`s
+  (`https://...`, `other.yaml#/...`) are never fetched.
 - The `httpx`-based fingerprint needs that binary on `PATH`; otherwise you
   get the built-in header/title fallback, which is thinner (no active
   tech-stack fingerprinting beyond header heuristics).

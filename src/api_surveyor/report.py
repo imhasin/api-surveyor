@@ -125,8 +125,7 @@ def derive_findings(result: SurveyResult) -> list[Finding]:
                 noise="passive",
                 confidence=0.6,
                 category="endpoint-inventory",
-                evidence=", ".join(f"{e.method} {e.path}" for e in unauthenticated[:15])
-                + (" ..." if len(unauthenticated) > 15 else ""),
+                evidence=", ".join(f"{e.method} {e.path}" for e in unauthenticated),
             )
         )
 

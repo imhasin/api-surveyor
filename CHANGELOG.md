@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+### Changed
+- **Full-depth analysis by default, with no extra requests to the target.** The single GraphQL
+  introspection request now asks for the whole schema (deprecated fields, input objects, 7-level
+  type refs), so required args are marked and input objects are expanded (`input.address.city`).
+  OpenAPI parsing resolves local `$ref` parameters and expands OpenAPI 3 `requestBody` and
+  Swagger 2 `in: body` schemas into nested body parameters. The "unauthenticated endpoints"
+  finding lists every endpoint instead of the first 15. Flags still only switch steps off; the
+  wordlist sweep, throttle and request cap keep their safe defaults.
+
 ### Added
 - Test suites: labelled detection corpus (table-driven, asserts severities/confidence), golden files for spec/introspection parsing and both report formats, adversarial/crash-safety suite, end-to-end integration tests against a loopback API host.
 - Reproducible benchmark (`make benchmark`): versioned 60-host corpus with planted ground truth, precision/recall/F1, negative-host FPR and runtime vs ffuf and kiterunner. Methodology in `benchmark/METHODOLOGY.md`.

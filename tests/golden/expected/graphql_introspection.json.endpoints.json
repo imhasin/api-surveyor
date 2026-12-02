@@ -33,7 +33,7 @@
    {
     "location": "body",
     "name": "email",
-    "required": false,
+    "required": true,
     "type": "String"
    }
   ],
@@ -79,7 +79,7 @@
    {
     "location": "body",
     "name": "id",
-    "required": false,
+    "required": true,
     "type": "ID"
    }
   ],

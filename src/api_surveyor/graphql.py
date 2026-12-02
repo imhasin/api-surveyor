@@ -16,6 +16,10 @@ from typing import Optional
 from .httpclient import ThrottledClient
 from .models import Endpoint, Parameter
 
+# Full-depth introspection in ONE request: every field (deprecated ones too,
+# they're still callable), input-object fields, and the standard 7-level type
+# reference so NON_NULL/LIST wrappers and required-ness are visible. Asking for
+# more of the schema costs the target nothing extra in request count.
 INTROSPECTION_QUERY = """
 query ApiSurveyorIntrospection {
   __schema {
@@ -25,13 +29,20 @@ query ApiSurveyorIntrospection {
     types {
       name
       kind
-      fields {
+      fields(includeDeprecated: true) {
         name
         description
-        args { name type { name kind ofType { name kind } } }
+        isDeprecated
+        args { name type { ...TypeRef } }
       }
+      inputFields { name type { ...TypeRef } }
     }
   }
+}
+
+fragment TypeRef on __Type {
+  kind name ofType { kind name ofType { kind name ofType { kind name ofType {
+  kind name ofType { kind name ofType { kind name ofType { kind name } } } } } } }
 }
 """.strip()
 
@@ -107,6 +118,34 @@ def _type_name(type_ref) -> str:
     return ""
 
 
+MAX_INPUT_DEPTH = 3  # nested input objects expanded as arg.field.sub
+MAX_INPUT_FIELDS = 100  # per root field; bounds a hostile/huge schema
+
+
+def _is_required(type_ref) -> bool:
+    return isinstance(type_ref, dict) and type_ref.get("kind") == "NON_NULL"
+
+
+def _input_fields(types_by_name: dict, type_name: str, prefix: str, depth: int, path: frozenset, out: list) -> None:
+    """Expand an INPUT_OBJECT argument into dotted body Parameters. Bounded
+    by depth, total count, and a per-branch visited set (input types can be
+    self-referencing)."""
+    t = types_by_name.get(type_name)
+    if depth > MAX_INPUT_DEPTH or type_name in path or not isinstance(t, dict):
+        return
+    if t.get("kind") != "INPUT_OBJECT" or not isinstance(t.get("inputFields"), list):
+        return
+    for f in t["inputFields"]:
+        if len(out) >= MAX_INPUT_FIELDS:
+            return
+        if not isinstance(f, dict) or not isinstance(f.get("name"), str):
+            continue
+        sub = _type_name(f.get("type"))
+        full = f"{prefix}{f['name']}"
+        out.append(Parameter(name=full, location="body", required=_is_required(f.get("type")), type=sub))
+        _input_fields(types_by_name, sub, f"{full}.", depth + 1, path | {type_name}, out)
+
+
 def endpoints_from_introspection(schema_body: dict, url: str = "") -> list[Endpoint]:
     """Normalize introspection result's root operation fields into Endpoints.
     Represented as method=QUERY/MUTATION/SUBSCRIPTION, path=/<fieldName>."""
@@ -140,18 +179,24 @@ def endpoints_from_introspection(schema_body: dict, url: str = "") -> list[Endpo
         for field in fields:
             if not isinstance(field, dict) or not isinstance(field.get("name"), str):
                 continue
-            params = []
-            for arg in field.get("args") or []:
+            params: list[Parameter] = []
+            args = field.get("args") if isinstance(field.get("args"), list) else []
+            for arg in args:
                 if not isinstance(arg, dict) or not isinstance(arg.get("name"), str):
                     continue
+                if len(params) >= MAX_INPUT_FIELDS:
+                    break
+                arg_type = _type_name(arg.get("type"))
                 params.append(
                     Parameter(
                         name=arg["name"],
                         location="body",
-                        required=False,
-                        type=_type_name(arg.get("type")),
+                        required=_is_required(arg.get("type")),
+                        type=arg_type,
                     )
                 )
+                _input_fields(types_by_name, arg_type, f"{arg['name']}.", 1, frozenset(), params)
+            tags = ["graphql"] + (["deprecated"] if field.get("isDeprecated") is True else [])
             endpoints.append(
                 Endpoint(
                     method=op_kind,
@@ -159,7 +204,7 @@ def endpoints_from_introspection(schema_body: dict, url: str = "") -> list[Endpo
                     source="graphql",
                     summary=str(field.get("description") or "")[:300],
                     parameters=params,
-                    tags=["graphql"],
+                    tags=tags,
                 )
             )
     return endpoints
