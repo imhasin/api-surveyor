@@ -6,6 +6,16 @@ All notable changes to api-surveyor are documented here. The format follows
 
 ## [Unreleased]
 
+### Changed
+- Triage ranking now flags broken-object-level-authorization (BOLA/IDOR) shaped
+  mutations. The "update by id" heuristic previously matched only REST `PUT`/`PATCH`
+  with an `{id}` path template; it now also recognises a state-changing operation
+  (incl. GraphQL `MUTATION`) that takes an **object-identifier argument**
+  (`id`, `userId`, `user_id`, `username`, `email`, ...) alongside other writable
+  fields - e.g. `updatePassword(username, password)` or `updateProfile(userId, ...)`.
+  Such endpoints now surface in "endpoints worth a first look" with a reason to
+  verify the caller may act on that object. Offline heuristic only; no new requests.
+
 ### Added
 - **Wildcard / soft-404 calibration** (ffuf `-ac` equivalent): `--wordlist` mode now fingerprints each
   prefix's catch-all behaviour and discards paths that match it, so SPA 200-fallbacks and gateway 401/500
