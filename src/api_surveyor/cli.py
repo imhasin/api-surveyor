@@ -113,6 +113,13 @@ def _write(content: str, destination: str) -> None:
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
 
+    try:
+        # urlsplit raises ValueError on malformed input such as an unclosed IPv6 bracket
+        parsed_host = urlsplit(args.target if "://" in args.target else f"//{args.target}").hostname
+    except ValueError as exc:
+        print(f"error: invalid target {args.target!r}: {exc}", file=sys.stderr)
+        return 2
+
     all_headers = list(args.header) + _resolve_header_envs(args.header_env)
     headers = dict(all_headers) if all_headers else None
     options = SurveyOptions(
@@ -134,7 +141,7 @@ def main(argv: list[str] | None = None) -> int:
     )
 
     if not args.quiet:
-        hostname = urlsplit(args.target if "://" in args.target else f"//{args.target}").hostname or args.target
+        hostname = parsed_host or args.target
         notice = (
             f"[*] api-surveyor: discovery-only run against {args.target} "
             f"(throttle={args.throttle}s, max-requests={args.max_requests}). "

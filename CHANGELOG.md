@@ -6,6 +6,8 @@ All notable changes to api-surveyor are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-04
+
 ### Changed
 - Triage ranking now flags broken-object-level-authorization (BOLA/IDOR) shaped
   mutations. The "update by id" heuristic previously matched only REST `PUT`/`PATCH`
@@ -30,6 +32,9 @@ All notable changes to api-surveyor are documented here. The format follows
 - **`--max-runtime` hard deadline** (default 300 s) so tarpits and oversized specs abort instead of hanging;
   `--probe-methods` for explicit method probing.
 - Recon-lab regression suite: loopback-only mock servers reproducing real-world API recon surfaces.
+
+### Fixed
+- A malformed target such as `http://[::1` (unclosed IPv6 bracket) crashed with a `ValueError` traceback before the run started; it now prints `error: invalid target ...` and exits 2.
 
 ## [0.2.0] - 2026-12-02
 
@@ -73,6 +78,7 @@ Initial release.
 - `--json` and `--report` (Markdown) output, findings ranked by severity with a separate OpSec noise label.
 - Safety controls: request throttle, hard per-run request cap, same-host-only redirect following, response size caps, YAML anchor-bomb guard.
 
-[Unreleased]: https://github.com/imhasin/api-surveyor/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/imhasin/api-surveyor/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/imhasin/api-surveyor/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/imhasin/api-surveyor/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/imhasin/api-surveyor/releases/tag/v0.1.0

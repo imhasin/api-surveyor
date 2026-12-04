@@ -112,3 +112,11 @@ def test_main_rejects_unsafe_target_scheme(capsys):
     assert rc == 2
     err = capsys.readouterr().err
     assert "error" in err
+
+
+def test_main_rejects_malformed_target_without_traceback(capsys):
+    for target in ("http://[::1", "[::1"):
+        assert cli.main([target]) == 2
+        err = capsys.readouterr().err
+        assert "invalid target" in err
+        assert "Traceback" not in err
