@@ -41,7 +41,7 @@ Full flag reference, JSON schema and exit codes: [manual](https://imhasin.github
 
 ## How it works
 
-api-surveyor probes a short fixed list of common OpenAPI/Swagger and GraphQL locations and parses whatever spec it finds, with one full-depth GraphQL introspection when it finds a GraphQL endpoint. It resolves local `$ref`s, expands request bodies into nested parameters, fingerprints the host, and merges and dedupes everything into one ranked report. A wordlist reachability sweep exists but is off unless you ask for it. Requests are throttled and hard-capped per run.
+api-surveyor probes a short fixed list of common OpenAPI/Swagger and GraphQL locations and parses whatever spec it finds, with one full-depth GraphQL introspection when it finds a GraphQL endpoint. It resolves local `$ref`s, expands request bodies into nested parameters, fingerprints the host, and merges and dedupes everything into one ranked report. Ranking is an offline triage score per endpoint (command/admin/debug/file names, SSRF-, path- and privilege-shaped params, unauthenticated mutations, and BOLA/IDOR-shaped operations such as a GraphQL `updatePassword(username, password)` keyed by an object identifier), with the reasons listed next to each endpoint. A wordlist reachability sweep exists but is off unless you ask for it. Requests are throttled and hard-capped per run.
 
 ## Why it exists
 
