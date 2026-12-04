@@ -51,6 +51,10 @@ _PARAM_RULES = (
 )
 _MUTATING = {"POST", "PUT", "PATCH", "DELETE", "MUTATION"}
 _ID_PARAM = re.compile(r"\{[^}]*(?:id|user|name|uuid|guid)[^}]*\}", re.IGNORECASE)
+# an *argument* (not a path template) that names the object being acted on - the
+# tell for a broken-object-level-authorization / IDOR-shaped mutation such as a
+# GraphQL updatePassword(username, ...) or deleteUser(id).
+_ID_ARG = re.compile(r"^(?:id|uid|guid|uuid|pk|user|userid|username|account|accountid|customer|customerid|member|memberid|owner|ownerid|object|objectid|email|slug|[a-z0-9]+_id)$")
 
 
 def score_endpoint(ep: Endpoint) -> tuple[int, list[str]]:
@@ -72,6 +76,13 @@ def score_endpoint(ep: Endpoint) -> tuple[int, list[str]]:
     if ep.method.upper() in ("PUT", "PATCH") and _ID_PARAM.search(ep.path) and any(p.location == "body" for p in ep.parameters):
         score += 20
         reasons.append("update by id with a body (mass-assignment / IDOR candidate)")
+    elif ep.method.upper() in _MUTATING and len(ep.parameters) >= 2 and any(_ID_ARG.match(p.name.lower()) for p in ep.parameters):
+        # a state-changing op that takes an object identifier *and* other fields:
+        # if the server trusts that identifier without checking the caller owns
+        # the object, it is broken object-level authorization. Common in GraphQL
+        # mutations, where the identifier is an argument, not a path segment.
+        score += 20
+        reasons.append("state-changing op keyed by an object identifier (broken-object-level-auth / IDOR candidate - verify the caller may act on that object)")
     if ep.method.upper() in _MUTATING and not ep.auth and ep.source in ("openapi", "graphql"):
         score += 10
         reasons.append("state-changing with no declared auth")
