@@ -6,8 +6,8 @@ By default:
 
 | Step | Requests | Default |
 |---|---|---|
-| OpenAPI/Swagger path probing | ~17, fixed list | on |
-| GraphQL path probing | ~6, fixed list | on |
+| OpenAPI/Swagger path probing (specs, docs UIs, actuator, route indexes) | ~100, fixed list | on |
+| GraphQL path probing | ~13, fixed list | on |
 | GraphQL introspection (full schema: deprecated fields, input objects, 7-level type refs) | 1 per endpoint found | on (`--no-introspect` to disable) |
 | Host fingerprint | 0-1 (headers) or 1 subprocess call (httpx) | on |
 | Wordlist reachability | 1 per line in your file, capped at `--max-wordlist-paths` | **off**, requires `--wordlist` |
@@ -19,7 +19,7 @@ Redirects are never followed automatically to a different host or port. Only sam
 ## What it does not cover
 
 - Specs at non-standard paths, unless they're in a `--wordlist` (and even then only reachability is recorded, the spec isn't parsed).
-- GraphQL schemas with introspection disabled. There is no field-suggestion or clairvoyance-style recovery.
+- GraphQL schemas with introspection disabled get only best-effort root-field names recovered from "Did you mean" validation-error suggestions (arguments stay unknown) — there is no deeper, schema-level recovery.
 - Soft-404 hosts in `--wordlist` mode (see the [benchmark](benchmark.md)).
 - Anything behind auth it hasn't been given a header for, WebSockets, gRPC, SOAP/WSDL, AsyncAPI.
 - Vulnerability testing of any kind. It's an inventory tool.
