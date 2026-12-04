@@ -131,6 +131,37 @@ The deeper analysis costs no extra requests: it reads more out of the same respo
 
 The Markdown report (`--report`) renders the same data: an OpSec summary of what was probed, the spec-sources table, the ranked endpoint inventory, the fingerprint, and the findings grouped by severity.
 
+## Endpoint triage ranking
+
+Every endpoint gets an `interest` score (0–100, capped) and the `interest_reasons` behind it; the inventory is sorted highest first. It is an offline heuristic over what discovery already returned (path words, parameter names, verb, declared auth): no extra requests, and a high score means "look here first", not "vulnerable". Endpoints scoring 40 or more (top 10) are also summarised in the `high-interest-endpoints` finding ("N endpoint(s) worth a first look").
+
+| Signal | Weight | Matches on |
+|---|---|---|
+| command/code execution style name | 35 | path words `exec`, `cmd`, `shell`, `eval`, `run`, `ping`, `script`, ... |
+| admin/internal surface | 30 | path words `admin`, `internal`, `manage`, `superuser`, `backoffice`, ... |
+| debug/diagnostic surface | 30 | path words `debug`, `trace`, `console`, `phpinfo`, `actuator`, `heapdump`, `env`, `jolokia`, ... |
+| file read/write/transfer | 30 | path words `file`, `upload`, `download`, `import`, `export`, `backup`, `log`, ... |
+| credential/token handling | 25 | path words `login`, `auth`, `token`, `password`, `reset`, `session`, `jwt`, `sso`, ... |
+| destructive operation | 20 | path words `delete`, `purge`, `drop`, `wipe`, `truncate`, ... |
+| vpn/network config generation | 20 | path words `vpn`, `proxy`, `tunnel`, `webhook`, `callback` |
+| system-level operation | 15 | path word `system` |
+| user/account object | 12 | path words `user`, `account`, `profile`, `me`, `config`, ... |
+| param looks like a command/query/markup | 25 | params `cmd`, `exec`, `query`, `sql`, `code`, `expr`, `template`, `filter`, `search`, ... |
+| privilege-style field | 25 | params `is_admin`, `role(s)`, `superuser`, `permissions`, `scope`, `group`, `verified`, `active` |
+| param takes a URL/host (SSRF-shaped) | 20 | params `url`, `host`, `callback`, `webhook`, `redirect`, `next`, `dest`, `image_url`, ... |
+| param takes a path/file name | 20 | params `path`, `file`, `filename`, `dir`, `template`, `include`, `page`, ... |
+| credential field | 12 | params `username`, `password`, `token`, `secret`, `apikey`, `otp` |
+| update by id with a body (mass-assignment / IDOR candidate) | 20 | REST `PUT`/`PATCH` with an `{id}`-style path template and a body |
+| state-changing op keyed by an object identifier (BOLA / IDOR candidate) | 20 | any `POST`/`PUT`/`PATCH`/`DELETE` or GraphQL `MUTATION` with 2+ args, one of which names the object acted on (`id`, `uid`, `uuid`, `pk`, `user`, `userId`, `username`, `account(Id)`, `customer(Id)`, `owner(Id)`, `email`, `slug`, any `*_id`) |
+| state-changing with no declared auth | 10 | mutating verb / `MUTATION` from an OpenAPI spec or GraphQL schema with no auth scheme |
+| sensitive-looking and no declared auth | 5 | OpenAPI `GET` already scoring 25+ with no auth scheme |
+| framework management endpoint exposed | 10 | Spring `/actuator*` routes |
+| found via GraphQL field suggestion; `Allow:`-header or POST-only signal | 3 each | `from-suggestion` tag; `allow-header` / `post-only` tag |
+
+Path words are split on `/`, `_`, `-` and camelCase, and a trailing plural `s` is ignored, so `systemDebug`, `/_debug` and `/admin/files` all match. Each parameter counts toward at most one parameter rule. The two id rules are mutually exclusive (the REST path-template rule wins), as are the two no-declared-auth rules.
+
+**BOLA / IDOR on GraphQL.** In GraphQL the identifier of the object being changed is an argument, not a path segment, so a REST-only "`{id}` in the path" check never fires on it. The object-identifier rule catches mutations like `updatePassword(username, password)`, `updateProfile(userId, bio)` or `deleteNote(id, reason)`: if the resolver trusts that argument without checking the caller owns the object, it is broken object-level authorization. Test it by sending the mutation as one user against another user's identifier.
+
 ## Environment variables
 
 api-surveyor reads no fixed environment variables of its own. `--header-env VAR_NAME` reads whatever variable name you give it, so a secret header value never has to appear in argv or shell history.
