@@ -19,7 +19,7 @@ All notable changes to api-surveyor are documented here. The format follows
   (SSRF/path/command/privilege/credential-shaped params surfaced first).
 - **`--max-runtime` hard deadline** (default 300 s) so tarpits and oversized specs abort instead of hanging;
   `--probe-methods` for explicit method probing.
-- Recon-lab regression suite: loopback-only mock servers reproducing real HTB/OSCP API recon surfaces.
+- Recon-lab regression suite: loopback-only mock servers reproducing real-world API recon surfaces.
 
 ## [0.2.0] - 2026-12-02
 

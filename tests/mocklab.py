@@ -1,5 +1,5 @@
 """Loopback-only mock servers that reproduce the recon surface of well-known
-HTB/OSCP-style boxes and intentionally-vulnerable labs (BackendTwo, Help,
+intentionally-vulnerable lab apps (BackendTwo, Help,
 Craft, Interface, TwoMillion, Spring/Swagger-UI stacks, ...). Each scenario is
 a function (method, path, headers, body) -> (status, headers, body) served on
 127.0.0.1 only. No real target, credential or exploit is involved; the
@@ -36,7 +36,7 @@ def scenario(f): SC[f.__name__] = f; return f
 
 # each scenario returns handler(method, path, headers, body) -> (status, headers, body)
 @scenario
-def help_graphql(m, p, h, b):  # HTB Help: node/express-graphql on :3000, root JSON hint, /graphql
+def help_graphql(m, p, h, b):  # Help: node/express-graphql on :3000, root JSON hint, /graphql
     if p == "/": return 200, J, json.dumps({"message": "Hi Shiv, To get access please find the credentials with given query"})
     if p.split("?")[0] == "/graphql":
         q = b.decode(errors="ignore") + p
@@ -128,7 +128,7 @@ def spec_at_target_prefix(m, p, h, b):  # API mounted at /backend/, spec at /bac
     return 404, H, "nf"
 
 @scenario
-def interface(m, p, h, b):  # HTB Interface: POST-only route; GET -> 404 route not defined
+def interface(m, p, h, b):  # Interface: POST-only route; GET -> 404 route not defined
     if p == "/": return 404, H, "File not found."
     if p == "/api": return 404, J, json.dumps({"status": "404", "status_text": "route not defined"})
     if p == "/api/html2pdf":
