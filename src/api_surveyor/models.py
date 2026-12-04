@@ -3,7 +3,7 @@ Shared data schema for api-surveyor: the normalized endpoint inventory, the
 finding/observation records, and the top-level survey result that --json and
 --report both render from.
 
-Severity mirrors the other OSCP-notes tools (bh-pathfinder, sharesift):
+Severity mirrors the sibling tools (bh-pathfinder, sharesift):
 critical > high > medium > low > info.
 
 ``noise`` is this tool's OpSec label: how intrusive the *probe* that produced

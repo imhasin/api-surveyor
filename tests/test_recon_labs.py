@@ -1,9 +1,9 @@
 """
-Regression tests built from the recon surfaces of real OSCP/HTB-style boxes
+Regression tests built from the recon surfaces of real-world vulnerable lab apps
 and labs (see tests/mocklab.py): each test runs the full survey against a
 loopback mock server and checks that what a human solver found is surfaced
 (and that nothing false is reported). They are the executable form of the
-api-surveyor-vs-OSCP evaluation.
+api-surveyor recon evaluation.
 
     pytest -m integration tests/test_recon_labs.py
 """
