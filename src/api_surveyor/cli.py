@@ -104,7 +104,9 @@ def _write(content: str, destination: str) -> None:
     if destination == "-":
         print(content)
     else:
-        with open(destination, "w", encoding="utf-8") as fh:
+        # reports can describe non-public (credentialed) API surface: owner-only
+        fd = os.open(destination, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+        with os.fdopen(fd, "w", encoding="utf-8") as fh:
             fh.write(content)
             if not content.endswith("\n"):
                 fh.write("\n")

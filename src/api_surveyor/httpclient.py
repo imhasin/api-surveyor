@@ -119,6 +119,7 @@ class ThrottledClient:
         self._last_request_at = 0.0
         self.session = requests.Session()
         self.session.verify = verify_tls
+        self._user_header_names = list(headers) if headers else []
         self.session.headers["User-Agent"] = USER_AGENT
         if headers:
             self.session.headers.update(headers)
@@ -213,7 +214,12 @@ class ThrottledClient:
 
         original = current
         for _ in range(max_redirects + 1):
-            resp = self._send("GET", current)
+            extra = {}
+            if not same_host(original, current):
+                # only reachable with --allow-cross-host-redirects: never forward the
+                # caller's credentials/cookies to a host they didn't name
+                extra["headers"] = {h: None for h in (*self._user_header_names, "Authorization", "Cookie")}
+            resp = self._send("GET", current, **extra)
             if resp is None:
                 return None
 

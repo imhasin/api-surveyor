@@ -108,3 +108,11 @@ def test_render_markdown_contains_core_sections():
     assert "## Fingerprint" in md
     assert "## Findings" in md
     assert "/users" in md
+
+
+def test_markdown_strips_terminal_escapes_and_html():
+    res = _result(target="https://t.example/\x1b]0;x\x07<img src=x onerror=alert(1)>")
+    res.fingerprint = FingerprintResult(server="nginx\x1b[2J", via="headers")
+    md = render_markdown(build_report(res))
+    assert "\x1b" not in md and "\x07" not in md
+    assert "<img" not in md

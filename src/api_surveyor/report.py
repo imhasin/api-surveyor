@@ -6,6 +6,8 @@ Merge/dedupe the raw discovery output into one SurveyResult, derive the
 from __future__ import annotations
 
 import json
+import os
+import re
 from typing import Iterable
 
 from .models import Endpoint, Finding, SurveyResult, sev_rank
@@ -20,10 +22,21 @@ _SEV_MD_LABEL = {
 }
 
 
+_CONTROL = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f-\x9f\u2028\u2029]")
+
+
+def _md_flat(value) -> str:
+    """Flatten a target-controlled string onto one line and drop terminal control
+    characters (ESC etc.): the report goes to a terminal by default, and the
+    string comes from the target's spec/headers/pages."""
+    flat = " ".join(str(value).replace("\r", "\n").split("\n"))
+    return _CONTROL.sub("", flat)
+
+
 def _md_line(value) -> str:
-    """Flatten a target-controlled string onto one line so it can't start a
-    new Markdown block (heading, list item, fake finding)."""
-    return " ".join(str(value).replace("\r", "\n").split("\n"))
+    """Single-line value that can't start a new Markdown block (heading, list
+    item, fake finding) or inject raw HTML into a rendered report."""
+    return _md_flat(value).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
 
 def _md_cell(value) -> str:
@@ -33,7 +46,7 @@ def _md_cell(value) -> str:
 
 def _md_code(value) -> str:
     """Single-line value for inside `inline code` - backticks can't close it."""
-    return _md_line(value).replace("`", "'")
+    return _md_flat(value).replace("`", "'")
 
 
 def _auth_text(e: Endpoint) -> str:
