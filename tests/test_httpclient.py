@@ -113,3 +113,16 @@ def test_materialize_survives_connection_drop_mid_stream():
     resp = _materialize(_DroppedConnectionResponse(), "https://target.example/x", max_bytes=1000)
     assert resp.truncated is True
     assert resp.text == "partial-"
+
+
+@responses.activate
+def test_cross_host_redirect_does_not_forward_credentials():
+    responses.add(responses.GET, "https://target.example/a", status=302,
+                  headers={"Location": "https://other.example/b"})
+    responses.add(responses.GET, "https://other.example/b", status=200, body="ok")
+    client = ThrottledClient(throttle=0.0, max_requests=10, allow_cross_host_redirects=True,
+                             headers={"Authorization": "Bearer FAKE", "X-Api-Key": "FAKE"})
+    assert client.get("https://target.example/a").text == "ok"
+    first, second = (c.request.headers for c in responses.calls)
+    assert first["Authorization"] == "Bearer FAKE" and first["X-Api-Key"] == "FAKE"
+    assert "Authorization" not in second and "X-Api-Key" not in second
