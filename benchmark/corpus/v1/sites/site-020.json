@@ -1,0 +1,194 @@
+{
+ "category": "swagger2-standard",
+ "graphql": {},
+ "graphql_schema": null,
+ "id": "site-020",
+ "live_paths": [
+  "/v2/exports",
+  "/v2/geo-fences",
+  "/v2/jobs",
+  "/v2/kyc-checks",
+  "/v2/sessions",
+  "/v2/teams",
+  "/v2/users"
+ ],
+ "server_header": "nginx/1.25.3",
+ "soft404": false,
+ "static": {
+  "/docs/openapi.json": {
+   "body": "{\"basePath\": \"/\", \"info\": {\"title\": \"Synthetic API\", \"version\": \"1.0.0\"}, \"paths\": {\"/v2/exports\": {\"get\": {\"operationId\": \"get_exports_18\", \"parameters\": [{\"in\": \"query\", \"name\": \"limit\", \"required\": false, \"type\": \"integer\"}], \"security\": [{\"apiKey\": []}], \"summary\": \"GET /v2/exports\"}}, \"/v2/exports/{id}\": {\"post\": {\"operationId\": \"post_exports_19\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"type\": \"string\"}], \"security\": [{\"apiKey\": []}], \"summary\": \"POST /v2/exports/{id}\"}}, \"/v2/geo-fences\": {\"get\": {\"operationId\": \"get_geo-fences_32\", \"parameters\": [{\"in\": \"query\", \"name\": \"limit\", \"required\": false, \"type\": \"integer\"}], \"security\": [{\"bearerAuth\": []}], \"summary\": \"GET /v2/geo-fences\"}, \"patch\": {\"operationId\": \"patch_geo-fences_33\", \"security\": [{\"apiKey\": []}], \"summary\": \"PATCH /v2/geo-fences\"}}, \"/v2/geo-fences/{id}\": {\"patch\": {\"operationId\": \"patch_geo-fences_34\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"type\": \"string\"}], \"security\": [], \"summary\": \"PATCH /v2/geo-fences/{id}\"}, \"post\": {\"operationId\": \"post_geo-fences_35\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"type\": \"string\"}], \"security\": [{\"apiKey\": []}], \"summary\": \"POST /v2/geo-fences/{id}\"}, \"put\": {\"operationId\": \"put_geo-fences_36\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"type\": \"string\"}], \"security\": [{\"apiKey\": []}], \"summary\": \"PUT /v2/geo-fences/{id}\"}}, \"/v2/geo-fences/{id}/events\": {\"put\": {\"operationId\": \"put_geo-fences_37\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"type\": \"string\"}], \"security\": [{\"bearerAuth\": []}], \"summary\": \"PUT /v2/geo-fences/{id}/events\"}}, \"/v2/jobs\": {\"get\": {\"operationId\": \"get_jobs_20\", \"parameters\": [{\"in\": \"query\", \"name\": \"limit\", \"required\": false, \"type\": \"integer\"}], \"security\": [], \"summary\": \"GET /v2/jobs\"}, \"patch\": {\"operationId\": \"patch_jobs_21\", \"security\": [], \"summary\": \"PATCH /v2/jobs\"}, \"put\": {\"operationId\": \"put_jobs_22\", \"security\": [{\"apiKey\": []}], \"summary\": \"PUT /v2/jobs\"}}, \"/v2/jobs/{id}\": {\"delete\": {\"operationId\": \"delete_jobs_23\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"type\": \"string\"}], \"security\": [{\"apiKey\": []}], \"summary\": \"DELETE /v2/jobs/{id}\"}, \"patch\": {\"operationId\": \"patch_jobs_24\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"type\": \"string\"}], \"security\": [], \"summary\": \"PATCH /v2/jobs/{id}\"}}, \"/v2/kyc-checks\": {\"delete\": {\"operationId\": \"delete_kyc-checks_0\", \"security\": [{\"apiKey\": []}], \"summary\": \"DELETE /v2/kyc-checks\"}, \"get\": {\"operationId\": \"get_kyc-checks_1\", \"parameters\": [{\"in\": \"query\", \"name\": \"limit\", \"required\": false, \"type\": \"integer\"}], \"security\": [], \"summary\": \"GET /v2/kyc-checks\"}, \"patch\": {\"operationId\": \"patch_kyc-checks_2\", \"security\": [{\"apiKey\": []}], \"summary\": \"PATCH /v2/kyc-checks\"}}, \"/v2/kyc-checks/{id}\": {\"patch\": {\"operationId\": \"patch_kyc-checks_3\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"type\": \"string\"}], \"security\": [{\"bearerAuth\": []}], \"summary\": \"PATCH /v2/kyc-checks/{id}\"}, \"post\": {\"operationId\": \"post_kyc-checks_4\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"type\": \"string\"}], \"security\": [{\"bearerAuth\": []}], \"summary\": \"POST /v2/kyc-checks/{id}\"}}, \"/v2/sessions\": {\"get\": {\"operationId\": \"get_sessions_25\", \"parameters\": [{\"in\": \"query\", \"name\": \"limit\", \"required\": false, \"type\": \"integer\"}], \"security\": [{\"bearerAuth\": []}], \"summary\": \"GET /v2/sessions\"}, \"post\": {\"operationId\": \"post_sessions_26\", \"security\": [{\"bearerAuth\": []}], \"summary\": \"POST /v2/sessions\"}, \"put\": {\"operationId\": \"put_sessions_27\", \"security\": [], \"summary\": \"PUT /v2/sessions\"}}, \"/v2/sessions/{id}\": {\"patch\": {\"operationId\": \"patch_sessions_28\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"type\": \"string\"}], \"security\": [{\"bearerAuth\": []}], \"summary\": \"PATCH /v2/sessions/{id}\"}, \"put\": {\"operationId\": \"put_sessions_29\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"type\": \"string\"}], \"security\": [{\"bearerAuth\": []}], \"summary\": \"PUT /v2/sessions/{id}\"}}, \"/v2/sessions/{id}/history\": {\"patch\": {\"operationId\": \"patch_sessions_30\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"type\": \"string\"}], \"security\": [{\"apiKey\": []}], \"summary\": \"PATCH /v2/sessions/{id}/history\"}, \"put\": {\"operationId\": \"put_sessions_31\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"type\": \"string\"}], \"security\": [], \"summary\": \"PUT /v2/sessions/{id}/history\"}}, \"/v2/teams\": {\"get\": {\"operationId\": \"get_teams_13\", \"parameters\": [{\"in\": \"query\", \"name\": \"limit\", \"required\": false, \"type\": \"integer\"}], \"security\": [{\"bearerAuth\": []}], \"summary\": \"GET /v2/teams\"}, \"post\": {\"operationId\": \"post_teams_14\", \"security\": [{\"apiKey\": []}], \"summary\": \"POST /v2/teams\"}, \"put\": {\"operationId\": \"put_teams_15\", \"security\": [{\"apiKey\": []}], \"summary\": \"PUT /v2/teams\"}}, \"/v2/teams/{id}\": {\"patch\": {\"operationId\": \"patch_teams_16\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"type\": \"string\"}], \"security\": [{\"apiKey\": []}], \"summary\": \"PATCH /v2/teams/{id}\"}, \"put\": {\"operationId\": \"put_teams_17\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"type\": \"string\"}], \"security\": [], \"summary\": \"PUT /v2/teams/{id}\"}}, \"/v2/users\": {\"get\": {\"operationId\": \"get_users_5\", \"parameters\": [{\"in\": \"query\", \"name\": \"limit\", \"required\": false, \"type\": \"integer\"}], \"security\": [{\"bearerAuth\": []}], \"summary\": \"GET /v2/users\"}, \"patch\": {\"operationId\": \"patch_users_6\", \"security\": [{\"apiKey\": []}], \"summary\": \"PATCH /v2/users\"}, \"post\": {\"operationId\": \"post_users_7\", \"security\": [{\"apiKey\": []}], \"summary\": \"POST /v2/users\"}, \"put\": {\"operationId\": \"put_users_8\", \"security\": [{\"apiKey\": []}], \"summary\": \"PUT /v2/users\"}}, \"/v2/users/{id}\": {\"post\": {\"operationId\": \"post_users_9\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"type\": \"string\"}], \"security\": [{\"bearerAuth\": []}], \"summary\": \"POST /v2/users/{id}\"}, \"put\": {\"operationId\": \"put_users_10\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"type\": \"string\"}], \"security\": [], \"summary\": \"PUT /v2/users/{id}\"}}, \"/v2/users/{id}/attachments\": {\"get\": {\"operationId\": \"get_users_11\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"type\": \"string\"}], \"security\": [{\"apiKey\": []}], \"summary\": \"GET /v2/users/{id}/attachments\"}, \"patch\": {\"operationId\": \"patch_users_12\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"type\": \"string\"}], \"security\": [{\"bearerAuth\": []}], \"summary\": \"PATCH /v2/users/{id}/attachments\"}}}, \"securityDefinitions\": {\"apiKey\": {\"in\": \"header\", \"name\": \"X-API-Key\", \"type\": \"apiKey\"}, \"bearerAuth\": {\"in\": \"header\", \"name\": \"Authorization\", \"type\": \"apiKey\"}}, \"swagger\": \"2.0\"}",
+   "content_type": "application/json",
+   "status": 200
+  }
+ },
+ "truth": {
+  "concrete_paths": [
+   "/docs/openapi.json",
+   "/v2/exports",
+   "/v2/geo-fences",
+   "/v2/jobs",
+   "/v2/kyc-checks",
+   "/v2/sessions",
+   "/v2/teams",
+   "/v2/users"
+  ],
+  "endpoints": [
+   [
+    "DELETE",
+    "/v2/jobs/{id}"
+   ],
+   [
+    "DELETE",
+    "/v2/kyc-checks"
+   ],
+   [
+    "GET",
+    "/v2/exports"
+   ],
+   [
+    "GET",
+    "/v2/geo-fences"
+   ],
+   [
+    "GET",
+    "/v2/jobs"
+   ],
+   [
+    "GET",
+    "/v2/kyc-checks"
+   ],
+   [
+    "GET",
+    "/v2/sessions"
+   ],
+   [
+    "GET",
+    "/v2/teams"
+   ],
+   [
+    "GET",
+    "/v2/users"
+   ],
+   [
+    "GET",
+    "/v2/users/{id}/attachments"
+   ],
+   [
+    "PATCH",
+    "/v2/geo-fences"
+   ],
+   [
+    "PATCH",
+    "/v2/geo-fences/{id}"
+   ],
+   [
+    "PATCH",
+    "/v2/jobs"
+   ],
+   [
+    "PATCH",
+    "/v2/jobs/{id}"
+   ],
+   [
+    "PATCH",
+    "/v2/kyc-checks"
+   ],
+   [
+    "PATCH",
+    "/v2/kyc-checks/{id}"
+   ],
+   [
+    "PATCH",
+    "/v2/sessions/{id}"
+   ],
+   [
+    "PATCH",
+    "/v2/sessions/{id}/history"
+   ],
+   [
+    "PATCH",
+    "/v2/teams/{id}"
+   ],
+   [
+    "PATCH",
+    "/v2/users"
+   ],
+   [
+    "PATCH",
+    "/v2/users/{id}/attachments"
+   ],
+   [
+    "POST",
+    "/v2/exports/{id}"
+   ],
+   [
+    "POST",
+    "/v2/geo-fences/{id}"
+   ],
+   [
+    "POST",
+    "/v2/kyc-checks/{id}"
+   ],
+   [
+    "POST",
+    "/v2/sessions"
+   ],
+   [
+    "POST",
+    "/v2/teams"
+   ],
+   [
+    "POST",
+    "/v2/users"
+   ],
+   [
+    "POST",
+    "/v2/users/{id}"
+   ],
+   [
+    "PUT",
+    "/v2/geo-fences/{id}"
+   ],
+   [
+    "PUT",
+    "/v2/geo-fences/{id}/events"
+   ],
+   [
+    "PUT",
+    "/v2/jobs"
+   ],
+   [
+    "PUT",
+    "/v2/sessions"
+   ],
+   [
+    "PUT",
+    "/v2/sessions/{id}"
+   ],
+   [
+    "PUT",
+    "/v2/sessions/{id}/history"
+   ],
+   [
+    "PUT",
+    "/v2/teams"
+   ],
+   [
+    "PUT",
+    "/v2/teams/{id}"
+   ],
+   [
+    "PUT",
+    "/v2/users"
+   ],
+   [
+    "PUT",
+    "/v2/users/{id}"
+   ]
+  ],
+  "graphql_urls": [],
+  "spec_urls": [
+   "/docs/openapi.json"
+  ]
+ }
+}

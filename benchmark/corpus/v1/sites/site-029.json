@@ -1,0 +1,102 @@
+{
+ "category": "spec-nonstandard-path",
+ "graphql": {},
+ "graphql_schema": null,
+ "id": "site-029",
+ "live_paths": [
+  "/api/jobs",
+  "/api/tariff-tables",
+  "/api/teams"
+ ],
+ "server_header": "envoy",
+ "soft404": false,
+ "static": {
+  "/build/out/rest.json": {
+   "body": "{\"components\": {\"securitySchemes\": {\"apiKey\": {\"in\": \"header\", \"name\": \"X-API-Key\", \"type\": \"apiKey\"}, \"bearerAuth\": {\"scheme\": \"bearer\", \"type\": \"http\"}}}, \"info\": {\"title\": \"Synthetic API\", \"version\": \"1.0.0\"}, \"openapi\": \"3.0.3\", \"paths\": {\"/api/jobs\": {\"delete\": {\"operationId\": \"delete_jobs_11\", \"security\": [], \"summary\": \"DELETE /api/jobs\"}, \"get\": {\"operationId\": \"get_jobs_12\", \"parameters\": [{\"in\": \"query\", \"name\": \"limit\", \"required\": false, \"schema\": {\"type\": \"integer\"}}], \"security\": [{\"bearerAuth\": []}], \"summary\": \"GET /api/jobs\"}, \"post\": {\"operationId\": \"post_jobs_13\", \"security\": [{\"apiKey\": []}], \"summary\": \"POST /api/jobs\"}}, \"/api/jobs/{id}\": {\"get\": {\"operationId\": \"get_jobs_14\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"schema\": {\"type\": \"string\"}}], \"security\": [], \"summary\": \"GET /api/jobs/{id}\"}, \"patch\": {\"operationId\": \"patch_jobs_15\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"schema\": {\"type\": \"string\"}}], \"security\": [{\"bearerAuth\": []}], \"summary\": \"PATCH /api/jobs/{id}\"}, \"post\": {\"operationId\": \"post_jobs_16\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"schema\": {\"type\": \"string\"}}], \"security\": [{\"bearerAuth\": []}], \"summary\": \"POST /api/jobs/{id}\"}}, \"/api/tariff-tables\": {\"get\": {\"operationId\": \"get_tariff-tables_7\", \"parameters\": [{\"in\": \"query\", \"name\": \"limit\", \"required\": false, \"schema\": {\"type\": \"integer\"}}], \"security\": [{\"bearerAuth\": []}], \"summary\": \"GET /api/tariff-tables\"}}, \"/api/tariff-tables/{id}\": {\"delete\": {\"operationId\": \"delete_tariff-tables_8\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"schema\": {\"type\": \"string\"}}], \"security\": [{\"bearerAuth\": []}], \"summary\": \"DELETE /api/tariff-tables/{id}\"}, \"patch\": {\"operationId\": \"patch_tariff-tables_9\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"schema\": {\"type\": \"string\"}}], \"security\": [{\"bearerAuth\": []}], \"summary\": \"PATCH /api/tariff-tables/{id}\"}, \"put\": {\"operationId\": \"put_tariff-tables_10\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"schema\": {\"type\": \"string\"}}], \"security\": [{\"bearerAuth\": []}], \"summary\": \"PUT /api/tariff-tables/{id}\"}}, \"/api/teams\": {\"delete\": {\"operationId\": \"delete_teams_0\", \"security\": [{\"apiKey\": []}], \"summary\": \"DELETE /api/teams\"}, \"get\": {\"operationId\": \"get_teams_1\", \"parameters\": [{\"in\": \"query\", \"name\": \"limit\", \"required\": false, \"schema\": {\"type\": \"integer\"}}], \"security\": [{\"apiKey\": []}], \"summary\": \"GET /api/teams\"}, \"patch\": {\"operationId\": \"patch_teams_2\", \"security\": [{\"bearerAuth\": []}], \"summary\": \"PATCH /api/teams\"}, \"post\": {\"operationId\": \"post_teams_3\", \"security\": [], \"summary\": \"POST /api/teams\"}}, \"/api/teams/{id}\": {\"get\": {\"operationId\": \"get_teams_4\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"schema\": {\"type\": \"string\"}}], \"security\": [{\"apiKey\": []}], \"summary\": \"GET /api/teams/{id}\"}, \"patch\": {\"operationId\": \"patch_teams_5\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"schema\": {\"type\": \"string\"}}], \"security\": [{\"bearerAuth\": []}], \"summary\": \"PATCH /api/teams/{id}\"}, \"post\": {\"operationId\": \"post_teams_6\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"schema\": {\"type\": \"string\"}}], \"security\": [{\"bearerAuth\": []}], \"summary\": \"POST /api/teams/{id}\"}}}}",
+   "content_type": "application/json",
+   "status": 200
+  }
+ },
+ "truth": {
+  "concrete_paths": [
+   "/api/jobs",
+   "/api/tariff-tables",
+   "/api/teams",
+   "/build/out/rest.json"
+  ],
+  "endpoints": [
+   [
+    "DELETE",
+    "/api/jobs"
+   ],
+   [
+    "DELETE",
+    "/api/tariff-tables/{id}"
+   ],
+   [
+    "DELETE",
+    "/api/teams"
+   ],
+   [
+    "GET",
+    "/api/jobs"
+   ],
+   [
+    "GET",
+    "/api/jobs/{id}"
+   ],
+   [
+    "GET",
+    "/api/tariff-tables"
+   ],
+   [
+    "GET",
+    "/api/teams"
+   ],
+   [
+    "GET",
+    "/api/teams/{id}"
+   ],
+   [
+    "PATCH",
+    "/api/jobs/{id}"
+   ],
+   [
+    "PATCH",
+    "/api/tariff-tables/{id}"
+   ],
+   [
+    "PATCH",
+    "/api/teams"
+   ],
+   [
+    "PATCH",
+    "/api/teams/{id}"
+   ],
+   [
+    "POST",
+    "/api/jobs"
+   ],
+   [
+    "POST",
+    "/api/jobs/{id}"
+   ],
+   [
+    "POST",
+    "/api/teams"
+   ],
+   [
+    "POST",
+    "/api/teams/{id}"
+   ],
+   [
+    "PUT",
+    "/api/tariff-tables/{id}"
+   ]
+  ],
+  "graphql_urls": [],
+  "spec_urls": [
+   "/build/out/rest.json"
+  ]
+ }
+}

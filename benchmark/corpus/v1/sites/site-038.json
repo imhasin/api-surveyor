@@ -1,0 +1,222 @@
+{
+ "category": "graphql-introspection",
+ "graphql": {
+  "/graphql": "introspection"
+ },
+ "graphql_schema": {
+  "data": {
+   "__schema": {
+    "mutationType": {
+     "name": "Mutation"
+    },
+    "queryType": {
+     "name": "Query"
+    },
+    "subscriptionType": null,
+    "types": [
+     {
+      "fields": [
+       {
+        "args": [
+         {
+          "name": "id",
+          "type": {
+           "kind": "NON_NULL",
+           "name": null,
+           "ofType": {
+            "kind": "SCALAR",
+            "name": "ID"
+           }
+          }
+         }
+        ],
+        "description": "invoice field",
+        "name": "invoice"
+       },
+       {
+        "args": [
+         {
+          "name": "id",
+          "type": {
+           "kind": "NON_NULL",
+           "name": null,
+           "ofType": {
+            "kind": "SCALAR",
+            "name": "ID"
+           }
+          }
+         }
+        ],
+        "description": "node field",
+        "name": "node"
+       },
+       {
+        "args": [
+         {
+          "name": "id",
+          "type": {
+           "kind": "NON_NULL",
+           "name": null,
+           "ofType": {
+            "kind": "SCALAR",
+            "name": "ID"
+           }
+          }
+         }
+        ],
+        "description": "order field",
+        "name": "order"
+       },
+       {
+        "args": [
+         {
+          "name": "id",
+          "type": {
+           "kind": "NON_NULL",
+           "name": null,
+           "ofType": {
+            "kind": "SCALAR",
+            "name": "ID"
+           }
+          }
+         }
+        ],
+        "description": "users field",
+        "name": "users"
+       },
+       {
+        "args": [
+         {
+          "name": "id",
+          "type": {
+           "kind": "NON_NULL",
+           "name": null,
+           "ofType": {
+            "kind": "SCALAR",
+            "name": "ID"
+           }
+          }
+         }
+        ],
+        "description": "product field",
+        "name": "product"
+       },
+       {
+        "args": [
+         {
+          "name": "id",
+          "type": {
+           "kind": "NON_NULL",
+           "name": null,
+           "ofType": {
+            "kind": "SCALAR",
+            "name": "ID"
+           }
+          }
+         }
+        ],
+        "description": "user field",
+        "name": "user"
+       }
+      ],
+      "kind": "OBJECT",
+      "name": "Query"
+     },
+     {
+      "fields": [
+       {
+        "args": [
+         {
+          "name": "id",
+          "type": {
+           "kind": "NON_NULL",
+           "name": null,
+           "ofType": {
+            "kind": "SCALAR",
+            "name": "ID"
+           }
+          }
+         }
+        ],
+        "description": "resetPassword field",
+        "name": "resetPassword"
+       },
+       {
+        "args": [
+         {
+          "name": "id",
+          "type": {
+           "kind": "NON_NULL",
+           "name": null,
+           "ofType": {
+            "kind": "SCALAR",
+            "name": "ID"
+           }
+          }
+         }
+        ],
+        "description": "deleteUser field",
+        "name": "deleteUser"
+       }
+      ],
+      "kind": "OBJECT",
+      "name": "Mutation"
+     },
+     {
+      "fields": null,
+      "kind": "SCALAR",
+      "name": "ID"
+     }
+    ]
+   }
+  }
+ },
+ "id": "site-038",
+ "live_paths": [],
+ "server_header": "gunicorn",
+ "soft404": false,
+ "static": {},
+ "truth": {
+  "concrete_paths": [
+   "/graphql"
+  ],
+  "endpoints": [
+   [
+    "MUTATION",
+    "/deleteUser"
+   ],
+   [
+    "MUTATION",
+    "/resetPassword"
+   ],
+   [
+    "QUERY",
+    "/invoice"
+   ],
+   [
+    "QUERY",
+    "/node"
+   ],
+   [
+    "QUERY",
+    "/order"
+   ],
+   [
+    "QUERY",
+    "/product"
+   ],
+   [
+    "QUERY",
+    "/user"
+   ],
+   [
+    "QUERY",
+    "/users"
+   ]
+  ],
+  "graphql_urls": [
+   "/graphql"
+  ],
+  "spec_urls": []
+ }
+}

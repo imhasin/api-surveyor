@@ -1,0 +1,16 @@
+{
+ "category": "empty-host",
+ "graphql": {},
+ "graphql_schema": null,
+ "id": "site-059",
+ "live_paths": [],
+ "server_header": "Kestrel",
+ "soft404": false,
+ "static": {},
+ "truth": {
+  "concrete_paths": [],
+  "endpoints": [],
+  "graphql_urls": [],
+  "spec_urls": []
+ }
+}

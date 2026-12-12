@@ -1,0 +1,243 @@
+{
+ "category": "graphql-introspection",
+ "graphql": {
+  "/graphql": "introspection"
+ },
+ "graphql_schema": {
+  "data": {
+   "__schema": {
+    "mutationType": {
+     "name": "Mutation"
+    },
+    "queryType": {
+     "name": "Query"
+    },
+    "subscriptionType": null,
+    "types": [
+     {
+      "fields": [
+       {
+        "args": [
+         {
+          "name": "id",
+          "type": {
+           "kind": "NON_NULL",
+           "name": null,
+           "ofType": {
+            "kind": "SCALAR",
+            "name": "ID"
+           }
+          }
+         }
+        ],
+        "description": "node field",
+        "name": "node"
+       },
+       {
+        "args": [
+         {
+          "name": "id",
+          "type": {
+           "kind": "NON_NULL",
+           "name": null,
+           "ofType": {
+            "kind": "SCALAR",
+            "name": "ID"
+           }
+          }
+         }
+        ],
+        "description": "search field",
+        "name": "search"
+       },
+       {
+        "args": [
+         {
+          "name": "id",
+          "type": {
+           "kind": "NON_NULL",
+           "name": null,
+           "ofType": {
+            "kind": "SCALAR",
+            "name": "ID"
+           }
+          }
+         }
+        ],
+        "description": "me field",
+        "name": "me"
+       },
+       {
+        "args": [
+         {
+          "name": "id",
+          "type": {
+           "kind": "NON_NULL",
+           "name": null,
+           "ofType": {
+            "kind": "SCALAR",
+            "name": "ID"
+           }
+          }
+         }
+        ],
+        "description": "user field",
+        "name": "user"
+       },
+       {
+        "args": [
+         {
+          "name": "id",
+          "type": {
+           "kind": "NON_NULL",
+           "name": null,
+           "ofType": {
+            "kind": "SCALAR",
+            "name": "ID"
+           }
+          }
+         }
+        ],
+        "description": "orders field",
+        "name": "orders"
+       }
+      ],
+      "kind": "OBJECT",
+      "name": "Query"
+     },
+     {
+      "fields": [
+       {
+        "args": [
+         {
+          "name": "id",
+          "type": {
+           "kind": "NON_NULL",
+           "name": null,
+           "ofType": {
+            "kind": "SCALAR",
+            "name": "ID"
+           }
+          }
+         }
+        ],
+        "description": "deleteUser field",
+        "name": "deleteUser"
+       },
+       {
+        "args": [
+         {
+          "name": "id",
+          "type": {
+           "kind": "NON_NULL",
+           "name": null,
+           "ofType": {
+            "kind": "SCALAR",
+            "name": "ID"
+           }
+          }
+         }
+        ],
+        "description": "resetPassword field",
+        "name": "resetPassword"
+       },
+       {
+        "args": [
+         {
+          "name": "id",
+          "type": {
+           "kind": "NON_NULL",
+           "name": null,
+           "ofType": {
+            "kind": "SCALAR",
+            "name": "ID"
+           }
+          }
+         }
+        ],
+        "description": "createUser field",
+        "name": "createUser"
+       },
+       {
+        "args": [
+         {
+          "name": "id",
+          "type": {
+           "kind": "NON_NULL",
+           "name": null,
+           "ofType": {
+            "kind": "SCALAR",
+            "name": "ID"
+           }
+          }
+         }
+        ],
+        "description": "uploadFile field",
+        "name": "uploadFile"
+       }
+      ],
+      "kind": "OBJECT",
+      "name": "Mutation"
+     },
+     {
+      "fields": null,
+      "kind": "SCALAR",
+      "name": "ID"
+     }
+    ]
+   }
+  }
+ },
+ "id": "site-034",
+ "live_paths": [],
+ "server_header": "Kestrel",
+ "soft404": false,
+ "static": {},
+ "truth": {
+  "concrete_paths": [
+   "/graphql"
+  ],
+  "endpoints": [
+   [
+    "MUTATION",
+    "/createUser"
+   ],
+   [
+    "MUTATION",
+    "/deleteUser"
+   ],
+   [
+    "MUTATION",
+    "/resetPassword"
+   ],
+   [
+    "MUTATION",
+    "/uploadFile"
+   ],
+   [
+    "QUERY",
+    "/me"
+   ],
+   [
+    "QUERY",
+    "/node"
+   ],
+   [
+    "QUERY",
+    "/orders"
+   ],
+   [
+    "QUERY",
+    "/search"
+   ],
+   [
+    "QUERY",
+    "/user"
+   ]
+  ],
+  "graphql_urls": [
+   "/graphql"
+  ],
+  "spec_urls": []
+ }
+}

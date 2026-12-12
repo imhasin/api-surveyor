@@ -1,0 +1,34 @@
+{
+ "category": "decoy-json-nonspec",
+ "graphql": {
+  "/query": "errors-shaped-rest"
+ },
+ "graphql_schema": null,
+ "id": "site-056",
+ "live_paths": [],
+ "server_header": "envoy",
+ "soft404": false,
+ "static": {
+  "/api-docs": {
+   "body": "API docs coming soon",
+   "content_type": "text/plain",
+   "status": 200
+  },
+  "/openapi.json": {
+   "body": "{\"status\": \"ok\", \"paths\": \"see docs\"}",
+   "content_type": "application/json",
+   "status": 200
+  },
+  "/swagger.json": {
+   "body": "<html><title>Swagger UI</title></html>",
+   "content_type": "text/html",
+   "status": 200
+  }
+ },
+ "truth": {
+  "concrete_paths": [],
+  "endpoints": [],
+  "graphql_urls": [],
+  "spec_urls": []
+ }
+}

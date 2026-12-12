@@ -1,0 +1,222 @@
+{
+ "category": "graphql-introspection",
+ "graphql": {
+  "/api/graphql": "introspection"
+ },
+ "graphql_schema": {
+  "data": {
+   "__schema": {
+    "mutationType": {
+     "name": "Mutation"
+    },
+    "queryType": {
+     "name": "Query"
+    },
+    "subscriptionType": null,
+    "types": [
+     {
+      "fields": [
+       {
+        "args": [
+         {
+          "name": "id",
+          "type": {
+           "kind": "NON_NULL",
+           "name": null,
+           "ofType": {
+            "kind": "SCALAR",
+            "name": "ID"
+           }
+          }
+         }
+        ],
+        "description": "me field",
+        "name": "me"
+       },
+       {
+        "args": [
+         {
+          "name": "id",
+          "type": {
+           "kind": "NON_NULL",
+           "name": null,
+           "ofType": {
+            "kind": "SCALAR",
+            "name": "ID"
+           }
+          }
+         }
+        ],
+        "description": "search field",
+        "name": "search"
+       },
+       {
+        "args": [
+         {
+          "name": "id",
+          "type": {
+           "kind": "NON_NULL",
+           "name": null,
+           "ofType": {
+            "kind": "SCALAR",
+            "name": "ID"
+           }
+          }
+         }
+        ],
+        "description": "product field",
+        "name": "product"
+       },
+       {
+        "args": [
+         {
+          "name": "id",
+          "type": {
+           "kind": "NON_NULL",
+           "name": null,
+           "ofType": {
+            "kind": "SCALAR",
+            "name": "ID"
+           }
+          }
+         }
+        ],
+        "description": "orders field",
+        "name": "orders"
+       },
+       {
+        "args": [
+         {
+          "name": "id",
+          "type": {
+           "kind": "NON_NULL",
+           "name": null,
+           "ofType": {
+            "kind": "SCALAR",
+            "name": "ID"
+           }
+          }
+         }
+        ],
+        "description": "users field",
+        "name": "users"
+       }
+      ],
+      "kind": "OBJECT",
+      "name": "Query"
+     },
+     {
+      "fields": [
+       {
+        "args": [
+         {
+          "name": "id",
+          "type": {
+           "kind": "NON_NULL",
+           "name": null,
+           "ofType": {
+            "kind": "SCALAR",
+            "name": "ID"
+           }
+          }
+         }
+        ],
+        "description": "resetPassword field",
+        "name": "resetPassword"
+       },
+       {
+        "args": [
+         {
+          "name": "id",
+          "type": {
+           "kind": "NON_NULL",
+           "name": null,
+           "ofType": {
+            "kind": "SCALAR",
+            "name": "ID"
+           }
+          }
+         }
+        ],
+        "description": "uploadFile field",
+        "name": "uploadFile"
+       },
+       {
+        "args": [
+         {
+          "name": "id",
+          "type": {
+           "kind": "NON_NULL",
+           "name": null,
+           "ofType": {
+            "kind": "SCALAR",
+            "name": "ID"
+           }
+          }
+         }
+        ],
+        "description": "createUser field",
+        "name": "createUser"
+       }
+      ],
+      "kind": "OBJECT",
+      "name": "Mutation"
+     },
+     {
+      "fields": null,
+      "kind": "SCALAR",
+      "name": "ID"
+     }
+    ]
+   }
+  }
+ },
+ "id": "site-035",
+ "live_paths": [],
+ "server_header": "fakeapi/1.0",
+ "soft404": false,
+ "static": {},
+ "truth": {
+  "concrete_paths": [
+   "/api/graphql"
+  ],
+  "endpoints": [
+   [
+    "MUTATION",
+    "/createUser"
+   ],
+   [
+    "MUTATION",
+    "/resetPassword"
+   ],
+   [
+    "MUTATION",
+    "/uploadFile"
+   ],
+   [
+    "QUERY",
+    "/me"
+   ],
+   [
+    "QUERY",
+    "/orders"
+   ],
+   [
+    "QUERY",
+    "/product"
+   ],
+   [
+    "QUERY",
+    "/search"
+   ],
+   [
+    "QUERY",
+    "/users"
+   ]
+  ],
+  "graphql_urls": [
+   "/api/graphql"
+  ],
+  "spec_urls": []
+ }
+}

@@ -1,0 +1,168 @@
+{
+ "category": "openapi3-json-standard",
+ "graphql": {},
+ "graphql_schema": null,
+ "id": "site-008",
+ "live_paths": [
+  "/v1/accounts",
+  "/v1/exports",
+  "/v1/files",
+  "/v1/fulfilment-batches",
+  "/v1/geo-fences",
+  "/v1/kyc-checks"
+ ],
+ "server_header": "fakeapi/1.0",
+ "soft404": false,
+ "static": {
+  "/api/swagger.json": {
+   "body": "{\"components\": {\"securitySchemes\": {\"apiKey\": {\"in\": \"header\", \"name\": \"X-API-Key\", \"type\": \"apiKey\"}, \"bearerAuth\": {\"scheme\": \"bearer\", \"type\": \"http\"}}}, \"info\": {\"title\": \"Synthetic API\", \"version\": \"1.0.0\"}, \"openapi\": \"3.0.3\", \"paths\": {\"/v1/accounts\": {\"get\": {\"operationId\": \"get_accounts_22\", \"parameters\": [{\"in\": \"query\", \"name\": \"limit\", \"required\": false, \"schema\": {\"type\": \"integer\"}}], \"security\": [], \"summary\": \"GET /v1/accounts\"}, \"put\": {\"operationId\": \"put_accounts_23\", \"security\": [{\"bearerAuth\": []}], \"summary\": \"PUT /v1/accounts\"}}, \"/v1/accounts/{id}\": {\"get\": {\"operationId\": \"get_accounts_24\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"schema\": {\"type\": \"string\"}}], \"security\": [], \"summary\": \"GET /v1/accounts/{id}\"}}, \"/v1/accounts/{id}/attachments\": {\"delete\": {\"operationId\": \"delete_accounts_25\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"schema\": {\"type\": \"string\"}}], \"security\": [{\"bearerAuth\": []}], \"summary\": \"DELETE /v1/accounts/{id}/attachments\"}, \"post\": {\"operationId\": \"post_accounts_26\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"schema\": {\"type\": \"string\"}}], \"security\": [], \"summary\": \"POST /v1/accounts/{id}/attachments\"}}, \"/v1/exports\": {\"get\": {\"operationId\": \"get_exports_0\", \"parameters\": [{\"in\": \"query\", \"name\": \"limit\", \"required\": false, \"schema\": {\"type\": \"integer\"}}], \"security\": [], \"summary\": \"GET /v1/exports\"}, \"post\": {\"operationId\": \"post_exports_1\", \"security\": [{\"apiKey\": []}], \"summary\": \"POST /v1/exports\"}, \"put\": {\"operationId\": \"put_exports_2\", \"security\": [{\"bearerAuth\": []}], \"summary\": \"PUT /v1/exports\"}}, \"/v1/exports/{id}\": {\"get\": {\"operationId\": \"get_exports_3\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"schema\": {\"type\": \"string\"}}], \"security\": [], \"summary\": \"GET /v1/exports/{id}\"}}, \"/v1/files\": {\"get\": {\"operationId\": \"get_files_17\", \"parameters\": [{\"in\": \"query\", \"name\": \"limit\", \"required\": false, \"schema\": {\"type\": \"integer\"}}], \"security\": [{\"apiKey\": []}], \"summary\": \"GET /v1/files\"}, \"patch\": {\"operationId\": \"patch_files_18\", \"security\": [], \"summary\": \"PATCH /v1/files\"}}, \"/v1/files/{id}\": {\"post\": {\"operationId\": \"post_files_19\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"schema\": {\"type\": \"string\"}}], \"security\": [{\"apiKey\": []}], \"summary\": \"POST /v1/files/{id}\"}}, \"/v1/files/{id}/history\": {\"get\": {\"operationId\": \"get_files_20\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"schema\": {\"type\": \"string\"}}], \"security\": [{\"bearerAuth\": []}], \"summary\": \"GET /v1/files/{id}/history\"}, \"patch\": {\"operationId\": \"patch_files_21\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"schema\": {\"type\": \"string\"}}], \"security\": [{\"apiKey\": []}], \"summary\": \"PATCH /v1/files/{id}/history\"}}, \"/v1/fulfilment-batches\": {\"get\": {\"operationId\": \"get_fulfilment-batches_9\", \"parameters\": [{\"in\": \"query\", \"name\": \"limit\", \"required\": false, \"schema\": {\"type\": \"integer\"}}], \"security\": [], \"summary\": \"GET /v1/fulfilment-batches\"}, \"patch\": {\"operationId\": \"patch_fulfilment-batches_10\", \"security\": [{\"apiKey\": []}], \"summary\": \"PATCH /v1/fulfilment-batches\"}, \"post\": {\"operationId\": \"post_fulfilment-batches_11\", \"security\": [{\"bearerAuth\": []}], \"summary\": \"POST /v1/fulfilment-batches\"}}, \"/v1/fulfilment-batches/{id}\": {\"get\": {\"operationId\": \"get_fulfilment-batches_12\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"schema\": {\"type\": \"string\"}}], \"security\": [{\"bearerAuth\": []}], \"summary\": \"GET /v1/fulfilment-batches/{id}\"}, \"patch\": {\"operationId\": \"patch_fulfilment-batches_13\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"schema\": {\"type\": \"string\"}}], \"security\": [], \"summary\": \"PATCH /v1/fulfilment-batches/{id}\"}, \"put\": {\"operationId\": \"put_fulfilment-batches_14\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"schema\": {\"type\": \"string\"}}], \"security\": [{\"bearerAuth\": []}], \"summary\": \"PUT /v1/fulfilment-batches/{id}\"}}, \"/v1/fulfilment-batches/{id}/events\": {\"delete\": {\"operationId\": \"delete_fulfilment-batches_15\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"schema\": {\"type\": \"string\"}}], \"security\": [{\"apiKey\": []}], \"summary\": \"DELETE /v1/fulfilment-batches/{id}/events\"}, \"patch\": {\"operationId\": \"patch_fulfilment-batches_16\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"schema\": {\"type\": \"string\"}}], \"security\": [{\"apiKey\": []}], \"summary\": \"PATCH /v1/fulfilment-batches/{id}/events\"}}, \"/v1/geo-fences\": {\"delete\": {\"operationId\": \"delete_geo-fences_27\", \"security\": [{\"bearerAuth\": []}], \"summary\": \"DELETE /v1/geo-fences\"}, \"get\": {\"operationId\": \"get_geo-fences_28\", \"parameters\": [{\"in\": \"query\", \"name\": \"limit\", \"required\": false, \"schema\": {\"type\": \"integer\"}}], \"security\": [{\"bearerAuth\": []}], \"summary\": \"GET /v1/geo-fences\"}, \"put\": {\"operationId\": \"put_geo-fences_29\", \"security\": [], \"summary\": \"PUT /v1/geo-fences\"}}, \"/v1/geo-fences/{id}\": {\"get\": {\"operationId\": \"get_geo-fences_30\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"schema\": {\"type\": \"string\"}}], \"security\": [{\"bearerAuth\": []}], \"summary\": \"GET /v1/geo-fences/{id}\"}, \"put\": {\"operationId\": \"put_geo-fences_31\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"schema\": {\"type\": \"string\"}}], \"security\": [{\"apiKey\": []}], \"summary\": \"PUT /v1/geo-fences/{id}\"}}, \"/v1/kyc-checks\": {\"delete\": {\"operationId\": \"delete_kyc-checks_4\", \"security\": [{\"apiKey\": []}], \"summary\": \"DELETE /v1/kyc-checks\"}, \"get\": {\"operationId\": \"get_kyc-checks_5\", \"parameters\": [{\"in\": \"query\", \"name\": \"limit\", \"required\": false, \"schema\": {\"type\": \"integer\"}}], \"security\": [], \"summary\": \"GET /v1/kyc-checks\"}}, \"/v1/kyc-checks/{id}\": {\"get\": {\"operationId\": \"get_kyc-checks_6\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"schema\": {\"type\": \"string\"}}], \"security\": [{\"apiKey\": []}], \"summary\": \"GET /v1/kyc-checks/{id}\"}, \"patch\": {\"operationId\": \"patch_kyc-checks_7\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"schema\": {\"type\": \"string\"}}], \"security\": [{\"apiKey\": []}], \"summary\": \"PATCH /v1/kyc-checks/{id}\"}, \"put\": {\"operationId\": \"put_kyc-checks_8\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"schema\": {\"type\": \"string\"}}], \"security\": [{\"apiKey\": []}], \"summary\": \"PUT /v1/kyc-checks/{id}\"}}}}",
+   "content_type": "application/json",
+   "status": 200
+  }
+ },
+ "truth": {
+  "concrete_paths": [
+   "/api/swagger.json",
+   "/v1/accounts",
+   "/v1/exports",
+   "/v1/files",
+   "/v1/fulfilment-batches",
+   "/v1/geo-fences",
+   "/v1/kyc-checks"
+  ],
+  "endpoints": [
+   [
+    "DELETE",
+    "/v1/accounts/{id}/attachments"
+   ],
+   [
+    "DELETE",
+    "/v1/fulfilment-batches/{id}/events"
+   ],
+   [
+    "DELETE",
+    "/v1/geo-fences"
+   ],
+   [
+    "DELETE",
+    "/v1/kyc-checks"
+   ],
+   [
+    "GET",
+    "/v1/accounts"
+   ],
+   [
+    "GET",
+    "/v1/accounts/{id}"
+   ],
+   [
+    "GET",
+    "/v1/exports"
+   ],
+   [
+    "GET",
+    "/v1/exports/{id}"
+   ],
+   [
+    "GET",
+    "/v1/files"
+   ],
+   [
+    "GET",
+    "/v1/files/{id}/history"
+   ],
+   [
+    "GET",
+    "/v1/fulfilment-batches"
+   ],
+   [
+    "GET",
+    "/v1/fulfilment-batches/{id}"
+   ],
+   [
+    "GET",
+    "/v1/geo-fences"
+   ],
+   [
+    "GET",
+    "/v1/geo-fences/{id}"
+   ],
+   [
+    "GET",
+    "/v1/kyc-checks"
+   ],
+   [
+    "GET",
+    "/v1/kyc-checks/{id}"
+   ],
+   [
+    "PATCH",
+    "/v1/files"
+   ],
+   [
+    "PATCH",
+    "/v1/files/{id}/history"
+   ],
+   [
+    "PATCH",
+    "/v1/fulfilment-batches"
+   ],
+   [
+    "PATCH",
+    "/v1/fulfilment-batches/{id}"
+   ],
+   [
+    "PATCH",
+    "/v1/fulfilment-batches/{id}/events"
+   ],
+   [
+    "PATCH",
+    "/v1/kyc-checks/{id}"
+   ],
+   [
+    "POST",
+    "/v1/accounts/{id}/attachments"
+   ],
+   [
+    "POST",
+    "/v1/exports"
+   ],
+   [
+    "POST",
+    "/v1/files/{id}"
+   ],
+   [
+    "POST",
+    "/v1/fulfilment-batches"
+   ],
+   [
+    "PUT",
+    "/v1/accounts"
+   ],
+   [
+    "PUT",
+    "/v1/exports"
+   ],
+   [
+    "PUT",
+    "/v1/fulfilment-batches/{id}"
+   ],
+   [
+    "PUT",
+    "/v1/geo-fences"
+   ],
+   [
+    "PUT",
+    "/v1/geo-fences/{id}"
+   ],
+   [
+    "PUT",
+    "/v1/kyc-checks/{id}"
+   ]
+  ],
+  "graphql_urls": [],
+  "spec_urls": [
+   "/api/swagger.json"
+  ]
+ }
+}

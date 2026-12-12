@@ -1,0 +1,201 @@
+{
+ "category": "graphql-no-introspection",
+ "graphql": {
+  "/api/graphql": "no-introspection"
+ },
+ "graphql_schema": {
+  "data": {
+   "__schema": {
+    "mutationType": {
+     "name": "Mutation"
+    },
+    "queryType": {
+     "name": "Query"
+    },
+    "subscriptionType": null,
+    "types": [
+     {
+      "fields": [
+       {
+        "args": [
+         {
+          "name": "id",
+          "type": {
+           "kind": "NON_NULL",
+           "name": null,
+           "ofType": {
+            "kind": "SCALAR",
+            "name": "ID"
+           }
+          }
+         }
+        ],
+        "description": "user field",
+        "name": "user"
+       },
+       {
+        "args": [
+         {
+          "name": "id",
+          "type": {
+           "kind": "NON_NULL",
+           "name": null,
+           "ofType": {
+            "kind": "SCALAR",
+            "name": "ID"
+           }
+          }
+         }
+        ],
+        "description": "node field",
+        "name": "node"
+       },
+       {
+        "args": [
+         {
+          "name": "id",
+          "type": {
+           "kind": "NON_NULL",
+           "name": null,
+           "ofType": {
+            "kind": "SCALAR",
+            "name": "ID"
+           }
+          }
+         }
+        ],
+        "description": "search field",
+        "name": "search"
+       }
+      ],
+      "kind": "OBJECT",
+      "name": "Query"
+     },
+     {
+      "fields": [
+       {
+        "args": [
+         {
+          "name": "id",
+          "type": {
+           "kind": "NON_NULL",
+           "name": null,
+           "ofType": {
+            "kind": "SCALAR",
+            "name": "ID"
+           }
+          }
+         }
+        ],
+        "description": "deleteUser field",
+        "name": "deleteUser"
+       },
+       {
+        "args": [
+         {
+          "name": "id",
+          "type": {
+           "kind": "NON_NULL",
+           "name": null,
+           "ofType": {
+            "kind": "SCALAR",
+            "name": "ID"
+           }
+          }
+         }
+        ],
+        "description": "resetPassword field",
+        "name": "resetPassword"
+       },
+       {
+        "args": [
+         {
+          "name": "id",
+          "type": {
+           "kind": "NON_NULL",
+           "name": null,
+           "ofType": {
+            "kind": "SCALAR",
+            "name": "ID"
+           }
+          }
+         }
+        ],
+        "description": "login field",
+        "name": "login"
+       },
+       {
+        "args": [
+         {
+          "name": "id",
+          "type": {
+           "kind": "NON_NULL",
+           "name": null,
+           "ofType": {
+            "kind": "SCALAR",
+            "name": "ID"
+           }
+          }
+         }
+        ],
+        "description": "createUser field",
+        "name": "createUser"
+       }
+      ],
+      "kind": "OBJECT",
+      "name": "Mutation"
+     },
+     {
+      "fields": null,
+      "kind": "SCALAR",
+      "name": "ID"
+     }
+    ]
+   }
+  }
+ },
+ "id": "site-041",
+ "live_paths": [],
+ "server_header": "Kestrel",
+ "soft404": false,
+ "static": {},
+ "truth": {
+  "concrete_paths": [
+   "/api/graphql"
+  ],
+  "endpoints": [
+   [
+    "MUTATION",
+    "/createUser"
+   ],
+   [
+    "MUTATION",
+    "/deleteUser"
+   ],
+   [
+    "MUTATION",
+    "/login"
+   ],
+   [
+    "MUTATION",
+    "/resetPassword"
+   ],
+   [
+    "QUERY",
+    "/node"
+   ],
+   [
+    "QUERY",
+    "/search"
+   ],
+   [
+    "QUERY",
+    "/user"
+   ]
+  ],
+  "graphql_urls": [
+   "/api/graphql"
+  ],
+  "spec_urls": []
+ }
+}

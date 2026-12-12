@@ -1,0 +1,94 @@
+{
+ "category": "openapi3-yaml-standard",
+ "graphql": {},
+ "graphql_schema": null,
+ "id": "site-015",
+ "live_paths": [
+  "/v2/files",
+  "/v2/kyc-checks",
+  "/v2/tariff-tables"
+ ],
+ "server_header": "nginx/1.25.3",
+ "soft404": false,
+ "static": {
+  "/swagger.yaml": {
+   "body": "components:\n  securitySchemes:\n    apiKey:\n      in: header\n      name: X-API-Key\n      type: apiKey\n    bearerAuth:\n      scheme: bearer\n      type: http\ninfo:\n  title: Synthetic API\n  version: 1.0.0\nopenapi: 3.0.3\npaths:\n  /v2/files:\n    delete:\n      operationId: delete_files_3\n      security:\n      - apiKey: []\n      summary: DELETE /v2/files\n    get:\n      operationId: get_files_4\n      parameters:\n      - in: query\n        name: limit\n        required: false\n        schema:\n          type: integer\n      security: []\n      summary: GET /v2/files\n    post:\n      operationId: post_files_5\n      security:\n      - apiKey: []\n      summary: POST /v2/files\n  /v2/files/{id}:\n    delete:\n      operationId: delete_files_6\n      parameters:\n      - in: path\n        name: id\n        required: true\n        schema:\n          type: string\n      security: []\n      summary: DELETE /v2/files/{id}\n    get:\n      operationId: get_files_7\n      parameters:\n      - in: path\n        name: id\n        required: true\n        schema:\n          type: string\n      security:\n      - bearerAuth: []\n      summary: GET /v2/files/{id}\n    patch:\n      operationId: patch_files_8\n      parameters:\n      - in: path\n        name: id\n        required: true\n        schema:\n          type: string\n      security:\n      - apiKey: []\n      summary: PATCH /v2/files/{id}\n  /v2/files/{id}/history:\n    get:\n      operationId: get_files_9\n      parameters:\n      - in: path\n        name: id\n        required: true\n        schema:\n          type: string\n      security:\n      - bearerAuth: []\n      summary: GET /v2/files/{id}/history\n  /v2/kyc-checks:\n    get:\n      operationId: get_kyc-checks_10\n      parameters:\n      - in: query\n        name: limit\n        required: false\n        schema:\n          type: integer\n      security:\n      - apiKey: []\n      summary: GET /v2/kyc-checks\n    post:\n      operationId: post_kyc-checks_11\n      security:\n      - apiKey: []\n      summary: POST /v2/kyc-checks\n    put:\n      operationId: put_kyc-checks_12\n      security:\n      - bearerAuth: []\n      summary: PUT /v2/kyc-checks\n  /v2/kyc-checks/{id}:\n    delete:\n      operationId: delete_kyc-checks_13\n      parameters:\n      - in: path\n        name: id\n        required: true\n        schema:\n          type: string\n      security: []\n      summary: DELETE /v2/kyc-checks/{id}\n    put:\n      operationId: put_kyc-checks_14\n      parameters:\n      - in: path\n        name: id\n        required: true\n        schema:\n          type: string\n      security: []\n      summary: PUT /v2/kyc-checks/{id}\n  /v2/tariff-tables:\n    get:\n      operationId: get_tariff-tables_0\n      parameters:\n      - in: query\n        name: limit\n        required: false\n        schema:\n          type: integer\n      security:\n      - apiKey: []\n      summary: GET /v2/tariff-tables\n    patch:\n      operationId: patch_tariff-tables_1\n      security:\n      - apiKey: []\n      summary: PATCH /v2/tariff-tables\n  /v2/tariff-tables/{id}:\n    put:\n      operationId: put_tariff-tables_2\n      parameters:\n      - in: path\n        name: id\n        required: true\n        schema:\n          type: string\n      security:\n      - bearerAuth: []\n      summary: PUT /v2/tariff-tables/{id}\n",
+   "content_type": "application/yaml",
+   "status": 200
+  }
+ },
+ "truth": {
+  "concrete_paths": [
+   "/swagger.yaml",
+   "/v2/files",
+   "/v2/kyc-checks",
+   "/v2/tariff-tables"
+  ],
+  "endpoints": [
+   [
+    "DELETE",
+    "/v2/files"
+   ],
+   [
+    "DELETE",
+    "/v2/files/{id}"
+   ],
+   [
+    "DELETE",
+    "/v2/kyc-checks/{id}"
+   ],
+   [
+    "GET",
+    "/v2/files"
+   ],
+   [
+    "GET",
+    "/v2/files/{id}"
+   ],
+   [
+    "GET",
+    "/v2/files/{id}/history"
+   ],
+   [
+    "GET",
+    "/v2/kyc-checks"
+   ],
+   [
+    "GET",
+    "/v2/tariff-tables"
+   ],
+   [
+    "PATCH",
+    "/v2/files/{id}"
+   ],
+   [
+    "PATCH",
+    "/v2/tariff-tables"
+   ],
+   [
+    "POST",
+    "/v2/files"
+   ],
+   [
+    "POST",
+    "/v2/kyc-checks"
+   ],
+   [
+    "PUT",
+    "/v2/kyc-checks"
+   ],
+   [
+    "PUT",
+    "/v2/kyc-checks/{id}"
+   ],
+   [
+    "PUT",
+    "/v2/tariff-tables/{id}"
+   ]
+  ],
+  "graphql_urls": [],
+  "spec_urls": [
+   "/swagger.yaml"
+  ]
+ }
+}

@@ -1,0 +1,134 @@
+{
+ "category": "openapi3-json-standard",
+ "graphql": {},
+ "graphql_schema": null,
+ "id": "site-009",
+ "live_paths": [
+  "/v2/accounts",
+  "/v2/keys",
+  "/v2/sessions",
+  "/v2/tariff-tables",
+  "/v2/tokens"
+ ],
+ "server_header": "fakeapi/1.0",
+ "soft404": false,
+ "static": {
+  "/v3/api-docs": {
+   "body": "{\"components\": {\"securitySchemes\": {\"apiKey\": {\"in\": \"header\", \"name\": \"X-API-Key\", \"type\": \"apiKey\"}, \"bearerAuth\": {\"scheme\": \"bearer\", \"type\": \"http\"}}}, \"info\": {\"title\": \"Synthetic API\", \"version\": \"1.0.0\"}, \"openapi\": \"3.0.3\", \"paths\": {\"/v2/accounts\": {\"delete\": {\"operationId\": \"delete_accounts_4\", \"security\": [], \"summary\": \"DELETE /v2/accounts\"}, \"get\": {\"operationId\": \"get_accounts_5\", \"parameters\": [{\"in\": \"query\", \"name\": \"limit\", \"required\": false, \"schema\": {\"type\": \"integer\"}}], \"security\": [{\"bearerAuth\": []}], \"summary\": \"GET /v2/accounts\"}, \"post\": {\"operationId\": \"post_accounts_6\", \"security\": [], \"summary\": \"POST /v2/accounts\"}}, \"/v2/accounts/{id}\": {\"delete\": {\"operationId\": \"delete_accounts_7\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"schema\": {\"type\": \"string\"}}], \"security\": [{\"bearerAuth\": []}], \"summary\": \"DELETE /v2/accounts/{id}\"}, \"get\": {\"operationId\": \"get_accounts_8\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"schema\": {\"type\": \"string\"}}], \"security\": [{\"apiKey\": []}], \"summary\": \"GET /v2/accounts/{id}\"}, \"put\": {\"operationId\": \"put_accounts_9\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"schema\": {\"type\": \"string\"}}], \"security\": [{\"apiKey\": []}], \"summary\": \"PUT /v2/accounts/{id}\"}}, \"/v2/keys\": {\"get\": {\"operationId\": \"get_keys_10\", \"parameters\": [{\"in\": \"query\", \"name\": \"limit\", \"required\": false, \"schema\": {\"type\": \"integer\"}}], \"security\": [], \"summary\": \"GET /v2/keys\"}, \"patch\": {\"operationId\": \"patch_keys_11\", \"security\": [{\"apiKey\": []}], \"summary\": \"PATCH /v2/keys\"}, \"post\": {\"operationId\": \"post_keys_12\", \"security\": [{\"bearerAuth\": []}], \"summary\": \"POST /v2/keys\"}, \"put\": {\"operationId\": \"put_keys_13\", \"security\": [{\"apiKey\": []}], \"summary\": \"PUT /v2/keys\"}}, \"/v2/keys/{id}\": {\"post\": {\"operationId\": \"post_keys_14\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"schema\": {\"type\": \"string\"}}], \"security\": [{\"bearerAuth\": []}], \"summary\": \"POST /v2/keys/{id}\"}}, \"/v2/sessions\": {\"get\": {\"operationId\": \"get_sessions_0\", \"parameters\": [{\"in\": \"query\", \"name\": \"limit\", \"required\": false, \"schema\": {\"type\": \"integer\"}}], \"security\": [], \"summary\": \"GET /v2/sessions\"}, \"patch\": {\"operationId\": \"patch_sessions_1\", \"security\": [{\"apiKey\": []}], \"summary\": \"PATCH /v2/sessions\"}, \"post\": {\"operationId\": \"post_sessions_2\", \"security\": [], \"summary\": \"POST /v2/sessions\"}}, \"/v2/sessions/{id}\": {\"delete\": {\"operationId\": \"delete_sessions_3\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"schema\": {\"type\": \"string\"}}], \"security\": [], \"summary\": \"DELETE /v2/sessions/{id}\"}}, \"/v2/tariff-tables\": {\"delete\": {\"operationId\": \"delete_tariff-tables_18\", \"security\": [{\"bearerAuth\": []}], \"summary\": \"DELETE /v2/tariff-tables\"}, \"get\": {\"operationId\": \"get_tariff-tables_19\", \"parameters\": [{\"in\": \"query\", \"name\": \"limit\", \"required\": false, \"schema\": {\"type\": \"integer\"}}], \"security\": [{\"bearerAuth\": []}], \"summary\": \"GET /v2/tariff-tables\"}, \"patch\": {\"operationId\": \"patch_tariff-tables_20\", \"security\": [{\"apiKey\": []}], \"summary\": \"PATCH /v2/tariff-tables\"}}, \"/v2/tariff-tables/{id}\": {\"delete\": {\"operationId\": \"delete_tariff-tables_21\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"schema\": {\"type\": \"string\"}}], \"security\": [{\"bearerAuth\": []}], \"summary\": \"DELETE /v2/tariff-tables/{id}\"}, \"get\": {\"operationId\": \"get_tariff-tables_22\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"schema\": {\"type\": \"string\"}}], \"security\": [], \"summary\": \"GET /v2/tariff-tables/{id}\"}, \"post\": {\"operationId\": \"post_tariff-tables_23\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"schema\": {\"type\": \"string\"}}], \"security\": [{\"bearerAuth\": []}], \"summary\": \"POST /v2/tariff-tables/{id}\"}}, \"/v2/tokens\": {\"get\": {\"operationId\": \"get_tokens_15\", \"parameters\": [{\"in\": \"query\", \"name\": \"limit\", \"required\": false, \"schema\": {\"type\": \"integer\"}}], \"security\": [{\"apiKey\": []}], \"summary\": \"GET /v2/tokens\"}}, \"/v2/tokens/{id}\": {\"patch\": {\"operationId\": \"patch_tokens_16\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"schema\": {\"type\": \"string\"}}], \"security\": [], \"summary\": \"PATCH /v2/tokens/{id}\"}, \"post\": {\"operationId\": \"post_tokens_17\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"schema\": {\"type\": \"string\"}}], \"security\": [{\"apiKey\": []}], \"summary\": \"POST /v2/tokens/{id}\"}}}}",
+   "content_type": "application/json",
+   "status": 200
+  }
+ },
+ "truth": {
+  "concrete_paths": [
+   "/v2/accounts",
+   "/v2/keys",
+   "/v2/sessions",
+   "/v2/tariff-tables",
+   "/v2/tokens",
+   "/v3/api-docs"
+  ],
+  "endpoints": [
+   [
+    "DELETE",
+    "/v2/accounts"
+   ],
+   [
+    "DELETE",
+    "/v2/accounts/{id}"
+   ],
+   [
+    "DELETE",
+    "/v2/sessions/{id}"
+   ],
+   [
+    "DELETE",
+    "/v2/tariff-tables"
+   ],
+   [
+    "DELETE",
+    "/v2/tariff-tables/{id}"
+   ],
+   [
+    "GET",
+    "/v2/accounts"
+   ],
+   [
+    "GET",
+    "/v2/accounts/{id}"
+   ],
+   [
+    "GET",
+    "/v2/keys"
+   ],
+   [
+    "GET",
+    "/v2/sessions"
+   ],
+   [
+    "GET",
+    "/v2/tariff-tables"
+   ],
+   [
+    "GET",
+    "/v2/tariff-tables/{id}"
+   ],
+   [
+    "GET",
+    "/v2/tokens"
+   ],
+   [
+    "PATCH",
+    "/v2/keys"
+   ],
+   [
+    "PATCH",
+    "/v2/sessions"
+   ],
+   [
+    "PATCH",
+    "/v2/tariff-tables"
+   ],
+   [
+    "PATCH",
+    "/v2/tokens/{id}"
+   ],
+   [
+    "POST",
+    "/v2/accounts"
+   ],
+   [
+    "POST",
+    "/v2/keys"
+   ],
+   [
+    "POST",
+    "/v2/keys/{id}"
+   ],
+   [
+    "POST",
+    "/v2/sessions"
+   ],
+   [
+    "POST",
+    "/v2/tariff-tables/{id}"
+   ],
+   [
+    "POST",
+    "/v2/tokens/{id}"
+   ],
+   [
+    "PUT",
+    "/v2/accounts/{id}"
+   ],
+   [
+    "PUT",
+    "/v2/keys"
+   ]
+  ],
+  "graphql_urls": [],
+  "spec_urls": [
+   "/v3/api-docs"
+  ]
+ }
+}

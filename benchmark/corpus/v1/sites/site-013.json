@@ -1,0 +1,180 @@
+{
+ "category": "openapi3-yaml-standard",
+ "graphql": {},
+ "graphql_schema": null,
+ "id": "site-013",
+ "live_paths": [
+  "/v1/audit",
+  "/v1/invoices",
+  "/v1/jobs",
+  "/v1/kyc-checks",
+  "/v1/tariff-tables",
+  "/v1/users"
+ ],
+ "server_header": "gunicorn",
+ "soft404": false,
+ "static": {
+  "/openapi.yaml": {
+   "body": "components:\n  securitySchemes:\n    apiKey:\n      in: header\n      name: X-API-Key\n      type: apiKey\n    bearerAuth:\n      scheme: bearer\n      type: http\ninfo:\n  title: Synthetic API\n  version: 1.0.0\nopenapi: 3.0.3\npaths:\n  /v1/audit:\n    delete:\n      operationId: delete_audit_11\n      security:\n      - bearerAuth: []\n      summary: DELETE /v1/audit\n    get:\n      operationId: get_audit_12\n      parameters:\n      - in: query\n        name: limit\n        required: false\n        schema:\n          type: integer\n      security:\n      - bearerAuth: []\n      summary: GET /v1/audit\n    post:\n      operationId: post_audit_13\n      security: []\n      summary: POST /v1/audit\n  /v1/audit/{id}:\n    delete:\n      operationId: delete_audit_14\n      parameters:\n      - in: path\n        name: id\n        required: true\n        schema:\n          type: string\n      security:\n      - apiKey: []\n      summary: DELETE /v1/audit/{id}\n  /v1/audit/{id}/items:\n    delete:\n      operationId: delete_audit_15\n      parameters:\n      - in: path\n        name: id\n        required: true\n        schema:\n          type: string\n      security: []\n      summary: DELETE /v1/audit/{id}/items\n    post:\n      operationId: post_audit_16\n      parameters:\n      - in: path\n        name: id\n        required: true\n        schema:\n          type: string\n      security:\n      - apiKey: []\n      summary: POST /v1/audit/{id}/items\n    put:\n      operationId: put_audit_17\n      parameters:\n      - in: path\n        name: id\n        required: true\n        schema:\n          type: string\n      security:\n      - apiKey: []\n      summary: PUT /v1/audit/{id}/items\n  /v1/invoices:\n    delete:\n      operationId: delete_invoices_18\n      security:\n      - apiKey: []\n      summary: DELETE /v1/invoices\n    get:\n      operationId: get_invoices_19\n      parameters:\n      - in: query\n        name: limit\n        required: false\n        schema:\n          type: integer\n      security:\n      - apiKey: []\n      summary: GET /v1/invoices\n    patch:\n      operationId: patch_invoices_20\n      security: []\n      summary: PATCH /v1/invoices\n    put:\n      operationId: put_invoices_21\n      security:\n      - apiKey: []\n      summary: PUT /v1/invoices\n  /v1/invoices/{id}:\n    delete:\n      operationId: delete_invoices_22\n      parameters:\n      - in: path\n        name: id\n        required: true\n        schema:\n          type: string\n      security:\n      - bearerAuth: []\n      summary: DELETE /v1/invoices/{id}\n  /v1/invoices/{id}/members:\n    get:\n      operationId: get_invoices_23\n      parameters:\n      - in: path\n        name: id\n        required: true\n        schema:\n          type: string\n      security:\n      - apiKey: []\n      summary: GET /v1/invoices/{id}/members\n    patch:\n      operationId: patch_invoices_24\n      parameters:\n      - in: path\n        name: id\n        required: true\n        schema:\n          type: string\n      security: []\n      summary: PATCH /v1/invoices/{id}/members\n  /v1/jobs:\n    get:\n      operationId: get_jobs_6\n      parameters:\n      - in: query\n        name: limit\n        required: false\n        schema:\n          type: integer\n      security: []\n      summary: GET /v1/jobs\n    put:\n      operationId: put_jobs_7\n      security:\n      - bearerAuth: []\n      summary: PUT /v1/jobs\n  /v1/jobs/{id}:\n    delete:\n      operationId: delete_jobs_8\n      parameters:\n      - in: path\n        name: id\n        required: true\n        schema:\n          type: string\n      security:\n      - bearerAuth: []\n      summary: DELETE /v1/jobs/{id}\n    get:\n      operationId: get_jobs_9\n      parameters:\n      - in: path\n        name: id\n        required: true\n        schema:\n          type: string\n      security:\n      - bearerAuth: []\n      summary: GET /v1/jobs/{id}\n    post:\n      operationId: post_jobs_10\n      parameters:\n      - in: path\n        name: id\n        required: true\n        schema:\n          type: string\n      security:\n      - bearerAuth: []\n      summary: POST /v1/jobs/{id}\n  /v1/kyc-checks:\n    get:\n      operationId: get_kyc-checks_25\n      parameters:\n      - in: query\n        name: limit\n        required: false\n        schema:\n          type: integer\n      security:\n      - bearerAuth: []\n      summary: GET /v1/kyc-checks\n    patch:\n      operationId: patch_kyc-checks_26\n      security:\n      - bearerAuth: []\n      summary: PATCH /v1/kyc-checks\n    put:\n      operationId: put_kyc-checks_27\n      security:\n      - bearerAuth: []\n      summary: PUT /v1/kyc-checks\n  /v1/kyc-checks/{id}:\n    patch:\n      operationId: patch_kyc-checks_28\n      parameters:\n      - in: path\n        name: id\n        required: true\n        schema:\n          type: string\n      security: []\n      summary: PATCH /v1/kyc-checks/{id}\n  /v1/tariff-tables:\n    delete:\n      operationId: delete_tariff-tables_29\n      security: []\n      summary: DELETE /v1/tariff-tables\n    get:\n      operationId: get_tariff-tables_30\n      parameters:\n      - in: query\n        name: limit\n        required: false\n        schema:\n          type: integer\n      security: []\n      summary: GET /v1/tariff-tables\n    patch:\n      operationId: patch_tariff-tables_31\n      security:\n      - bearerAuth: []\n      summary: PATCH /v1/tariff-tables\n    post:\n      operationId: post_tariff-tables_32\n      security:\n      - bearerAuth: []\n      summary: POST /v1/tariff-tables\n  /v1/tariff-tables/{id}:\n    get:\n      operationId: get_tariff-tables_33\n      parameters:\n      - in: path\n        name: id\n        required: true\n        schema:\n          type: string\n      security:\n      - bearerAuth: []\n      summary: GET /v1/tariff-tables/{id}\n    post:\n      operationId: post_tariff-tables_34\n      parameters:\n      - in: path\n        name: id\n        required: true\n        schema:\n          type: string\n      security:\n      - bearerAuth: []\n      summary: POST /v1/tariff-tables/{id}\n  /v1/users:\n    get:\n      operationId: get_users_0\n      parameters:\n      - in: query\n        name: limit\n        required: false\n        schema:\n          type: integer\n      security: []\n      summary: GET /v1/users\n    patch:\n      operationId: patch_users_1\n      security:\n      - bearerAuth: []\n      summary: PATCH /v1/users\n    put:\n      operationId: put_users_2\n      security:\n      - apiKey: []\n      summary: PUT /v1/users\n  /v1/users/{id}:\n    get:\n      operationId: get_users_3\n      parameters:\n      - in: path\n        name: id\n        required: true\n        schema:\n          type: string\n      security:\n      - apiKey: []\n      summary: GET /v1/users/{id}\n    patch:\n      operationId: patch_users_4\n      parameters:\n      - in: path\n        name: id\n        required: true\n        schema:\n          type: string\n      security: []\n      summary: PATCH /v1/users/{id}\n    put:\n      operationId: put_users_5\n      parameters:\n      - in: path\n        name: id\n        required: true\n        schema:\n          type: string\n      security:\n      - apiKey: []\n      summary: PUT /v1/users/{id}\n",
+   "content_type": "application/yaml",
+   "status": 200
+  }
+ },
+ "truth": {
+  "concrete_paths": [
+   "/openapi.yaml",
+   "/v1/audit",
+   "/v1/invoices",
+   "/v1/jobs",
+   "/v1/kyc-checks",
+   "/v1/tariff-tables",
+   "/v1/users"
+  ],
+  "endpoints": [
+   [
+    "DELETE",
+    "/v1/audit"
+   ],
+   [
+    "DELETE",
+    "/v1/audit/{id}"
+   ],
+   [
+    "DELETE",
+    "/v1/audit/{id}/items"
+   ],
+   [
+    "DELETE",
+    "/v1/invoices"
+   ],
+   [
+    "DELETE",
+    "/v1/invoices/{id}"
+   ],
+   [
+    "DELETE",
+    "/v1/jobs/{id}"
+   ],
+   [
+    "DELETE",
+    "/v1/tariff-tables"
+   ],
+   [
+    "GET",
+    "/v1/audit"
+   ],
+   [
+    "GET",
+    "/v1/invoices"
+   ],
+   [
+    "GET",
+    "/v1/invoices/{id}/members"
+   ],
+   [
+    "GET",
+    "/v1/jobs"
+   ],
+   [
+    "GET",
+    "/v1/jobs/{id}"
+   ],
+   [
+    "GET",
+    "/v1/kyc-checks"
+   ],
+   [
+    "GET",
+    "/v1/tariff-tables"
+   ],
+   [
+    "GET",
+    "/v1/tariff-tables/{id}"
+   ],
+   [
+    "GET",
+    "/v1/users"
+   ],
+   [
+    "GET",
+    "/v1/users/{id}"
+   ],
+   [
+    "PATCH",
+    "/v1/invoices"
+   ],
+   [
+    "PATCH",
+    "/v1/invoices/{id}/members"
+   ],
+   [
+    "PATCH",
+    "/v1/kyc-checks"
+   ],
+   [
+    "PATCH",
+    "/v1/kyc-checks/{id}"
+   ],
+   [
+    "PATCH",
+    "/v1/tariff-tables"
+   ],
+   [
+    "PATCH",
+    "/v1/users"
+   ],
+   [
+    "PATCH",
+    "/v1/users/{id}"
+   ],
+   [
+    "POST",
+    "/v1/audit"
+   ],
+   [
+    "POST",
+    "/v1/audit/{id}/items"
+   ],
+   [
+    "POST",
+    "/v1/jobs/{id}"
+   ],
+   [
+    "POST",
+    "/v1/tariff-tables"
+   ],
+   [
+    "POST",
+    "/v1/tariff-tables/{id}"
+   ],
+   [
+    "PUT",
+    "/v1/audit/{id}/items"
+   ],
+   [
+    "PUT",
+    "/v1/invoices"
+   ],
+   [
+    "PUT",
+    "/v1/jobs"
+   ],
+   [
+    "PUT",
+    "/v1/kyc-checks"
+   ],
+   [
+    "PUT",
+    "/v1/users"
+   ],
+   [
+    "PUT",
+    "/v1/users/{id}"
+   ]
+  ],
+  "graphql_urls": [],
+  "spec_urls": [
+   "/openapi.yaml"
+  ]
+ }
+}

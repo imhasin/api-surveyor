@@ -1,0 +1,119 @@
+[
+ {
+  "auth": [],
+  "auth_details": [],
+  "content_type": null,
+  "declared_path": "",
+  "interest": 0,
+  "interest_reasons": [],
+  "method": "QUERY",
+  "parameters": [],
+  "path": "/me",
+  "scope": "target",
+  "source": "graphql",
+  "status": null,
+  "summary": "Current user",
+  "tags": [
+   "graphql"
+  ]
+ },
+ {
+  "auth": [],
+  "auth_details": [],
+  "content_type": null,
+  "declared_path": "",
+  "interest": 0,
+  "interest_reasons": [],
+  "method": "SUBSCRIPTION",
+  "parameters": [],
+  "path": "/orderUpdated",
+  "scope": "target",
+  "source": "graphql",
+  "status": null,
+  "summary": "",
+  "tags": [
+   "graphql"
+  ]
+ },
+ {
+  "auth": [],
+  "auth_details": [],
+  "content_type": null,
+  "declared_path": "",
+  "interest": 0,
+  "interest_reasons": [],
+  "method": "MUTATION",
+  "parameters": [
+   {
+    "location": "body",
+    "name": "email",
+    "required": true,
+    "type": "String"
+   }
+  ],
+  "path": "/resetPassword",
+  "scope": "target",
+  "source": "graphql",
+  "status": null,
+  "summary": "Starts a reset",
+  "tags": [
+   "graphql"
+  ]
+ },
+ {
+  "auth": [],
+  "auth_details": [],
+  "content_type": null,
+  "declared_path": "",
+  "interest": 0,
+  "interest_reasons": [],
+  "method": "QUERY",
+  "parameters": [
+   {
+    "location": "body",
+    "name": "term",
+    "required": false,
+    "type": "String"
+   },
+   {
+    "location": "body",
+    "name": "first",
+    "required": false,
+    "type": "Int"
+   }
+  ],
+  "path": "/search",
+  "scope": "target",
+  "source": "graphql",
+  "status": null,
+  "summary": "",
+  "tags": [
+   "graphql"
+  ]
+ },
+ {
+  "auth": [],
+  "auth_details": [],
+  "content_type": null,
+  "declared_path": "",
+  "interest": 0,
+  "interest_reasons": [],
+  "method": "QUERY",
+  "parameters": [
+   {
+    "location": "body",
+    "name": "id",
+    "required": true,
+    "type": "ID"
+   }
+  ],
+  "path": "/user",
+  "scope": "target",
+  "source": "graphql",
+  "status": null,
+  "summary": "User by id",
+  "tags": [
+   "graphql"
+  ]
+ }
+]

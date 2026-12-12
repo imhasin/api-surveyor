@@ -1,0 +1,28 @@
+swagger: "2.0"
+info: {title: "Synthetic legacy API (golden sample)", version: "0.9"}
+basePath: /
+securityDefinitions:
+  basicAuth: {type: basic}
+  token: {type: apiKey, in: header, name: X-Token}
+paths:
+  /legacy/login:
+    post:
+      summary: Login
+      parameters:
+        - {name: username, in: formData, required: true, type: string}
+        - {name: password, in: formData, required: true, type: string}
+  /legacy/users/{uid}:
+    parameters:
+      - {name: uid, in: path, required: true, type: integer}
+    get:
+      summary: User profile
+      security: [{token: []}]
+    put:
+      operationId: updateUser
+      security: [{basicAuth: []}]
+      parameters:
+        - {name: body, in: body, required: true, schema: {type: object}}
+  /legacy/export.csv:
+    get:
+      summary: CSV export
+      tags: [reports]

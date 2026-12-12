@@ -1,0 +1,162 @@
+{
+ "category": "swagger2-standard",
+ "graphql": {},
+ "graphql_schema": null,
+ "id": "site-022",
+ "live_paths": [
+  "/v2/exports",
+  "/v2/geo-fences",
+  "/v2/payments",
+  "/v2/products",
+  "/v2/webhooks"
+ ],
+ "server_header": "fakeapi/1.0",
+ "soft404": false,
+ "static": {
+  "/swagger/v1/swagger.json": {
+   "body": "{\"basePath\": \"/\", \"info\": {\"title\": \"Synthetic API\", \"version\": \"1.0.0\"}, \"paths\": {\"/v2/exports\": {\"delete\": {\"operationId\": \"delete_exports_18\", \"security\": [], \"summary\": \"DELETE /v2/exports\"}, \"get\": {\"operationId\": \"get_exports_19\", \"parameters\": [{\"in\": \"query\", \"name\": \"limit\", \"required\": false, \"type\": \"integer\"}], \"security\": [{\"apiKey\": []}], \"summary\": \"GET /v2/exports\"}, \"post\": {\"operationId\": \"post_exports_20\", \"security\": [], \"summary\": \"POST /v2/exports\"}, \"put\": {\"operationId\": \"put_exports_21\", \"security\": [{\"bearerAuth\": []}], \"summary\": \"PUT /v2/exports\"}}, \"/v2/exports/{id}\": {\"get\": {\"operationId\": \"get_exports_22\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"type\": \"string\"}], \"security\": [{\"apiKey\": []}], \"summary\": \"GET /v2/exports/{id}\"}}, \"/v2/geo-fences\": {\"delete\": {\"operationId\": \"delete_geo-fences_23\", \"security\": [], \"summary\": \"DELETE /v2/geo-fences\"}, \"get\": {\"operationId\": \"get_geo-fences_24\", \"parameters\": [{\"in\": \"query\", \"name\": \"limit\", \"required\": false, \"type\": \"integer\"}], \"security\": [{\"bearerAuth\": []}], \"summary\": \"GET /v2/geo-fences\"}, \"post\": {\"operationId\": \"post_geo-fences_25\", \"security\": [], \"summary\": \"POST /v2/geo-fences\"}}, \"/v2/geo-fences/{id}\": {\"post\": {\"operationId\": \"post_geo-fences_26\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"type\": \"string\"}], \"security\": [], \"summary\": \"POST /v2/geo-fences/{id}\"}, \"put\": {\"operationId\": \"put_geo-fences_27\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"type\": \"string\"}], \"security\": [{\"apiKey\": []}], \"summary\": \"PUT /v2/geo-fences/{id}\"}}, \"/v2/geo-fences/{id}/history\": {\"delete\": {\"operationId\": \"delete_geo-fences_28\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"type\": \"string\"}], \"security\": [], \"summary\": \"DELETE /v2/geo-fences/{id}/history\"}, \"get\": {\"operationId\": \"get_geo-fences_29\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"type\": \"string\"}], \"security\": [{\"apiKey\": []}], \"summary\": \"GET /v2/geo-fences/{id}/history\"}, \"patch\": {\"operationId\": \"patch_geo-fences_30\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"type\": \"string\"}], \"security\": [{\"apiKey\": []}], \"summary\": \"PATCH /v2/geo-fences/{id}/history\"}}, \"/v2/payments\": {\"delete\": {\"operationId\": \"delete_payments_12\", \"security\": [{\"apiKey\": []}], \"summary\": \"DELETE /v2/payments\"}, \"get\": {\"operationId\": \"get_payments_13\", \"parameters\": [{\"in\": \"query\", \"name\": \"limit\", \"required\": false, \"type\": \"integer\"}], \"security\": [{\"bearerAuth\": []}], \"summary\": \"GET /v2/payments\"}, \"patch\": {\"operationId\": \"patch_payments_14\", \"security\": [{\"bearerAuth\": []}], \"summary\": \"PATCH /v2/payments\"}, \"put\": {\"operationId\": \"put_payments_15\", \"security\": [{\"apiKey\": []}], \"summary\": \"PUT /v2/payments\"}}, \"/v2/payments/{id}\": {\"get\": {\"operationId\": \"get_payments_16\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"type\": \"string\"}], \"security\": [{\"bearerAuth\": []}], \"summary\": \"GET /v2/payments/{id}\"}, \"post\": {\"operationId\": \"post_payments_17\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"type\": \"string\"}], \"security\": [{\"bearerAuth\": []}], \"summary\": \"POST /v2/payments/{id}\"}}, \"/v2/products\": {\"delete\": {\"operationId\": \"delete_products_8\", \"security\": [{\"apiKey\": []}], \"summary\": \"DELETE /v2/products\"}, \"get\": {\"operationId\": \"get_products_9\", \"parameters\": [{\"in\": \"query\", \"name\": \"limit\", \"required\": false, \"type\": \"integer\"}], \"security\": [{\"apiKey\": []}], \"summary\": \"GET /v2/products\"}}, \"/v2/products/{id}\": {\"patch\": {\"operationId\": \"patch_products_10\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"type\": \"string\"}], \"security\": [], \"summary\": \"PATCH /v2/products/{id}\"}, \"put\": {\"operationId\": \"put_products_11\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"type\": \"string\"}], \"security\": [], \"summary\": \"PUT /v2/products/{id}\"}}, \"/v2/webhooks\": {\"get\": {\"operationId\": \"get_webhooks_0\", \"parameters\": [{\"in\": \"query\", \"name\": \"limit\", \"required\": false, \"type\": \"integer\"}], \"security\": [], \"summary\": \"GET /v2/webhooks\"}, \"patch\": {\"operationId\": \"patch_webhooks_1\", \"security\": [], \"summary\": \"PATCH /v2/webhooks\"}, \"post\": {\"operationId\": \"post_webhooks_2\", \"security\": [{\"bearerAuth\": []}], \"summary\": \"POST /v2/webhooks\"}, \"put\": {\"operationId\": \"put_webhooks_3\", \"security\": [{\"bearerAuth\": []}], \"summary\": \"PUT /v2/webhooks\"}}, \"/v2/webhooks/{id}\": {\"delete\": {\"operationId\": \"delete_webhooks_4\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"type\": \"string\"}], \"security\": [{\"bearerAuth\": []}], \"summary\": \"DELETE /v2/webhooks/{id}\"}, \"get\": {\"operationId\": \"get_webhooks_5\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"type\": \"string\"}], \"security\": [], \"summary\": \"GET /v2/webhooks/{id}\"}, \"put\": {\"operationId\": \"put_webhooks_6\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"type\": \"string\"}], \"security\": [{\"bearerAuth\": []}], \"summary\": \"PUT /v2/webhooks/{id}\"}}, \"/v2/webhooks/{id}/items\": {\"get\": {\"operationId\": \"get_webhooks_7\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"type\": \"string\"}], \"security\": [{\"bearerAuth\": []}], \"summary\": \"GET /v2/webhooks/{id}/items\"}}}, \"securityDefinitions\": {\"apiKey\": {\"in\": \"header\", \"name\": \"X-API-Key\", \"type\": \"apiKey\"}, \"bearerAuth\": {\"in\": \"header\", \"name\": \"Authorization\", \"type\": \"apiKey\"}}, \"swagger\": \"2.0\"}",
+   "content_type": "application/json",
+   "status": 200
+  }
+ },
+ "truth": {
+  "concrete_paths": [
+   "/swagger/v1/swagger.json",
+   "/v2/exports",
+   "/v2/geo-fences",
+   "/v2/payments",
+   "/v2/products",
+   "/v2/webhooks"
+  ],
+  "endpoints": [
+   [
+    "DELETE",
+    "/v2/exports"
+   ],
+   [
+    "DELETE",
+    "/v2/geo-fences"
+   ],
+   [
+    "DELETE",
+    "/v2/geo-fences/{id}/history"
+   ],
+   [
+    "DELETE",
+    "/v2/payments"
+   ],
+   [
+    "DELETE",
+    "/v2/products"
+   ],
+   [
+    "DELETE",
+    "/v2/webhooks/{id}"
+   ],
+   [
+    "GET",
+    "/v2/exports"
+   ],
+   [
+    "GET",
+    "/v2/exports/{id}"
+   ],
+   [
+    "GET",
+    "/v2/geo-fences"
+   ],
+   [
+    "GET",
+    "/v2/geo-fences/{id}/history"
+   ],
+   [
+    "GET",
+    "/v2/payments"
+   ],
+   [
+    "GET",
+    "/v2/payments/{id}"
+   ],
+   [
+    "GET",
+    "/v2/products"
+   ],
+   [
+    "GET",
+    "/v2/webhooks"
+   ],
+   [
+    "GET",
+    "/v2/webhooks/{id}"
+   ],
+   [
+    "GET",
+    "/v2/webhooks/{id}/items"
+   ],
+   [
+    "PATCH",
+    "/v2/geo-fences/{id}/history"
+   ],
+   [
+    "PATCH",
+    "/v2/payments"
+   ],
+   [
+    "PATCH",
+    "/v2/products/{id}"
+   ],
+   [
+    "PATCH",
+    "/v2/webhooks"
+   ],
+   [
+    "POST",
+    "/v2/exports"
+   ],
+   [
+    "POST",
+    "/v2/geo-fences"
+   ],
+   [
+    "POST",
+    "/v2/geo-fences/{id}"
+   ],
+   [
+    "POST",
+    "/v2/payments/{id}"
+   ],
+   [
+    "POST",
+    "/v2/webhooks"
+   ],
+   [
+    "PUT",
+    "/v2/exports"
+   ],
+   [
+    "PUT",
+    "/v2/geo-fences/{id}"
+   ],
+   [
+    "PUT",
+    "/v2/payments"
+   ],
+   [
+    "PUT",
+    "/v2/products/{id}"
+   ],
+   [
+    "PUT",
+    "/v2/webhooks"
+   ],
+   [
+    "PUT",
+    "/v2/webhooks/{id}"
+   ]
+  ],
+  "graphql_urls": [],
+  "spec_urls": [
+   "/swagger/v1/swagger.json"
+  ]
+ }
+}

@@ -1,0 +1,164 @@
+{
+ "category": "openapi3-yaml-standard",
+ "graphql": {},
+ "graphql_schema": null,
+ "id": "site-017",
+ "live_paths": [
+  "/api/accounts",
+  "/api/customers",
+  "/api/payments",
+  "/api/reports",
+  "/api/teams",
+  "/api/tokens"
+ ],
+ "server_header": "fakeapi/1.0",
+ "soft404": false,
+ "static": {
+  "/swagger.yaml": {
+   "body": "components:\n  securitySchemes:\n    apiKey:\n      in: header\n      name: X-API-Key\n      type: apiKey\n    bearerAuth:\n      scheme: bearer\n      type: http\ninfo:\n  title: Synthetic API\n  version: 1.0.0\nopenapi: 3.0.3\npaths:\n  /api/accounts:\n    delete:\n      operationId: delete_accounts_8\n      security:\n      - bearerAuth: []\n      summary: DELETE /api/accounts\n    get:\n      operationId: get_accounts_9\n      parameters:\n      - in: query\n        name: limit\n        required: false\n        schema:\n          type: integer\n      security:\n      - apiKey: []\n      summary: GET /api/accounts\n    post:\n      operationId: post_accounts_10\n      security:\n      - bearerAuth: []\n      summary: POST /api/accounts\n    put:\n      operationId: put_accounts_11\n      security: []\n      summary: PUT /api/accounts\n  /api/accounts/{id}:\n    patch:\n      operationId: patch_accounts_12\n      parameters:\n      - in: path\n        name: id\n        required: true\n        schema:\n          type: string\n      security:\n      - apiKey: []\n      summary: PATCH /api/accounts/{id}\n  /api/accounts/{id}/history:\n    delete:\n      operationId: delete_accounts_13\n      parameters:\n      - in: path\n        name: id\n        required: true\n        schema:\n          type: string\n      security: []\n      summary: DELETE /api/accounts/{id}/history\n    patch:\n      operationId: patch_accounts_14\n      parameters:\n      - in: path\n        name: id\n        required: true\n        schema:\n          type: string\n      security:\n      - apiKey: []\n      summary: PATCH /api/accounts/{id}/history\n  /api/customers:\n    delete:\n      operationId: delete_customers_20\n      security: []\n      summary: DELETE /api/customers\n    get:\n      operationId: get_customers_21\n      parameters:\n      - in: query\n        name: limit\n        required: false\n        schema:\n          type: integer\n      security:\n      - apiKey: []\n      summary: GET /api/customers\n    patch:\n      operationId: patch_customers_22\n      security:\n      - bearerAuth: []\n      summary: PATCH /api/customers\n  /api/customers/{id}:\n    post:\n      operationId: post_customers_23\n      parameters:\n      - in: path\n        name: id\n        required: true\n        schema:\n          type: string\n      security:\n      - apiKey: []\n      summary: POST /api/customers/{id}\n  /api/payments:\n    delete:\n      operationId: delete_payments_3\n      security:\n      - bearerAuth: []\n      summary: DELETE /api/payments\n    get:\n      operationId: get_payments_4\n      parameters:\n      - in: query\n        name: limit\n        required: false\n        schema:\n          type: integer\n      security: []\n      summary: GET /api/payments\n    patch:\n      operationId: patch_payments_5\n      security: []\n      summary: PATCH /api/payments\n  /api/payments/{id}:\n    get:\n      operationId: get_payments_6\n      parameters:\n      - in: path\n        name: id\n        required: true\n        schema:\n          type: string\n      security:\n      - apiKey: []\n      summary: GET /api/payments/{id}\n    put:\n      operationId: put_payments_7\n      parameters:\n      - in: path\n        name: id\n        required: true\n        schema:\n          type: string\n      security: []\n      summary: PUT /api/payments/{id}\n  /api/reports:\n    get:\n      operationId: get_reports_24\n      parameters:\n      - in: query\n        name: limit\n        required: false\n        schema:\n          type: integer\n      security: []\n      summary: GET /api/reports\n    patch:\n      operationId: patch_reports_25\n      security:\n      - apiKey: []\n      summary: PATCH /api/reports\n    post:\n      operationId: post_reports_26\n      security:\n      - bearerAuth: []\n      summary: POST /api/reports\n  /api/reports/{id}:\n    delete:\n      operationId: delete_reports_27\n      parameters:\n      - in: path\n        name: id\n        required: true\n        schema:\n          type: string\n      security: []\n      summary: DELETE /api/reports/{id}\n    post:\n      operationId: post_reports_28\n      parameters:\n      - in: path\n        name: id\n        required: true\n        schema:\n          type: string\n      security:\n      - apiKey: []\n      summary: POST /api/reports/{id}\n    put:\n      operationId: put_reports_29\n      parameters:\n      - in: path\n        name: id\n        required: true\n        schema:\n          type: string\n      security:\n      - bearerAuth: []\n      summary: PUT /api/reports/{id}\n  /api/reports/{id}/events:\n    patch:\n      operationId: patch_reports_30\n      parameters:\n      - in: path\n        name: id\n        required: true\n        schema:\n          type: string\n      security: []\n      summary: PATCH /api/reports/{id}/events\n  /api/teams:\n    get:\n      operationId: get_teams_15\n      parameters:\n      - in: query\n        name: limit\n        required: false\n        schema:\n          type: integer\n      security:\n      - bearerAuth: []\n      summary: GET /api/teams\n    put:\n      operationId: put_teams_16\n      security:\n      - apiKey: []\n      summary: PUT /api/teams\n  /api/teams/{id}:\n    delete:\n      operationId: delete_teams_17\n      parameters:\n      - in: path\n        name: id\n        required: true\n        schema:\n          type: string\n      security:\n      - apiKey: []\n      summary: DELETE /api/teams/{id}\n    get:\n      operationId: get_teams_18\n      parameters:\n      - in: path\n        name: id\n        required: true\n        schema:\n          type: string\n      security: []\n      summary: GET /api/teams/{id}\n  /api/teams/{id}/items:\n    delete:\n      operationId: delete_teams_19\n      parameters:\n      - in: path\n        name: id\n        required: true\n        schema:\n          type: string\n      security: []\n      summary: DELETE /api/teams/{id}/items\n  /api/tokens:\n    get:\n      operationId: get_tokens_0\n      parameters:\n      - in: query\n        name: limit\n        required: false\n        schema:\n          type: integer\n      security:\n      - bearerAuth: []\n      summary: GET /api/tokens\n  /api/tokens/{id}:\n    delete:\n      operationId: delete_tokens_1\n      parameters:\n      - in: path\n        name: id\n        required: true\n        schema:\n          type: string\n      security:\n      - bearerAuth: []\n      summary: DELETE /api/tokens/{id}\n    post:\n      operationId: post_tokens_2\n      parameters:\n      - in: path\n        name: id\n        required: true\n        schema:\n          type: string\n      security:\n      - apiKey: []\n      summary: POST /api/tokens/{id}\n",
+   "content_type": "application/yaml",
+   "status": 200
+  }
+ },
+ "truth": {
+  "concrete_paths": [
+   "/api/accounts",
+   "/api/customers",
+   "/api/payments",
+   "/api/reports",
+   "/api/teams",
+   "/api/tokens",
+   "/swagger.yaml"
+  ],
+  "endpoints": [
+   [
+    "DELETE",
+    "/api/accounts"
+   ],
+   [
+    "DELETE",
+    "/api/accounts/{id}/history"
+   ],
+   [
+    "DELETE",
+    "/api/customers"
+   ],
+   [
+    "DELETE",
+    "/api/payments"
+   ],
+   [
+    "DELETE",
+    "/api/reports/{id}"
+   ],
+   [
+    "DELETE",
+    "/api/teams/{id}"
+   ],
+   [
+    "DELETE",
+    "/api/teams/{id}/items"
+   ],
+   [
+    "DELETE",
+    "/api/tokens/{id}"
+   ],
+   [
+    "GET",
+    "/api/accounts"
+   ],
+   [
+    "GET",
+    "/api/customers"
+   ],
+   [
+    "GET",
+    "/api/payments"
+   ],
+   [
+    "GET",
+    "/api/payments/{id}"
+   ],
+   [
+    "GET",
+    "/api/reports"
+   ],
+   [
+    "GET",
+    "/api/teams"
+   ],
+   [
+    "GET",
+    "/api/teams/{id}"
+   ],
+   [
+    "GET",
+    "/api/tokens"
+   ],
+   [
+    "PATCH",
+    "/api/accounts/{id}"
+   ],
+   [
+    "PATCH",
+    "/api/accounts/{id}/history"
+   ],
+   [
+    "PATCH",
+    "/api/customers"
+   ],
+   [
+    "PATCH",
+    "/api/payments"
+   ],
+   [
+    "PATCH",
+    "/api/reports"
+   ],
+   [
+    "PATCH",
+    "/api/reports/{id}/events"
+   ],
+   [
+    "POST",
+    "/api/accounts"
+   ],
+   [
+    "POST",
+    "/api/customers/{id}"
+   ],
+   [
+    "POST",
+    "/api/reports"
+   ],
+   [
+    "POST",
+    "/api/reports/{id}"
+   ],
+   [
+    "POST",
+    "/api/tokens/{id}"
+   ],
+   [
+    "PUT",
+    "/api/accounts"
+   ],
+   [
+    "PUT",
+    "/api/payments/{id}"
+   ],
+   [
+    "PUT",
+    "/api/reports/{id}"
+   ],
+   [
+    "PUT",
+    "/api/teams"
+   ]
+  ],
+  "graphql_urls": [],
+  "spec_urls": [
+   "/swagger.yaml"
+  ]
+ }
+}

@@ -1,0 +1,202 @@
+{
+ "category": "openapi3-json-standard",
+ "graphql": {},
+ "graphql_schema": null,
+ "id": "site-001",
+ "live_paths": [
+  "/v1/accounts",
+  "/v1/keys",
+  "/v1/ledger-entries",
+  "/v1/reports",
+  "/v1/settings",
+  "/v1/users",
+  "/v1/webhooks"
+ ],
+ "server_header": "gunicorn",
+ "soft404": false,
+ "static": {
+  "/api-docs": {
+   "body": "{\"components\": {\"securitySchemes\": {\"apiKey\": {\"in\": \"header\", \"name\": \"X-API-Key\", \"type\": \"apiKey\"}, \"bearerAuth\": {\"scheme\": \"bearer\", \"type\": \"http\"}}}, \"info\": {\"title\": \"Synthetic API\", \"version\": \"1.0.0\"}, \"openapi\": \"3.0.3\", \"paths\": {\"/v1/accounts\": {\"get\": {\"operationId\": \"get_accounts_13\", \"parameters\": [{\"in\": \"query\", \"name\": \"limit\", \"required\": false, \"schema\": {\"type\": \"integer\"}}], \"security\": [{\"apiKey\": []}], \"summary\": \"GET /v1/accounts\"}, \"patch\": {\"operationId\": \"patch_accounts_14\", \"security\": [{\"bearerAuth\": []}], \"summary\": \"PATCH /v1/accounts\"}, \"post\": {\"operationId\": \"post_accounts_15\", \"security\": [{\"bearerAuth\": []}], \"summary\": \"POST /v1/accounts\"}}, \"/v1/accounts/{id}\": {\"put\": {\"operationId\": \"put_accounts_16\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"schema\": {\"type\": \"string\"}}], \"security\": [{\"apiKey\": []}], \"summary\": \"PUT /v1/accounts/{id}\"}}, \"/v1/accounts/{id}/attachments\": {\"patch\": {\"operationId\": \"patch_accounts_17\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"schema\": {\"type\": \"string\"}}], \"security\": [], \"summary\": \"PATCH /v1/accounts/{id}/attachments\"}, \"put\": {\"operationId\": \"put_accounts_18\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"schema\": {\"type\": \"string\"}}], \"security\": [{\"apiKey\": []}], \"summary\": \"PUT /v1/accounts/{id}/attachments\"}}, \"/v1/keys\": {\"get\": {\"operationId\": \"get_keys_30\", \"parameters\": [{\"in\": \"query\", \"name\": \"limit\", \"required\": false, \"schema\": {\"type\": \"integer\"}}], \"security\": [{\"apiKey\": []}], \"summary\": \"GET /v1/keys\"}, \"patch\": {\"operationId\": \"patch_keys_31\", \"security\": [{\"bearerAuth\": []}], \"summary\": \"PATCH /v1/keys\"}}, \"/v1/keys/{id}\": {\"patch\": {\"operationId\": \"patch_keys_32\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"schema\": {\"type\": \"string\"}}], \"security\": [], \"summary\": \"PATCH /v1/keys/{id}\"}}, \"/v1/ledger-entries\": {\"delete\": {\"operationId\": \"delete_ledger-entries_33\", \"security\": [{\"bearerAuth\": []}], \"summary\": \"DELETE /v1/ledger-entries\"}, \"get\": {\"operationId\": \"get_ledger-entries_34\", \"parameters\": [{\"in\": \"query\", \"name\": \"limit\", \"required\": false, \"schema\": {\"type\": \"integer\"}}], \"security\": [{\"apiKey\": []}], \"summary\": \"GET /v1/ledger-entries\"}, \"patch\": {\"operationId\": \"patch_ledger-entries_35\", \"security\": [], \"summary\": \"PATCH /v1/ledger-entries\"}, \"post\": {\"operationId\": \"post_ledger-entries_36\", \"security\": [{\"apiKey\": []}], \"summary\": \"POST /v1/ledger-entries\"}}, \"/v1/ledger-entries/{id}\": {\"delete\": {\"operationId\": \"delete_ledger-entries_37\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"schema\": {\"type\": \"string\"}}], \"security\": [], \"summary\": \"DELETE /v1/ledger-entries/{id}\"}, \"get\": {\"operationId\": \"get_ledger-entries_38\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"schema\": {\"type\": \"string\"}}], \"security\": [{\"apiKey\": []}], \"summary\": \"GET /v1/ledger-entries/{id}\"}, \"patch\": {\"operationId\": \"patch_ledger-entries_39\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"schema\": {\"type\": \"string\"}}], \"security\": [{\"apiKey\": []}], \"summary\": \"PATCH /v1/ledger-entries/{id}\"}}, \"/v1/reports\": {\"delete\": {\"operationId\": \"delete_reports_24\", \"security\": [], \"summary\": \"DELETE /v1/reports\"}, \"get\": {\"operationId\": \"get_reports_25\", \"parameters\": [{\"in\": \"query\", \"name\": \"limit\", \"required\": false, \"schema\": {\"type\": \"integer\"}}], \"security\": [{\"apiKey\": []}], \"summary\": \"GET /v1/reports\"}, \"patch\": {\"operationId\": \"patch_reports_26\", \"security\": [{\"bearerAuth\": []}], \"summary\": \"PATCH /v1/reports\"}}, \"/v1/reports/{id}\": {\"delete\": {\"operationId\": \"delete_reports_27\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"schema\": {\"type\": \"string\"}}], \"security\": [], \"summary\": \"DELETE /v1/reports/{id}\"}, \"get\": {\"operationId\": \"get_reports_28\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"schema\": {\"type\": \"string\"}}], \"security\": [{\"apiKey\": []}], \"summary\": \"GET /v1/reports/{id}\"}, \"put\": {\"operationId\": \"put_reports_29\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"schema\": {\"type\": \"string\"}}], \"security\": [], \"summary\": \"PUT /v1/reports/{id}\"}}, \"/v1/settings\": {\"get\": {\"operationId\": \"get_settings_19\", \"parameters\": [{\"in\": \"query\", \"name\": \"limit\", \"required\": false, \"schema\": {\"type\": \"integer\"}}], \"security\": [{\"apiKey\": []}], \"summary\": \"GET /v1/settings\"}, \"post\": {\"operationId\": \"post_settings_20\", \"security\": [{\"bearerAuth\": []}], \"summary\": \"POST /v1/settings\"}, \"put\": {\"operationId\": \"put_settings_21\", \"security\": [{\"apiKey\": []}], \"summary\": \"PUT /v1/settings\"}}, \"/v1/settings/{id}\": {\"patch\": {\"operationId\": \"patch_settings_22\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"schema\": {\"type\": \"string\"}}], \"security\": [{\"apiKey\": []}], \"summary\": \"PATCH /v1/settings/{id}\"}}, \"/v1/settings/{id}/members\": {\"patch\": {\"operationId\": \"patch_settings_23\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"schema\": {\"type\": \"string\"}}], \"security\": [], \"summary\": \"PATCH /v1/settings/{id}/members\"}}, \"/v1/users\": {\"get\": {\"operationId\": \"get_users_8\", \"parameters\": [{\"in\": \"query\", \"name\": \"limit\", \"required\": false, \"schema\": {\"type\": \"integer\"}}], \"security\": [], \"summary\": \"GET /v1/users\"}, \"patch\": {\"operationId\": \"patch_users_9\", \"security\": [], \"summary\": \"PATCH /v1/users\"}}, \"/v1/users/{id}\": {\"delete\": {\"operationId\": \"delete_users_10\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"schema\": {\"type\": \"string\"}}], \"security\": [{\"apiKey\": []}], \"summary\": \"DELETE /v1/users/{id}\"}, \"patch\": {\"operationId\": \"patch_users_11\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"schema\": {\"type\": \"string\"}}], \"security\": [{\"bearerAuth\": []}], \"summary\": \"PATCH /v1/users/{id}\"}, \"post\": {\"operationId\": \"post_users_12\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"schema\": {\"type\": \"string\"}}], \"security\": [{\"apiKey\": []}], \"summary\": \"POST /v1/users/{id}\"}}, \"/v1/webhooks\": {\"get\": {\"operationId\": \"get_webhooks_0\", \"parameters\": [{\"in\": \"query\", \"name\": \"limit\", \"required\": false, \"schema\": {\"type\": \"integer\"}}], \"security\": [{\"bearerAuth\": []}], \"summary\": \"GET /v1/webhooks\"}, \"patch\": {\"operationId\": \"patch_webhooks_1\", \"security\": [{\"bearerAuth\": []}], \"summary\": \"PATCH /v1/webhooks\"}, \"put\": {\"operationId\": \"put_webhooks_2\", \"security\": [{\"bearerAuth\": []}], \"summary\": \"PUT /v1/webhooks\"}}, \"/v1/webhooks/{id}\": {\"get\": {\"operationId\": \"get_webhooks_3\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"schema\": {\"type\": \"string\"}}], \"security\": [], \"summary\": \"GET /v1/webhooks/{id}\"}, \"post\": {\"operationId\": \"post_webhooks_4\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"schema\": {\"type\": \"string\"}}], \"security\": [], \"summary\": \"POST /v1/webhooks/{id}\"}, \"put\": {\"operationId\": \"put_webhooks_5\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"schema\": {\"type\": \"string\"}}], \"security\": [{\"apiKey\": []}], \"summary\": \"PUT /v1/webhooks/{id}\"}}, \"/v1/webhooks/{id}/attachments\": {\"patch\": {\"operationId\": \"patch_webhooks_6\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"schema\": {\"type\": \"string\"}}], \"security\": [{\"apiKey\": []}], \"summary\": \"PATCH /v1/webhooks/{id}/attachments\"}, \"post\": {\"operationId\": \"post_webhooks_7\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"schema\": {\"type\": \"string\"}}], \"security\": [], \"summary\": \"POST /v1/webhooks/{id}/attachments\"}}}}",
+   "content_type": "application/json",
+   "status": 200
+  }
+ },
+ "truth": {
+  "concrete_paths": [
+   "/api-docs",
+   "/v1/accounts",
+   "/v1/keys",
+   "/v1/ledger-entries",
+   "/v1/reports",
+   "/v1/settings",
+   "/v1/users",
+   "/v1/webhooks"
+  ],
+  "endpoints": [
+   [
+    "DELETE",
+    "/v1/ledger-entries"
+   ],
+   [
+    "DELETE",
+    "/v1/ledger-entries/{id}"
+   ],
+   [
+    "DELETE",
+    "/v1/reports"
+   ],
+   [
+    "DELETE",
+    "/v1/reports/{id}"
+   ],
+   [
+    "DELETE",
+    "/v1/users/{id}"
+   ],
+   [
+    "GET",
+    "/v1/accounts"
+   ],
+   [
+    "GET",
+    "/v1/keys"
+   ],
+   [
+    "GET",
+    "/v1/ledger-entries"
+   ],
+   [
+    "GET",
+    "/v1/ledger-entries/{id}"
+   ],
+   [
+    "GET",
+    "/v1/reports"
+   ],
+   [
+    "GET",
+    "/v1/reports/{id}"
+   ],
+   [
+    "GET",
+    "/v1/settings"
+   ],
+   [
+    "GET",
+    "/v1/users"
+   ],
+   [
+    "GET",
+    "/v1/webhooks"
+   ],
+   [
+    "GET",
+    "/v1/webhooks/{id}"
+   ],
+   [
+    "PATCH",
+    "/v1/accounts"
+   ],
+   [
+    "PATCH",
+    "/v1/accounts/{id}/attachments"
+   ],
+   [
+    "PATCH",
+    "/v1/keys"
+   ],
+   [
+    "PATCH",
+    "/v1/keys/{id}"
+   ],
+   [
+    "PATCH",
+    "/v1/ledger-entries"
+   ],
+   [
+    "PATCH",
+    "/v1/ledger-entries/{id}"
+   ],
+   [
+    "PATCH",
+    "/v1/reports"
+   ],
+   [
+    "PATCH",
+    "/v1/settings/{id}"
+   ],
+   [
+    "PATCH",
+    "/v1/settings/{id}/members"
+   ],
+   [
+    "PATCH",
+    "/v1/users"
+   ],
+   [
+    "PATCH",
+    "/v1/users/{id}"
+   ],
+   [
+    "PATCH",
+    "/v1/webhooks"
+   ],
+   [
+    "PATCH",
+    "/v1/webhooks/{id}/attachments"
+   ],
+   [
+    "POST",
+    "/v1/accounts"
+   ],
+   [
+    "POST",
+    "/v1/ledger-entries"
+   ],
+   [
+    "POST",
+    "/v1/settings"
+   ],
+   [
+    "POST",
+    "/v1/users/{id}"
+   ],
+   [
+    "POST",
+    "/v1/webhooks/{id}"
+   ],
+   [
+    "POST",
+    "/v1/webhooks/{id}/attachments"
+   ],
+   [
+    "PUT",
+    "/v1/accounts/{id}"
+   ],
+   [
+    "PUT",
+    "/v1/accounts/{id}/attachments"
+   ],
+   [
+    "PUT",
+    "/v1/reports/{id}"
+   ],
+   [
+    "PUT",
+    "/v1/settings"
+   ],
+   [
+    "PUT",
+    "/v1/webhooks"
+   ],
+   [
+    "PUT",
+    "/v1/webhooks/{id}"
+   ]
+  ],
+  "graphql_urls": [],
+  "spec_urls": [
+   "/api-docs"
+  ]
+ }
+}

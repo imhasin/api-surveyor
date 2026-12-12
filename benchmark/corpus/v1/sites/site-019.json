@@ -1,0 +1,82 @@
+{
+ "category": "swagger2-standard",
+ "graphql": {},
+ "graphql_schema": null,
+ "id": "site-019",
+ "live_paths": [
+  "/api/v1/customers",
+  "/api/v1/exports",
+  "/api/v1/fulfilment-batches"
+ ],
+ "server_header": "Kestrel",
+ "soft404": false,
+ "static": {
+  "/openapi.json": {
+   "body": "{\"basePath\": \"/\", \"info\": {\"title\": \"Synthetic API\", \"version\": \"1.0.0\"}, \"paths\": {\"/api/v1/customers\": {\"get\": {\"operationId\": \"get_customers_8\", \"parameters\": [{\"in\": \"query\", \"name\": \"limit\", \"required\": false, \"type\": \"integer\"}], \"security\": [{\"apiKey\": []}], \"summary\": \"GET /api/v1/customers\"}, \"patch\": {\"operationId\": \"patch_customers_9\", \"security\": [{\"bearerAuth\": []}], \"summary\": \"PATCH /api/v1/customers\"}, \"post\": {\"operationId\": \"post_customers_10\", \"security\": [{\"apiKey\": []}], \"summary\": \"POST /api/v1/customers\"}}, \"/api/v1/customers/{id}\": {\"put\": {\"operationId\": \"put_customers_11\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"type\": \"string\"}], \"security\": [{\"bearerAuth\": []}], \"summary\": \"PUT /api/v1/customers/{id}\"}}, \"/api/v1/exports\": {\"get\": {\"operationId\": \"get_exports_0\", \"parameters\": [{\"in\": \"query\", \"name\": \"limit\", \"required\": false, \"type\": \"integer\"}], \"security\": [{\"bearerAuth\": []}], \"summary\": \"GET /api/v1/exports\"}, \"put\": {\"operationId\": \"put_exports_1\", \"security\": [], \"summary\": \"PUT /api/v1/exports\"}}, \"/api/v1/exports/{id}\": {\"patch\": {\"operationId\": \"patch_exports_2\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"type\": \"string\"}], \"security\": [{\"apiKey\": []}], \"summary\": \"PATCH /api/v1/exports/{id}\"}}, \"/api/v1/fulfilment-batches\": {\"get\": {\"operationId\": \"get_fulfilment-batches_3\", \"parameters\": [{\"in\": \"query\", \"name\": \"limit\", \"required\": false, \"type\": \"integer\"}], \"security\": [], \"summary\": \"GET /api/v1/fulfilment-batches\"}, \"post\": {\"operationId\": \"post_fulfilment-batches_4\", \"security\": [], \"summary\": \"POST /api/v1/fulfilment-batches\"}}, \"/api/v1/fulfilment-batches/{id}\": {\"delete\": {\"operationId\": \"delete_fulfilment-batches_5\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"type\": \"string\"}], \"security\": [{\"apiKey\": []}], \"summary\": \"DELETE /api/v1/fulfilment-batches/{id}\"}, \"get\": {\"operationId\": \"get_fulfilment-batches_6\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"type\": \"string\"}], \"security\": [], \"summary\": \"GET /api/v1/fulfilment-batches/{id}\"}, \"put\": {\"operationId\": \"put_fulfilment-batches_7\", \"parameters\": [{\"in\": \"path\", \"name\": \"id\", \"required\": true, \"type\": \"string\"}], \"security\": [{\"apiKey\": []}], \"summary\": \"PUT /api/v1/fulfilment-batches/{id}\"}}}, \"securityDefinitions\": {\"apiKey\": {\"in\": \"header\", \"name\": \"X-API-Key\", \"type\": \"apiKey\"}, \"bearerAuth\": {\"in\": \"header\", \"name\": \"Authorization\", \"type\": \"apiKey\"}}, \"swagger\": \"2.0\"}",
+   "content_type": "application/json",
+   "status": 200
+  }
+ },
+ "truth": {
+  "concrete_paths": [
+   "/api/v1/customers",
+   "/api/v1/exports",
+   "/api/v1/fulfilment-batches",
+   "/openapi.json"
+  ],
+  "endpoints": [
+   [
+    "DELETE",
+    "/api/v1/fulfilment-batches/{id}"
+   ],
+   [
+    "GET",
+    "/api/v1/customers"
+   ],
+   [
+    "GET",
+    "/api/v1/exports"
+   ],
+   [
+    "GET",
+    "/api/v1/fulfilment-batches"
+   ],
+   [
+    "GET",
+    "/api/v1/fulfilment-batches/{id}"
+   ],
+   [
+    "PATCH",
+    "/api/v1/customers"
+   ],
+   [
+    "PATCH",
+    "/api/v1/exports/{id}"
+   ],
+   [
+    "POST",
+    "/api/v1/customers"
+   ],
+   [
+    "POST",
+    "/api/v1/fulfilment-batches"
+   ],
+   [
+    "PUT",
+    "/api/v1/customers/{id}"
+   ],
+   [
+    "PUT",
+    "/api/v1/exports"
+   ],
+   [
+    "PUT",
+    "/api/v1/fulfilment-batches/{id}"
+   ]
+  ],
+  "graphql_urls": [],
+  "spec_urls": [
+   "/openapi.json"
+  ]
+ }
+}
